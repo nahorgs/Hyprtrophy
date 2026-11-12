@@ -1,0 +1,21 @@
+# HypertrophyIQ
+
+Local-first Expo fitness app: workout logging, activity and macro goals, progress history and an editable profile. HypertrophyIQ is a working repository name and can be renamed independently of the application identity.
+
+## Start
+
+Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In another terminal run `npm run live:viewer` and open http://127.0.0.1:8101/.
+
+## Documentation
+
+- PRODUCT.md and DESIGN.md: product and interface direction.
+- docs/plans/: complete iPhone and RAG Markdown specifications, including earlier references.
+- docs/PIPELINE-STATUS.md: verification and release gates.
+- docs/SECURITY-ACCESSIBILITY.md: implementation requirements.
+- apps/mobile/README.md and research/README.md: development and evidence-prototype instructions.
+
+## Status
+
+This is a private development snapshot, not a release. Health imports are illustrative; the research corpus is synthetic. Native-device, signing, accessibility and independent review gates remain open. The dependency audit identifies 3 high and 4 moderate affected packages; do not deploy this snapshot. Installed dependencies and generated bundles are excluded, while the lockfile and audit findings remain available for remediation.
+
+No live account credentials or personal workout/profile records belong in Git. See UPLOAD-REVIEW.md for exclusions.

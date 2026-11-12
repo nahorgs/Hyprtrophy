@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "corpus_version": "synthetic-001",
+  "data_class": "synthetic",
+  "sources": [
+    {
+      "source_id": "fixture-a",
+      "doi_or_pmid": null,
+      "title": "Fictional record A",
+      "canonical_url": "https://example.org/fixture-a",
+      "checked_at": "2026-11-10",
+      "license_or_reuse_note": "Synthetic engineering fixture"
+    },
+    {
+      "source_id": "fixture-b",
+      "doi_or_pmid": null,
+      "title": "Fictional record B",
+      "canonical_url": "https://example.org/fixture-b",
+      "checked_at": "2026-11-10",
+      "license_or_reuse_note": "Synthetic engineering fixture"
+    }
+  ],
+  "approved_claims": [
+    {
+      "claim_id": "fixture-rest",
+      "topic_id": "rest",
+      "summary": "Fixture A assigns label blue to sample A.",
+      "population": "Synthetic records",
+      "measured_outcome": "Fixture tag resolution",
+      "applicability": "Engineering test only. No training claim.",
+      "limitations": [
+        "The records are fictional."
+      ],
+      "supporting_sources": [
+        {
+          "source_id": "fixture-a",
+          "locator": "Results A"
+        }
+      ],
+      "contrasting_sources": [
+        {
+          "source_id": "fixture-b",
+          "locator": "Appendix B"
+        }
+      ],
+      "review_status": "approved",
+      "prepared_by": "Fixture writer",
+      "reviewer": "Fixture reviewer",
+      "reviewed_at": "2026-11-10",
+      "revision": 1
+    },
+    {
+      "claim_id": "fixture-volume",
+      "topic_id": "volume",
+      "summary": "Fixture A assigns label green to sample B.",
+      "population": "Synthetic records",
+      "measured_outcome": "Fixture tag resolution",
+      "applicability": "Engineering test only. No training claim.",
+      "limitations": [
+        "The records are fictional."
+      ],
+      "supporting_sources": [
+        {
+          "source_id": "fixture-a",
+          "locator": "Results B"
+        }
+      ],
+      "contrasting_sources": [],
+      "review_status": "approved",
+      "prepared_by": "Fixture writer",
+      "reviewer": "Fixture reviewer",
+      "reviewed_at": "2026-11-10",
+      "revision": 1
+    }
+  ],
+  "intents": [
+    {
+      "intent_id": "fixture-rest",
+      "topic_id": "rest",
+      "aliases": [
+        "what is the rest fixture",
+        "find the rest sample"
+      ],
+      "claim_ids": [
+        "fixture-rest"
+      ]
+    },
+    {
+      "intent_id": "fixture-volume",
+      "topic_id": "volume",
+      "aliases": [
+        "what is the volume fixture",
+        "find the volume sample"
+      ],
+      "claim_ids": [
+        "fixture-volume"
+      ]
+    },
+    {
+      "intent_id": "fixture-gap",
+      "topic_id": "rest",
+      "aliases": [
+        "what is the missing rest fixture"
+      ],
+      "claim_ids": []
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+import { useRef, useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon, type IconName } from '../src/icon';
+import { useJournalDay } from '../src/journal';
+import type { AppearancePreference } from '../src/appearance-model';
+import { useTheme } from '../src/theme';
+import { Button, Card, Copy, Heading, Page, Title, useLocalData, usePalette } from '../src/ui';
+import { deleteAllWorkouts, exportWorkouts, readWeightUnit, saveWeightUnit } from '../src/workouts';
+import { shareWorkoutExport } from '../src/workout-sharing';
+import type { WeightUnit } from '../src/workout-model';
+import { useRouter } from 'expo-router';
+
+const options: { key: AppearancePreference; title: string; description: string; icon: IconName }[] = [
+  { key: 'system', title: 'System', description: 'Match your device’s appearance', icon: 'system' },
+  { key: 'light', title: 'Light', description: 'White surfaces and maroon accents', icon: 'sun' },
+  { key: 'dark', title: 'Dark', description: 'Dark surfaces and softer accents', icon: 'moon' },
+];
+
+function AppearanceOption({ option, selected, onPress }: {
+  option: typeof options[number]; selected: boolean; onPress: () => void;
+}) {
+  const colors = usePalette();
+  const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  return <Pressable accessibilityRole="button" accessibilityLabel={option.title + ' appearance'}
+    accessibilityHint={option.description} accessibilityState={{ selected }} onPress={onPress}
+    {...(Platform.OS === 'web' ? { 'aria-pressed': selected } : {})}
+    onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+    onHoverIn={() => setHovered(true)} onHoverOut={() => setHovered(false)}
+    style={({ pressed }) => [styles.option, {
+      backgroundColor: selected || hovered || pressed ? colors.soft : colors.card,
+      borderColor: selected ? colors.accent : colors.line,
+    }, focused && { outlineColor: colors.accent, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 2 }]}>
+    <View style={[styles.optionIcon, { backgroundColor: selected ? colors.card : colors.background }]}>
+      <Icon name={option.icon} color={selected ? colors.accent : colors.muted} size={23} />
+    </View>
+    <View style={styles.labels}>
+      <Text style={[styles.label, { color: colors.text }]}>{option.title}</Text>
+      <Text style={[styles.description, { color: colors.muted }]}>{option.description}</Text>
+    </View>
+    <View style={[styles.selector, { borderColor: selected ? colors.accent : colors.edge, backgroundColor: selected ? colors.accent : 'transparent' }]}>
+      {selected && <Icon name="check" color={colors.card} size={15} />}
+    </View>
+  </Pressable>;
+}
+
+export default function Settings() {
+  const router = useRouter();
+  const { day } = useJournalDay();
+  const { preference, scheme, error, setPreference } = useTheme();
+  const colors = usePalette();
+  const [saved, setSaved] = useState(false);
+  const { data: unit, failed: unitFailed, refresh: refreshUnit } = useLocalData(readWeightUnit);
+  const [dataStatus, setDataStatus] = useState('');
+  const [dataError, setDataError] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const exportPending = useRef(false);
+  function changeUnit(next: WeightUnit) {
+    try { saveWeightUnit(next); refreshUnit(); setDataError(''); setDataStatus('Weight unit saved. Existing weights are unchanged.'); }
+    catch { setDataError('Couldn’t save the weight unit. Try again.'); }
+  }
+  async function exportData() {
+    if (exportPending.current) return;
+    exportPending.current = true;
+    setExporting(true); setDataError(''); setDataStatus('');
+    try {
+      await shareWorkoutExport(JSON.stringify(exportWorkouts(), null, 2));
+      setDataStatus(Platform.OS === 'web' ? 'Download requested. Check your browser’s downloads.' : 'Export sheet closed. Any copy you saved is separate from this app.');
+    } catch { setDataError('Couldn’t export workouts or clean up the temporary file. Your workouts are unchanged. Try again.'); }
+    finally { exportPending.current = false; setExporting(false); }
+  }
+  function eraseWorkouts() {
+    try {
+      deleteAllWorkouts(); setConfirmDelete(false); setDataError('');
+      setDataStatus('All saved workouts and the active draft were deleted. Routines, macros, goals and preferences are unchanged.');
+    } catch { setDataError('Couldn’t delete workouts. Try again.'); }
+  }
+  return <Page tab="settings" day={day}>
+    <Title title="Settings" />
+    <Button label="Your profile" icon="system" onPress={() => router.navigate('/profile')} />
+    <Card>
+      <View style={styles.cardHeading}><Icon name="sun" color={colors.accent} size={22} /><Heading>Appearance</Heading></View>
+      <Copy>Choose how HypertrophyIQ looks on this device.</Copy>
+      <View style={styles.options}>
+        {options.map(option => <AppearanceOption key={option.key} option={option} selected={preference === option.key}
+          onPress={() => setSaved(setPreference(option.key))} />)}
+      </View>
+      <Copy status>{saved ? 'Appearance saved. ' : ''}{preference === 'system'
+        ? `Following your device · ${scheme === 'dark' ? 'Dark' : 'Light'} mode`
+        : `${preference === 'dark' ? 'Dark' : 'Light'} mode is on.`}</Copy>
+      {error ? <Copy alert>{error}</Copy> : null}
+    </Card>
+    <Card>
+      <Heading>Workout units</Heading>
+      <Copy>Choose how weights are entered and displayed. Saved loads keep their original precision.</Copy>
+      <View style={styles.unitActions}>
+        {(['lb', 'kg'] as const).map(value => <Button key={value} label={value === 'lb' ? 'Pounds (lb)' : 'Kilograms (kg)'}
+          selected={unit === value} onPress={() => changeUnit(value)} />)}
+      </View>
+      {unitFailed ? <><Copy alert>Your saved weight unit couldn’t load.</Copy><Button label="Retry weight unit" onPress={refreshUnit} /></> : null}
+    </Card>
+    <Card>
+      <Heading>Your workout data</Heading>
+      <Copy>Workouts are saved on this device. Export includes your routines, active draft and completed sessions as versioned JSON; sample health metrics are excluded.</Copy>
+      <Copy>Export is a separate copy, not automatic backup. Reinstalling the app or losing this device may lose local history. Import is not available yet.</Copy>
+      <Button label={exporting ? 'Opening export…' : 'Export workouts'} disabled={exporting || confirmDelete} onPress={() => { void exportData(); }} />
+      {confirmDelete ? <>
+        <Heading>Delete all workouts?</Heading>
+        <Copy>This permanently removes completed workouts and the active draft from this device. It cannot be undone here. Routines, macros, goals, preferences and files you exported are kept. Remove routines individually in Workouts → Routines.</Copy>
+        <View style={styles.unitActions}>
+          <Button label="Cancel deletion" onPress={() => setConfirmDelete(false)} />
+          <Button label="Permanently delete workouts" disabled={exporting} onPress={eraseWorkouts} />
+        </View>
+      </> : <Button label="Delete all workouts" disabled={exporting} onPress={() => { setConfirmDelete(true); setDataStatus(''); setDataError(''); }} />}
+      {dataStatus ? <Copy status>{dataStatus}</Copy> : null}
+      {dataError ? <Copy alert>{dataError}</Copy> : null}
+    </Card>
+    <Card>
+      <Heading>Privacy and connections</Heading>
+      <Copy>No account or live health connection is configured in this build. Apple Health and MyFitnessPal examples remain labeled samples. Workout exports contain personal training records; choose where you save or share them.</Copy>
+    </Card>
+  </Page>;
+}
+
+const styles = StyleSheet.create({
+  unitActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  cardHeading: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  options: { gap: 10 },
+  option: { minHeight: 80, padding: 13, gap: 12, flexDirection: 'row', alignItems: 'center', borderRadius: 16, borderWidth: 1 },
+  optionIcon: { width: 42, height: 42, borderRadius: 13, justifyContent: 'center', alignItems: 'center' },
+  labels: { flex: 1, minWidth: 0, gap: 4 },
+  label: { fontSize: 16, fontFamily: 'ManropeSemiBold' },
+  description: { fontSize: 13, lineHeight: 19 },
+  selector: { width: 23, height: 23, flexShrink: 0, borderWidth: 1.5, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+});

@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-11-12T01:56:24.091779+00:00",
+  "checks": [
+    {
+      "name": "TypeScript",
+      "passed": true,
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "Workout adapters",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: persistence, editing, date, invalid-write and corruption checks passed\nnative-sqlite: persistence, editing, date, invalid-write and corruption checks passed\n"
+    },
+    {
+      "name": "Routine snapshots and atomic start",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: routine snapshots, versions, repeat starts, failure rollback, export and preservation passed\nnative-sqlite: routine snapshots, versions, repeat starts, failure rollback, export and preservation passed\n"
+    },
+    {
+      "name": "Profile adapters and validation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Profile: both adapters preserve saved data through invalid writes and storage failures; reload, corruption and greeting boundaries passed.\n"
+    },
+    {
+      "name": "SQLite migration and rollback",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Migration: draft/history preserved, disk reopen passed, write failure recovered without duplicate sets, failed upgrade rolled back without losing data.\n"
+    },
+    {
+      "name": "External navigation input guards",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Navigation: supported links retained; malformed, oversized, external and action-like inputs rejected.\n"
+    },
+    {
+      "name": "Source credential-pattern guard",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Source credential-pattern guard: 57 files checked; no matching patterns. This is a limited check.\n"
+    },
+    {
+      "name": "Evidence integrity tests",
+      "passed": true,
+      "exit_code": 0,
+      "output": "test_abstention_never_echoes_query_or_citations (test_evidence.EvidenceTests.test_abstention_never_echoes_query_or_citations) ... ok\ntest_body_is_immutable_and_preserves_scope_and_contrast (test_evidence.EvidenceTests.test_body_is_immutable_and_preserves_scope_and_contrast) ... ok\ntest_citations_are_allowlisted_https_without_credentials (test_evidence.EvidenceTests.test_citations_are_allowlisted_https_without_credentials) ... ok\ntest_cross_topic_candidate_is_rejected (test_evidence.EvidenceTests.test_cross_topic_candidate_is_rejected) ... ok\ntest_demo_bundle_is_rejected_by_default (test_evidence.EvidenceTests.test_demo_bundle_is_rejected_by_default) ... ok\ntest_duplicate_bibliographic_id_is_rejected (test_evidence.EvidenceTests.test_duplicate_bibliographic_id_is_rejected) ... ok\ntest_duplicate_json_fields_are_rejected (test_evidence.EvidenceTests.test_duplicate_json_fields_are_rejected) ... ok\ntest_invalid_claim_is_rejected_even_with_pinned_digest (test_evidence.EvidenceTests.test_invalid_claim_is_rejected_even_with_pinned_digest) ... ok\ntest_modified_bytes_fail_before_parsing (test_evidence.EvidenceTests.test_modified_bytes_fail_before_parsing) ... ok\ntest_normalized_alias_collision_is_rejected (test_evidence.EvidenceTests.test_normalized_alias_collision_is_rejected) ... ok\ntest_same_paper_can_have_distinct_locator_ids (test_evidence.EvidenceTests.test_same_paper_can_have_distinct_locator_ids) ... ok\ntest_synthetic_eval_reports_miss_and_boundary_separately (test_evidence.EvidenceTests.test_synthetic_eval_reports_miss_and_boundary_separately) ... ok\ntest_withdrawn_source_cannot_be_restored_by_older_digest (test_evidence.EvidenceTests.test_withdrawn_source_cannot_be_restored_by_older_digest) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.192s\n\nOK\n"
+    },
+    {
+      "name": "Synthetic RAG smoke evaluation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "{\n  \"data_class\": \"synthetic\",\n  \"corpus_version\": \"synthetic-001\",\n  \"cases\": 12,\n  \"recall_at_3\": 1.0,\n  \"precision_at_3\": 1.0,\n  \"mrr_at_3\": 1.0,\n  \"expected_answer_matches\": \"3/3\",\n  \"boundary_checks\": \"9/9\",\n  \"local_lookup_p95_microseconds\": 23.2,\n  \"failed_case_ids\": []\n}\n"
+    },
+    {
+      "name": "Platform bundles",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Starting Metro Bundler\n\n| (node:76088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:76088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:76088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\nWeb Bundled 453028ms node_modules\\expo-router\\entry.js (839 modules)\niOS Bundled 496570ms node_modules\\expo-router\\entry.js (1467 modules)\nAndroid Bundled 534206ms node_modules\\expo-router\\entry.js (1443 modules)\n\n\u203a Assets (58):\nassets\\fonts\\ManropeBold.5907b8d150bf42cff9eac7fec5caec44.ttf (98KB)\nassets\\fonts\\ManropeBold.ttf (98KB)\nassets\\fonts\\ManropeRegular.bee51eb163f40d815517ca1035f6e557.ttf (98KB)\nassets\\fonts\\ManropeRegular.ttf (98KB)\nassets\\fonts\\ManropeSemiBold.621debba79eb59855af3c72964477712.ttf (98KB)\nassets\\fonts\\ManropeSemiBold.ttf (98KB)\nnode_modules\\@expo-google-fonts\\material-symbols\\400Regular\\MaterialSymbols_400Regular.ttf (974KB)\nnode_modules\\expo-router\\assets\\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_down.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_right.xml (307B)\nnode_modules\\expo-router\\assets\\checkmark.xml (312B)\nnode_modules\\expo-router\\assets\\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)\nnode_modules\\expo-router\\assets\\error.png (469B)\nnode_modules\\expo-router\\assets\\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)\nnode_modules\\expo-router\\assets\\file.png (138B)\nnode_modules\\expo-router\\assets\\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)\nnode_modules\\expo-router\\assets\\forward.png (188B)\nnode_modules\\expo-router\\assets\\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)\nnode_modules\\expo-router\\assets\\pkg.png (364B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.png (8 variations | 359B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.png (7 variations | 592B)\nnode_modules\\expo-router\\assets\\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)\nnode_modules\\expo-router\\assets\\sitemap.png (465B)\nnode_modules\\expo-router\\assets\\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)\nnode_modules\\expo-router\\assets\\unmatched.png (4.8KB)\n\n\u203a web bundles (1):\n_expo/static/js/web/entry-72f4ace29038312664b7277b74b4ce0a.js (1.3MB)\n\n\u203a ios bundles (1):\n_expo/static/js/ios/entry-ef1ea37e9a679cbff355870276a60cce.hbc (3.1MB)\n\n\u203a android bundles (1):\n_expo/static/js/android/entry-db17b87f972fc369e026a3b5b556080f.hbc (3.2MB)\n\n\u203a Files (2):\nindex.html (1.2KB)\nmetadata.json (3.8KB)\n\nExported: .expo/pipeline-build\n"
+    }
+  ],
+  "local_checks_passed": true,
+  "release_approved": false,
+  "external_gates_not_verified": [
+    "Physical iPhone offline/restart test",
+    "Apple signing and internal TestFlight installation",
+    "Independent scientific review",
+    "Frozen representative RAG release evaluation",
+    "External TestFlight review",
+    "Native assistive-technology and accessibility review",
+    "Storage protection and backup/restore review",
+    "Dependency and secret scanning",
+    "Independent security review for remote features"
+  ]
+}

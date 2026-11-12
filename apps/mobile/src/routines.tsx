@@ -1,0 +1,46 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Alert, Platform, View } from 'react-native';
+import { Button, Card, Copy, Heading, useLocalData } from './ui';
+import { deleteRoutine, readRoutines, startRoutineWorkout } from './workouts';
+
+export function Routines({ day, active, unavailable }: { day: string; active: boolean; unavailable: boolean }) {
+  const router = useRouter();
+  const { data, failed, refresh } = useLocalData(readRoutines);
+  const [error, setError] = useState('');
+  const [status, setStatus] = useState('');
+  function start(id: string) {
+    try {
+      const workoutId = startRoutineWorkout(id, day);
+      router.navigate({ pathname: '/workout', params: { id: workoutId } });
+    } catch { setError('Couldn’t start this routine. Your saved workouts are unchanged. Try again.'); }
+  }
+  function remove(id: string) {
+    const perform = () => {
+      try { deleteRoutine(id); refresh(); setError(''); setStatus('Routine removed. Your workouts are unchanged.'); }
+      catch { setError('Couldn’t remove this routine. Try again.'); }
+    };
+    const message = 'This removes the saved routine. Workouts you started from it will stay in your journal.';
+    if (Platform.OS === 'web') { if (window.confirm('Remove routine?\n\n' + message)) perform(); }
+    else Alert.alert('Remove routine?', message, [{ text: 'Cancel', style: 'cancel' }, { text: 'Remove', style: 'destructive', onPress: perform }]);
+  }
+  return <View style={{ gap: 10 }}>
+    <Heading>Your routines</Heading>
+    <Copy>Reuse the exercise order from a finished workout. Each new session starts with empty sets.</Copy>
+    {active ? <Copy>Resume or finish your active workout before starting a routine.</Copy> : null}
+    {error ? <Copy alert>{error}</Copy> : null}
+    {status ? <Copy status>{status}</Copy> : null}
+    {failed ? <><Copy alert>Your routines couldn’t open. Saved data has been kept.</Copy><Button label="Retry routines" onPress={refresh} /></> :
+      !data ? <Copy>Opening routines…</Copy> : data.length === 0 ?
+        <Copy>Open a finished workout and choose Save as routine to keep its exercises here.</Copy> :
+        data.map(routine => <Card key={routine.id}>
+          <Heading>{routine.name}</Heading>
+          <Copy>{routine.exercises.join(' · ')}</Copy>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            <Button label="Start routine" icon="add" primary disabled={active || unavailable}
+              accessibilityLabel={'Start routine, ' + routine.name} onPress={() => start(routine.id)} />
+            <Button label="Remove" quiet accessibilityLabel={'Remove routine, ' + routine.name} onPress={() => remove(routine.id)} />
+          </View>
+        </Card>)}
+  </View>;
+}

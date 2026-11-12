@@ -1,0 +1,143 @@
+const assert = require('node:assert/strict');
+const { DatabaseSync } = require('node:sqlite');
+const { mkdtempSync, rmSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { join, resolve, sep } = require('node:path');
+const { loadAdapter } = require('./check-data.cjs');
+
+// Frozen v1 fixture, independent of the current migration implementation.
+const v1 = `
+PRAGMA foreign_keys=ON;
+CREATE TABLE workout_sessions(id TEXT PRIMARY KEY NOT NULL, day TEXT NOT NULL, started_at TEXT NOT NULL, completed_at TEXT);
+CREATE UNIQUE INDEX one_active_workout ON workout_sessions ((1)) WHERE completed_at IS NULL;
+CREATE TABLE session_exercises(id TEXT PRIMARY KEY NOT NULL, workout_id TEXT NOT NULL REFERENCES workout_sessions(id) ON DELETE CASCADE, name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 60), position INTEGER NOT NULL, UNIQUE(workout_id,position));
+CREATE TABLE set_logs(exercise_id TEXT NOT NULL REFERENCES session_exercises(id) ON DELETE CASCADE, position INTEGER NOT NULL CHECK(position>0), reps INTEGER NOT NULL CHECK(reps>0), load_grams INTEGER CHECK(load_grams>=0), PRIMARY KEY(exercise_id,position));
+INSERT INTO workout_sessions VALUES ('draft','2026-10-10','2026-10-10T12:00:00Z',NULL),('done','2026-10-09','2026-10-09T12:00:00Z','2026-10-09T13:00:00Z');
+INSERT INTO session_exercises VALUES ('draft-ex','draft','Squat',1),('done-ex','done','Bench press',1);
+INSERT INTO set_logs VALUES ('draft-ex',1,8,NULL),('done-ex',1,10,40000);
+PRAGMA user_version=1;`;
+const folder = mkdtempSync(join(tmpdir(), 'hypertrophyiq-migration-'));
+try {
+  const file = join(folder, 'upgrade.db');
+  const fixture = new DatabaseSync(file);
+  fixture.exec(v1);
+  fixture.close();
+  let adapter = loadAdapter('native-sqlite', file);
+  assert.equal(adapter.api.activeWorkout().id, 'draft');
+  assert.equal(adapter.api.readWorkout('draft').exercises[0].sets[0].loadGrams, null);
+  assert.equal(adapter.api.completedWorkouts()[0].id, 'done');
+  assert.equal(adapter.api.readWorkout('done').exercises[0].sets[0].loadGrams, 40000);
+  const legacySet = adapter.api.readWorkout('done').exercises[0].sets[0];
+  assert.ok(legacySet.id);
+  assert.equal(legacySet.loggedAt, null, 'Unknown historical timestamps must remain unknown');
+  assert.equal(legacySet.rir, null);
+  adapter.api.saveMacros('2026-10-10', { proteinGrams: 120 });
+  adapter.close();
+  adapter = loadAdapter('native-sqlite', file);
+  assert.equal(adapter.api.readMacros('2026-10-10').proteinGrams, 120);
+  assert.equal(adapter.api.activeWorkout().id, 'draft');
+  assert.equal(adapter.api.readWorkout('done').exercises[0].sets[0].id, legacySet.id);
+  const fault = new DatabaseSync(file);
+  fault.exec("CREATE TRIGGER simulate_write_failure BEFORE INSERT ON set_logs BEGIN SELECT RAISE(ABORT, 'test write failure'); END;");
+  const pendingSet = { position: 2, reps: 6, loadGrams: 20000 };
+  assert.throws(() => adapter.api.saveSet('draft', 'draft-ex', pendingSet));
+  assert.equal(adapter.api.readWorkout('draft').exercises[0].sets.length, 1);
+  fault.exec('DROP TRIGGER simulate_write_failure');
+  fault.close();
+  adapter.api.saveSet('draft', 'draft-ex', pendingSet);
+  adapter.api.saveSet('draft', 'draft-ex', pendingSet);
+  assert.equal(adapter.api.readWorkout('draft').exercises[0].sets.length, 2);
+  adapter.close();
+  const upgraded = new DatabaseSync(file);
+  assert.equal(upgraded.prepare('PRAGMA user_version').get().user_version, 4);
+  upgraded.close();
+
+  // Frozen v2 shape is obtained from the independent v1 fixture plus the prior v2 migration.
+  const v2file = join(folder, 'v2.db');
+  const v2db = new DatabaseSync(v2file);
+  v2db.exec(v1 + `CREATE TABLE daily_macros(day TEXT PRIMARY KEY NOT NULL, readings TEXT NOT NULL);
+    CREATE TABLE daily_goals(id INTEGER PRIMARY KEY CHECK(id=1), targets TEXT NOT NULL);
+    INSERT INTO daily_macros VALUES('2026-10-10','{"proteinGrams":120}');
+    PRAGMA user_version=2;`);
+  v2db.close();
+  const v2adapter = loadAdapter('native-sqlite', v2file);
+  assert.equal(v2adapter.api.readMacros('2026-10-10').proteinGrams, 120);
+  assert.equal(v2adapter.api.readWorkout('draft').exercises[0].sets[0].reps, 8);
+  const v2fault = new DatabaseSync(v2file);
+  v2fault.exec("CREATE TRIGGER simulate_delete_failure BEFORE DELETE ON workout_sessions WHEN OLD.id='done' BEGIN SELECT RAISE(ABORT,'test delete failure'); END;");
+  assert.throws(() => v2adapter.api.deleteAllWorkouts());
+  assert.equal(v2adapter.api.exportWorkouts().sessions.length, 2, 'Failed deletion must preserve every session');
+  v2fault.exec('DROP TRIGGER simulate_delete_failure');
+  v2fault.close();
+  v2adapter.api.deleteAllWorkouts();
+  assert.equal(v2adapter.api.exportWorkouts().sessions.length, 0);
+  assert.equal(v2adapter.api.readMacros('2026-10-10').proteinGrams, 120);
+  v2adapter.close();
+  const deleted = loadAdapter('native-sqlite', v2file);
+  assert.equal(deleted.api.activeWorkout(), null);
+  assert.equal(deleted.api.completedWorkouts().length, 0);
+  deleted.close();
+
+  const v3brokenFile = join(folder, 'v3-rollback.db');
+  const v3broken = new DatabaseSync(v3brokenFile);
+  v3broken.exec(v1 + `CREATE TABLE daily_macros(day TEXT PRIMARY KEY NOT NULL, readings TEXT NOT NULL);
+    CREATE TABLE daily_goals(id INTEGER PRIMARY KEY, targets TEXT NOT NULL);
+    CREATE TABLE workout_preferences(existing TEXT); PRAGMA user_version=2;`);
+  const v2before = JSON.stringify(v3broken.prepare('SELECT * FROM sqlite_master ORDER BY name').all());
+  v3broken.close();
+  assert.throws(() => loadAdapter('native-sqlite', v3brokenFile).api.activeWorkout());
+  const v2recovered = new DatabaseSync(v3brokenFile);
+  assert.equal(v2recovered.prepare('PRAGMA user_version').get().user_version, 2);
+  assert.equal(JSON.stringify(v2recovered.prepare('SELECT * FROM sqlite_master ORDER BY name').all()), v2before);
+  v2recovered.close();
+
+  // Independent frozen v3 schema, including a failed v4 upgrade and retry.
+  const v3file = join(folder, 'v3-upgrade.db');
+  const v3fixture = new DatabaseSync(v3file);
+  v3fixture.exec(v1 + `
+    CREATE TABLE daily_macros(day TEXT PRIMARY KEY NOT NULL, readings TEXT NOT NULL);
+    CREATE TABLE daily_goals(id INTEGER PRIMARY KEY CHECK(id=1), targets TEXT NOT NULL);
+    ALTER TABLE set_logs ADD COLUMN set_id TEXT;
+    ALTER TABLE set_logs ADD COLUMN rir INTEGER CHECK(rir >= 0);
+    ALTER TABLE set_logs ADD COLUMN logged_at TEXT;
+    ALTER TABLE set_logs ADD COLUMN updated_at TEXT;
+    UPDATE set_logs SET set_id = 'stable-' || exercise_id;
+    CREATE UNIQUE INDEX stable_set_id ON set_logs(set_id);
+    CREATE TABLE workout_preferences(id INTEGER PRIMARY KEY CHECK(id=1), weight_unit TEXT NOT NULL CHECK(weight_unit IN ('lb','kg')));
+    INSERT INTO workout_preferences VALUES(1,'kg');
+    CREATE TABLE workout_routines(existing TEXT);
+    PRAGMA user_version=3;`);
+  const v3before = JSON.stringify(v3fixture.prepare('SELECT * FROM sqlite_master ORDER BY name').all());
+  v3fixture.close();
+  assert.throws(() => loadAdapter('native-sqlite', v3file).api.activeWorkout());
+  const v3recovered = new DatabaseSync(v3file);
+  assert.equal(v3recovered.prepare('PRAGMA user_version').get().user_version, 3);
+  assert.equal(JSON.stringify(v3recovered.prepare('SELECT * FROM sqlite_master ORDER BY name').all()), v3before);
+  assert.equal(v3recovered.prepare('SELECT set_id FROM set_logs WHERE exercise_id=?').get('done-ex').set_id, 'stable-done-ex');
+  v3recovered.exec('DROP TABLE workout_routines');
+  v3recovered.close();
+  const v4adapter = loadAdapter('native-sqlite', v3file);
+  assert.equal(v4adapter.api.readWeightUnit(), 'kg');
+  assert.equal(v4adapter.api.readWorkout('done').exercises[0].sets[0].id, 'stable-done-ex');
+  assert.equal(v4adapter.api.readWorkout('draft').template, null);
+  assert.equal(v4adapter.api.readRoutines().length, 0);
+  v4adapter.close();
+
+  const brokenFile = join(folder, 'rollback.db');
+  const broken = new DatabaseSync(brokenFile);
+  broken.exec(v1 + 'CREATE TABLE daily_goals (existing TEXT);');
+  const before = JSON.stringify(broken.prepare('SELECT * FROM sqlite_master ORDER BY name').all());
+  broken.close();
+  const failing = loadAdapter('native-sqlite', brokenFile);
+  assert.throws(() => failing.api.activeWorkout());
+  const recovered = new DatabaseSync(brokenFile);
+  assert.equal(recovered.prepare('PRAGMA user_version').get().user_version, 1);
+  assert.equal(JSON.stringify(recovered.prepare('SELECT * FROM sqlite_master ORDER BY name').all()), before);
+  assert.equal(recovered.prepare('SELECT count(*) AS count FROM set_logs').get().count, 2);
+  recovered.close();
+  console.log('Migration: draft/history preserved, disk reopen passed, write failure recovered without duplicate sets, failed upgrade rolled back without losing data.');
+} finally {
+  const target = resolve(folder);
+  assert.ok(target.startsWith(resolve(tmpdir()) + sep) && target.includes('hypertrophyiq-migration-'));
+  rmSync(target, { recursive: true, force: true });
+}
