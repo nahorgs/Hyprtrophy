@@ -15,8 +15,11 @@ patterns = [
 ]
 findings = []
 files = [p for directory in roots for p in directory.rglob('*')
-         if p.is_file() and p.suffix in {'.ts', '.tsx', '.cjs', '.js', '.py', '.json', '.yml', '.yaml'} and '__pycache__' not in p.parts]
+         if p.is_file() and p.suffix in {'.ts', '.tsx', '.cjs', '.js', '.py', '.ps1', '.cmd', '.json', '.yml', '.yaml'} and '__pycache__' not in p.parts]
 files += [root / 'apps/mobile' / name for name in ['app.json', 'eas.json', 'package.json']]
+launcher = root / 'Launch HypertrophyIQ.cmd'
+if launcher.is_file():
+    files.append(launcher)
 for file in files:
     for line_number, line in enumerate(file.read_text(encoding='utf-8').splitlines(), 1):
         if any(pattern.search(line) for pattern in patterns):

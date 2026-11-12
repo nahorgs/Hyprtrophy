@@ -50,7 +50,7 @@ export function validateSet(value: unknown): asserts value is SetLog {
 }
 
 function validateMetrics(value: unknown, goals: boolean): DailyGoals {
-  const keys = goals ? ['steps', 'activeCalories', 'proteinGrams', 'carbGrams', 'fatGrams'] :
+  const keys = goals ? ['steps', 'activeCalories', 'workoutMinutes', 'proteinGrams', 'carbGrams', 'fatGrams'] :
     ['proteinGrams', 'carbGrams', 'fatGrams'];
   if (!record(value)) throw new Error('Invalid metric data');
   const result: Record<string, number> = {};

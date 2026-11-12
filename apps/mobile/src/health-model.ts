@@ -1,5 +1,5 @@
 export type MacroTotals = { proteinGrams?: number; carbGrams?: number; fatGrams?: number };
-export type DailyGoals = MacroTotals & { steps?: number; activeCalories?: number };
+export type DailyGoals = MacroTotals & { steps?: number; activeCalories?: number; workoutMinutes?: number };
 
 export function caloriesFromMacros(macros?: MacroTotals): number | undefined {
   const values = [macros?.proteinGrams, macros?.carbGrams, macros?.fatGrams];

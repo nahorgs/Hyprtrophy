@@ -3,13 +3,14 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleShee
 import type { DailyGoals, MacroTotals } from './health-model';
 import { caloriesFromMacros } from './health-model';
 import { Icon, type IconName } from './icon';
-import { ActionRow, Button, Card, Copy, Field, Heading, IconBadge, usePalette, type Tone } from './ui';
+import { Button, Card, Copy, Field, Heading, IconBadge, usePalette, type Tone } from './ui';
 import { useReducedMotion } from './motion';
 import { GoalProgress } from './goal-progress';
+import { DistancePreferenceError, useDistanceReading } from './distance';
 
 export type ImportedDailyMetrics = {
   activity?: {
-    steps?: number; activeCalories?: number; workoutMinutes?: number; source?: string;
+    steps?: number; distanceMeters?: number; activeCalories?: number; workoutMinutes?: number; source?: string;
     stepsByInterval?: number[]; caloriesByInterval?: number[];
     sessions?: { name: string; minutes: number }[];
   };
@@ -18,7 +19,7 @@ export type ImportedDailyMetrics = {
 
 export const sampleImports: ImportedDailyMetrics = {
   activity: {
-    steps: 6842, activeCalories: 318, workoutMinutes: 65, source: 'Apple Health sample',
+    steps: 6842, distanceMeters: 4930, activeCalories: 318, workoutMinutes: 65, source: 'Apple Health sample',
     stepsByInterval: [90, 20, 30, 240, 725, 880, 640, 810, 1040, 920, 952, 495],
     caloriesByInterval: [4, 1, 2, 12, 27, 35, 20, 28, 54, 48, 59, 28],
     sessions: [{ name: 'Outdoor walk', minutes: 28 }, { name: 'Strength training', minutes: 37 }],
@@ -26,7 +27,7 @@ export const sampleImports: ImportedDailyMetrics = {
   nutrition: { proteinGrams: 118, carbGrams: 172, fatGrams: 54, source: 'MyFitnessPal sample' },
 };
 export const sampleGoals: DailyGoals = {
-  steps: 8000, activeCalories: 500, proteinGrams: 140, carbGrams: 210, fatGrams: 65,
+  steps: 8000, activeCalories: 500, workoutMinutes: 90, proteinGrams: 140, carbGrams: 210, fatGrams: 65,
 };
 
 export function SourceDetails({ source }: { source?: string }) {
@@ -53,6 +54,8 @@ type ReadingProps = {
   featured?: boolean;
   expanded?: boolean;
   onPress?: () => void;
+  detail?: string;
+  spokenDetail?: string;
 };
 
 const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
@@ -65,6 +68,7 @@ const macroFields = [
 const goalFields = [
   { key: 'steps', label: 'Steps' },
   { key: 'activeCalories', label: 'Active calories (kcal)' },
+  { key: 'workoutMinutes', label: 'Training time (min)' },
   ...macroFields,
 ] as const;
 
@@ -72,7 +76,7 @@ function hasValue(value?: number): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
-export function Reading({ label, value, goal, unit, tone, icon, featured, expanded, onPress, semanticColor }: ReadingProps) {
+export function Reading({ label, value, goal, unit, tone, icon, featured, expanded, onPress, semanticColor, detail, spokenDetail }: ReadingProps) {
   const colors = usePalette();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -84,26 +88,31 @@ export function Reading({ label, value, goal, unit, tone, icon, featured, expand
   const accessible = [
     label, amount === null ? 'No data' : amount + ' ' + spokenUnits[unit],
     percentage !== null ? Math.floor(percentage) + '% of goal' : null,
-    target !== null ? 'Goal ' + number.format(target) + ' ' + spokenUnits[unit] : null,
+    target !== null ? 'Goal ' + number.format(target) + ' ' + spokenUnits[unit] : 'No daily goal set',
+    spokenDetail,
   ].filter(Boolean).join(', ');
   const content = <>
     <View style={styles.readingHeader}>
-      <View style={styles.metricHeading}><IconBadge name={icon} tone={tone} small />
+      <View style={styles.metricHeading}><Icon name={icon} size={20} color={semanticColor ?? colors[tone]} />
         {onPress && <Text style={[styles.label, { color: muted }]}>{label}</Text>}
       </View>
       {onPress ? expanded ? <Text style={[styles.disclosure, { color: muted }]}>−</Text> :
         <Icon name="next" color={muted} size={16} /> : null}
     </View>
     {!onPress && <Text style={[styles.label, { color: muted }]}>{label}</Text>}
-    <Text style={[onPress ? styles.largeValue : styles.value, featured && styles.featuredValue, { color: text }]}>
-      {amount ?? '—'}{amount !== null ? <Text style={[styles.unit, { color: muted }]}>{' ' + unit}</Text> : null}
-    </Text>
-    {target !== null ? <View style={styles.progress}>
-      <GoalProgress value={value} goal={target} color={semanticColor ?? colors[tone]} />
+    <View style={styles.readingValue}>
+      <View style={styles.valueLine}>
+        <Text style={[onPress ? styles.largeValue : styles.value, featured && styles.featuredValue, { color: text }]}>{amount ?? '—'}</Text>
+        {amount !== null ? <Text style={[styles.unit, { color: muted }]}>{unit}</Text> : null}
+      </View>
+      {detail ? <Text style={[styles.hint, { color: muted }]}>{detail}</Text> : null}
+    </View>
+    <View style={styles.progress}>
+      <GoalProgress value={value} goal={target ?? undefined} color={semanticColor ?? colors[tone]} />
       <Text style={[styles.hint, { color: muted }]}>
-        {percentage === null ? 'Goal ' : Math.floor(percentage) + '% of '}{number.format(target)} {unit}
+        {target === null ? 'No daily goal set' : (percentage === null ? 'Goal ' : Math.floor(percentage) + '% of ') + number.format(target) + ' ' + unit}
       </Text>
-    </View> : null}
+    </View>
   </>;
   return onPress ? (
     <Pressable accessibilityRole="button" accessibilityLabel={accessible} accessibilityState={{ expanded }} aria-expanded={expanded}
@@ -206,6 +215,7 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
   onSaveGoals: (goals: DailyGoals) => void; initialDetail?: ActivitySection;
 }) {
   const colors = usePalette();
+  const distance = useDistanceReading(activity?.distanceMeters);
   const { width, fontScale } = useWindowDimensions();
   const stacked = width < 320 || fontScale > 1.4;
   const [expanded, setExpanded] = useState<ActivitySection | undefined>(initialDetail);
@@ -220,19 +230,22 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
   return (
     <>
       <View style={styles.sectionHeader}>
-          <View style={styles.grow}><Heading>Daily totals</Heading>
+          <View style={styles.grow}><Heading>Daily activity</Heading>
         </View>
         <Button label={expanded === 'goals' ? 'Close goals' : 'Edit goals'} quiet onPress={() => toggle('goals')} />
       </View>
       <View style={[styles.row, stacked && styles.stacked]}>
         <Reading label="Steps" value={activity?.steps} goal={goals?.steps} unit="steps" tone="teal" icon="steps" semanticColor={colors.movement}
+          detail={distance.text} spokenDetail={distance.spoken}
           expanded={expanded === 'steps'} onPress={() => toggle('steps')} />
         <Reading label="Active calories" value={activity?.activeCalories} goal={goals?.activeCalories} unit="kcal" tone="orange" icon="flame" semanticColor={colors.energy}
           expanded={expanded === 'calories'} onPress={() => toggle('calories')} />
       </View>
+      <DistancePreferenceError failed={distance.failed} refresh={distance.refresh} />
       {(expanded === 'steps' || expanded === 'calories') && (
         <Card>
           <Heading>{expanded === 'steps' ? 'Step count' : 'Active calories burned'}</Heading>
+          {expanded === 'steps' ? <><Copy>{distance.text}</Copy><Copy>Walking and running distance. Choose miles or kilometers in Settings.</Copy></> : null}
           <Copy>{activity?.source ? 'Source: ' + activity.source : 'Readings from a connected health app will appear here.'}</Copy>
           {intervals && <ActivityBreakdown key={expanded} values={intervals} unit={expanded === 'steps' ? 'steps' : 'kcal'} />}
         </Card>
@@ -241,8 +254,10 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
         <MetricsEditor kind="goals" values={goals ?? {}} onCancel={() => setExpanded(undefined)}
           onSave={values => { onSaveGoals(values); setExpanded(undefined); setMessage('Daily goals saved.'); }} />
       )}
-      <ActionRow icon="clock" tone="blue" title="Workout time" detail={hasValue(activity?.workoutMinutes) ? number.format(activity.workoutMinutes) + ' min' : 'No imported sessions'}
-        trailing={expanded === 'time' ? '−' : '›'} expanded={expanded === 'time'} onPress={() => toggle('time')} />
+      <View style={styles.row}>
+        <Reading label="Training time" value={activity?.workoutMinutes} goal={goals?.workoutMinutes} unit="min"
+          tone="blue" icon="clock" semanticColor={colors.training} expanded={expanded === 'time'} onPress={() => toggle('time')} />
+      </View>
       {expanded === 'time' && <Card>
         <Heading>Imported sessions</Heading>
         {activity?.sessions?.length ? <>
@@ -343,17 +358,19 @@ const styles = StyleSheet.create({
   grow: { flex: 1, minWidth: 0 },
   row: { flexDirection: 'row', gap: 9 },
   stacked: { flexDirection: 'column' },
-  reading: { flex: 1, minWidth: 0, gap: 7 },
+  reading: { flex: 1, minWidth: 0, gap: 8 },
+  readingValue: { flexGrow: 1, gap: 4 },
+  valueLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 6 },
   readingHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 3 },
   metricHeading: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  tile: { borderBottomWidth: 1, paddingVertical: 8, minHeight: 120 },
+  tile: { borderBottomWidth: 1, paddingVertical: 10, minHeight: 136 },
   label: { fontSize: 13, fontFamily: 'ManropeBold', flexShrink: 1 },
-  largeValue: { fontSize: 30, fontFamily: 'ManropeBold', letterSpacing: -0.9, fontVariant: ['tabular-nums'] },
+  largeValue: { fontSize: 30, fontFamily: 'ManropeSemiBold', letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
   value: { fontSize: 23, fontFamily: 'ManropeBold', fontVariant: ['tabular-nums'], letterSpacing: -0.45 },
   featuredValue: { fontSize: 42, letterSpacing: -1.4 },
   unit: { fontSize: 12, fontFamily: 'ManropeSemiBold' },
   disclosure: { fontSize: 16, fontFamily: 'ManropeBold' },
-  progress: { gap: 4 },
+  progress: { gap: 6, marginTop: 4 },
   track: { height: 6, borderRadius: 5, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 5 },
   hint: { fontSize: 12, lineHeight: 17 },

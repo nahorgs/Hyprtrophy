@@ -9,6 +9,8 @@ import { deleteAllWorkouts, exportWorkouts, readWeightUnit, saveWeightUnit } fro
 import { shareWorkoutExport } from '../src/workout-sharing';
 import type { WeightUnit } from '../src/workout-model';
 import { useRouter } from 'expo-router';
+import { readDistanceUnit, saveDistanceUnit } from '../src/preferences';
+import type { DistanceUnit } from '../src/distance-model';
 
 const options: { key: AppearancePreference; title: string; description: string; icon: IconName }[] = [
   { key: 'system', title: 'System', description: 'Match your device’s appearance', icon: 'system' },
@@ -51,6 +53,9 @@ export default function Settings() {
   const colors = usePalette();
   const [saved, setSaved] = useState(false);
   const { data: unit, failed: unitFailed, refresh: refreshUnit } = useLocalData(readWeightUnit);
+  const { data: distanceUnit, failed: distanceFailed, refresh: refreshDistance } = useLocalData(readDistanceUnit);
+  const [distanceStatus, setDistanceStatus] = useState('');
+  const [distanceError, setDistanceError] = useState('');
   const [dataStatus, setDataStatus] = useState('');
   const [dataError, setDataError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -59,6 +64,12 @@ export default function Settings() {
   function changeUnit(next: WeightUnit) {
     try { saveWeightUnit(next); refreshUnit(); setDataError(''); setDataStatus('Weight unit saved. Existing weights are unchanged.'); }
     catch { setDataError('Couldn’t save the weight unit. Try again.'); }
+  }
+  function changeDistanceUnit(next: DistanceUnit) {
+    try {
+      saveDistanceUnit(next); refreshDistance(); setDistanceError('');
+      setDistanceStatus('Distance unit saved. Distances now display in ' + (next === 'mi' ? 'miles.' : 'kilometers.'));
+    } catch { setDistanceStatus(''); setDistanceError('Couldn’t save the distance unit. Your previous choice is kept. Try again.'); }
   }
   async function exportData() {
     if (exportPending.current) return;
@@ -99,6 +110,19 @@ export default function Settings() {
           selected={unit === value} onPress={() => changeUnit(value)} />)}
       </View>
       {unitFailed ? <><Copy alert>Your saved weight unit couldn’t load.</Copy><Button label="Retry weight unit" onPress={refreshUnit} /></> : null}
+    </Card>
+    <Card>
+      <Heading>Distance units</Heading>
+      <Copy>Show distance traveled alongside steps in miles or kilometers. Changing units keeps the original distance unchanged.</Copy>
+      <View style={styles.unitActions}>
+        {(['mi', 'km'] as const).map(value => <Button key={value} label={value === 'mi' ? 'Miles (mi)' : 'Kilometers (km)'}
+          selected={!distanceFailed && distanceUnit === value} disabled={distanceUnit === undefined && !distanceFailed}
+          onPress={() => changeDistanceUnit(value)} />)}
+      </View>
+      {distanceFailed ? <><Copy alert>Your saved distance unit couldn’t load. Choose a unit to replace it, or retry.</Copy><Button label="Retry distance unit" onPress={refreshDistance} /></> :
+        distanceUnit === undefined ? <Copy>Opening distance preference…</Copy> : null}
+      {distanceStatus ? <Copy status>{distanceStatus}</Copy> : null}
+      {distanceError ? <Copy alert>{distanceError}</Copy> : null}
     </Card>
     <Card>
       <Heading>Your workout data</Heading>

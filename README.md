@@ -4,7 +4,7 @@ Local-first Expo fitness app: workout logging, activity and macro goals, progres
 
 ## Start
 
-Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In another terminal run `npm run live:viewer` and open http://127.0.0.1:8101/.
+Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In another terminal run `npm run live:viewer` and open http://127.0.0.1:8101/. On Windows, after installing dependencies, double-click `Launch HypertrophyIQ.cmd` to start both services and open the viewer.
 
 ## Documentation
 

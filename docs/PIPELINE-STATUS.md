@@ -76,3 +76,23 @@ Personal routines, immutable session snapshots, earlier exercise sets and schema
 ## GitHub connection resolved
 
 The private nahorgs/HypertrophyIQ upload is verified, including the remote commit and 99-file source tree. Its first GitHub Actions run started; a pass is not claimed. See GITHUB-UPLOAD.md for the exact evidence and reviewed checkout. Earlier statements about unverified publication/remote CI describe the state before this upload. Apple payment is not required to continue the free-development and content-preparation work documented in FREE-DEVELOPMENT.md.
+
+## Latest continuation: exercise history
+
+Workouts → Trends now offers searchable exact-name exercise history with up to ten recent saved entries and links to original workouts. Both adapters exclude drafts, preserve missing/zero load and RIR, and keep duplicate exercise entries distinct. No migration, remote feature or reviewed coaching content was added. See [implementation, security/accessibility evidence and pending acceptance](EXERCISE-HISTORY-2026-11-11.md).
+
+All ten local checks and separate web/iOS/Android exports passed. A fresh live dependency audit still reports three high and four moderate affected packages; release remains blocked. The final integrated report is in local-validation.json. Current rendered/browser accessibility and native-device checks remain unverified after the UI automation stopped on user activity; no M0–M3 exit gate is marked passed.
+
+## Local launch recovery
+
+November 11: the app at localhost:8099 and phone viewer at 127.0.0.1:8101 were both stopped, producing Chrome's ERR_CONNECTION_REFUSED page. Restarted both as hidden background processes with the compatible Node runtime. Both HTML endpoints and the development JavaScript bundle returned HTTP 200. Reopened the viewer and confirmed the Overview renders in Windows Chrome at the viewer's 430px setting with the existing dark theme and saved workout summary. This verifies launch/render recovery only; no new exercise-history interaction, native runtime or accessibility conformance result is inferred.
+
+Added `Launch HypertrophyIQ.cmd` and `scripts/start-app.ps1`. The launcher finds Node 22.13+, starts missing services, waits for readiness, reuses running HypertrophyIQ services, leaves unrelated services untouched and opens the viewer. Startup logs stay in ignored `.expo/dev/logs`. PowerShell syntax, repeated launch with both services running, and browser opening were checked. No saved workouts, preferences or browser storage were changed.
+
+## Distance units
+
+Steps now includes separate distance traveled, with a persisted miles/kilometers choice in Settings. Current distance remains illustrative; missing historical readings are unrecorded. All eleven implementation checks and all three platform exports passed. The advisory check remains failing (three high/four moderate affected packages). See [distance behavior, integrity, rendered evidence and remaining acceptance](DISTANCE-UNITS.md). No native-device, complete accessibility or release approval is inferred.
+
+## Daily activity and training-time bars
+
+Renamed Daily totals to Daily activity, standardized the Steps/Active calories value areas and progress tracks, and added training-time bars in Overview/Activity. Activity → Edit goals now supports an optional daily minutes target; existing stored goals remain valid without it. All eleven implementation checks and all platform exports passed; the advisory gate remains failing. See [data, accessibility, recovery and unverified rendered acceptance](TRAINING-TIME-2026-11-11.md). No current visual, native-device or release approval is inferred from these passes.

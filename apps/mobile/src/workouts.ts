@@ -2,7 +2,7 @@ import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { cleanExerciseName, isPastOrToday, localDay, type ExerciseLog, type SetLog, type Workout, type WorkoutSummary } from './workout-model';
 import type { DailyGoals, MacroTotals } from './health-model';
 import { validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
-import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise } from './workout-model';
+import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry } from './workout-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const schema = `
@@ -199,6 +199,30 @@ export function previousExercise(workoutId: string, name: string): PreviousExerc
        logged_at AS loggedAt, updated_at AS updatedAt FROM set_logs WHERE exercise_id = ? ORDER BY position`, row.exerciseId);
   for (const set of sets) validateSet(set);
   return { day: row.day, sets };
+}
+
+export function loggedExerciseNames(): string[] {
+  const rows = database().getAllSync<{ name: string }>(
+    `SELECT DISTINCT e.name FROM session_exercises e JOIN workout_sessions w ON w.id = e.workout_id
+     WHERE w.completed_at IS NOT NULL AND EXISTS (SELECT 1 FROM set_logs s WHERE s.exercise_id = e.id)`);
+  return rows.map(row => cleanExerciseName(row.name)).sort();
+}
+
+export function exerciseHistory(name: string): ExerciseHistoryEntry[] {
+  const db = database();
+  const rows = db.getAllSync<Omit<ExerciseHistoryEntry, 'sets'>>(
+    `SELECT w.id AS workoutId, e.id AS exerciseId, w.day FROM workout_sessions w
+     JOIN session_exercises e ON e.workout_id = w.id
+     WHERE w.completed_at IS NOT NULL AND e.name = ?
+       AND EXISTS (SELECT 1 FROM set_logs s WHERE s.exercise_id = e.id)
+     ORDER BY w.day DESC, w.completed_at DESC, w.id DESC, e.position ASC LIMIT 10`, cleanExerciseName(name));
+  return rows.map(row => {
+    const sets = db.getAllSync<SetLog>(
+      `SELECT position, reps, load_grams AS loadGrams, set_id AS id, rir,
+         logged_at AS loggedAt, updated_at AS updatedAt FROM set_logs WHERE exercise_id = ? ORDER BY position`, row.exerciseId);
+    for (const set of sets) validateSet(set);
+    return { ...row, sets };
+  });
 }
 
 export function addExercise(workoutId: string, name: string): ExerciseLog {

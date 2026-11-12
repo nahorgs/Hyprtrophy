@@ -48,12 +48,12 @@ def write(relative, data):
     p.write_bytes(data)
     manifest.append({'file': p.relative_to(target).as_posix(), 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)})
 
-for name in ['AGENTS.md', 'PRODUCT.md', 'DESIGN.md']:
+for name in ['AGENTS.md', 'PRODUCT.md', 'DESIGN.md', 'Launch HypertrophyIQ.cmd']:
     write(Path(name), (root / name).read_bytes())
 workflow = Path('.github/workflows/validate.yml')
 if (root / workflow).is_file():
     write(workflow, (root / workflow).read_bytes())
-for folder, suffixes in [('docs', {'.md', '.json'}), ('scripts', {'.py'}), ('research', {'.py', '.md', '.json', '.sha256'})]:
+for folder, suffixes in [('docs', {'.md', '.json'}), ('scripts', {'.py', '.ps1'}), ('research', {'.py', '.md', '.json', '.sha256'})]:
     for p in sorted((root / folder).rglob('*')):
         if p.is_file() and p.suffix in suffixes and '__pycache__' not in p.parts:
             write(p.relative_to(root), p.read_bytes())
@@ -113,7 +113,7 @@ Local-first Expo fitness app: workout logging, activity and macro goals, progres
 
 ## Start
 
-Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In another terminal run `npm run live:viewer` and open http://127.0.0.1:8101/.
+Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In another terminal run `npm run live:viewer` and open http://127.0.0.1:8101/. On Windows, after installing dependencies, double-click `Launch HypertrophyIQ.cmd` to start both services and open the viewer.
 
 ## Documentation
 

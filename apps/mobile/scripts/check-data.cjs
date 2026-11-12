@@ -74,6 +74,12 @@ if (require.main === module) for (const platform of ['web', 'native-sqlite']) {
   assert.equal(w.readMacros('2026-10-16'), undefined);
   w.saveGoals({ steps: 9000, activeCalories: 600 });
   assert.equal(w.readGoals().steps, 9000);
+  assert.equal(w.readGoals().workoutMinutes, undefined, 'Older goals do not acquire an invented training target');
+  w.saveGoals({ ...w.readGoals(), workoutMinutes: 45 });
+  assert.equal(w.readGoals().workoutMinutes, 45);
+  assert.equal(w.readGoals().activeCalories, 600, 'Adding training time preserves other supplied goals');
+  w.saveGoals({ ...w.readGoals(), workoutMinutes: 30.5 });
+  assert.equal(w.readGoals().workoutMinutes, 30.5, 'Fractional minutes remain valid');
   assert.ok(w.parseSet('0', '100').error);
   assert.ok(w.parseSet('8', '-1').error);
   assert.equal(w.parseSet('8', '').value.loadGrams, null);
@@ -115,9 +121,12 @@ if (require.main === module) for (const platform of ['web', 'native-sqlite']) {
     assert.throws(() => w.saveMacros('2026-10-15', macros));
     assert.equal(w.readMacros('2026-10-15').proteinGrams, 120);
   }
-  for (const goals of [{ steps: 1.5 }, { steps: 0 }, { activeCalories: -1 }, { steps: Infinity }]) {
+  for (const goals of [{ steps: 1.5 }, { steps: 0 }, { activeCalories: -1 }, { steps: Infinity },
+    { workoutMinutes: 0 }, { workoutMinutes: -1 }, { workoutMinutes: Infinity }, { workoutMinutes: '45' },
+    { workoutMinutes: Number.MAX_SAFE_INTEGER + 1 }]) {
     assert.throws(() => w.saveGoals(goals));
     assert.equal(w.readGoals().steps, 9000);
+    assert.equal(w.readGoals().workoutMinutes, 30.5, 'Rejected training targets preserve the last saved goals');
   }
   assert.throws(() => w.saveSet('wrong-session', exercise.id, { position: 1, reps: 1, loadGrams: null }));
   if (platform === 'web') {

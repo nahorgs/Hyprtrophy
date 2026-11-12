@@ -14,6 +14,7 @@ export type SetLog = {
 export type TemplateSnapshot = { id: string; version: number; name: string };
 export type Routine = TemplateSnapshot & { exercises: string[] };
 export type PreviousExercise = { day: string; sets: SetLog[] };
+export type ExerciseHistoryEntry = { workoutId: string; exerciseId: string; day: string; sets: SetLog[] };
 export type ExerciseLog = { id: string; name: string; sets: SetLog[] };
 export type Workout = {
   id: string;

@@ -65,7 +65,9 @@ Record actual platform, OS, build, screen reader, text scale, theme and result. 
 
 ## Initial implementation record
 
-Latest increment: see the [November 11 execution record](DEVELOPMENT-2026-11-11.md) for units/RIR/provenance, export/delete controls, field-error associations/focus, navigation guards, dependency alignment and test evidence. Live dependency auditing is a failing release gate (3 high/4 moderate affected packages). Source credential-pattern checks are implemented but deliberately limited. Rendered and native accessibility verification is pending because the browser verification surface stopped and no signed device build is available.
+Latest exercise-history increment: see [November 11 history evidence](EXERCISE-HISTORY-2026-11-11.md) for local assets, input/read boundaries, corruption preservation, accessibility states, recovery, automated results and remaining rendered/native acceptance. Live dependency audit still fails the release gate with three high and four moderate affected packages. No new remote feature or permission is introduced.
+
+Earlier increment: see the [November 11 execution record](DEVELOPMENT-2026-11-11.md) for units/RIR/provenance, export/delete controls, field-error associations/focus, navigation guards, dependency alignment and test evidence. Live dependency auditing is a failing release gate (3 high/4 moderate affected packages). Source credential-pattern checks are implemented but deliberately limited. Rendered and native accessibility verification is pending because the browser verification surface stopped and no signed device build is available.
 
 November 11, 2026:
 

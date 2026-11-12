@@ -1,7 +1,7 @@
 import { cleanExerciseName, isPastOrToday, localDay, type ExerciseLog, type SetLog, type Workout, type WorkoutSummary } from './workout-model';
 import type { DailyGoals, MacroTotals } from './health-model';
 import { validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
-import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise } from './workout-model';
+import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry } from './workout-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const storageKey = 'hypertrophyiq.preview.workouts.v1';
@@ -89,6 +89,22 @@ export function previousExercise(workoutId: string, name: string): PreviousExerc
     if (exercise) return { day: workout.day, sets: exercise.sets };
   }
   return null;
+}
+
+export function loggedExerciseNames(): string[] {
+  return [...new Set(read().filter(workout => workout.completedAt !== null)
+    .flatMap(workout => workout.exercises.filter(exercise => exercise.sets.length > 0).map(exercise => exercise.name)))].sort();
+}
+
+// Keep exact names separate until a reviewed catalog provides exercise identity.
+export function exerciseHistory(name: string): ExerciseHistoryEntry[] {
+  const cleaned = cleanExerciseName(name);
+  return read().filter(workout => workout.completedAt !== null)
+    .sort((left, right) => right.day.localeCompare(left.day) ||
+      right.completedAt!.localeCompare(left.completedAt!) || right.id.localeCompare(left.id))
+    .flatMap(workout => workout.exercises.filter(exercise => exercise.name === cleaned && exercise.sets.length > 0)
+      .map(exercise => ({ workoutId: workout.id, exerciseId: exercise.id, day: workout.day,
+        sets: [...exercise.sets].sort((left, right) => left.position - right.position) }))).slice(0, 10);
 }
 
 function findWorkout(workouts: Workout[], id: string) {

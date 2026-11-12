@@ -6,6 +6,7 @@ import { Button, Card, Copy, Heading, IconBadge, Page, WorkoutCard, useLocalData
 import { dayDate, type WorkoutSummary } from '../src/workout-model';
 import { activeWorkoutId, completedWorkouts, displayDay, localDay } from '../src/workouts';
 import { Routines } from '../src/routines';
+import { ExerciseHistory } from '../src/exercise-history';
 
 function readTraining() {
   return { workouts: completedWorkouts(), active: activeWorkoutId() };
@@ -38,7 +39,7 @@ export default function History() {
       {failed ? <><Copy alert>Your workout history couldn’t open.</Copy><Button label="Retry" onPress={refresh} /></> :
         !data ? <Copy>Opening your workouts…</Copy> :
         section === 'Routines' ? <Routines day={day} active={Boolean(data.active)} unavailable={failed} /> :
-        section === 'Trends' ? <WeeklyTrends workouts={data.workouts} /> : <>
+        section === 'Trends' ? <><WeeklyTrends workouts={data.workouts} /><ExerciseHistory /></> : <>
           <View style={styles.filter}>
             <Heading>Saved workouts</Heading>
             <Button label={selectedDayOnly ? 'Show all dates' : 'Filter to selected day'}

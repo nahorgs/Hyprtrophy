@@ -8,7 +8,7 @@ ios. iPhone is the primary experience; retain the existing responsive web previe
 Existing Expo / React Native app in apps/mobile. Preserve the stack unless a concrete capability warrants a separately evaluated native implementation.
 
 ## Purpose and workflows
-Primary focus: health metrics, workout metrics, fast workout logging, and tracking growth over time. Include editable workout history, daily steps, active calories, workout duration and user-defined goals. Full calendar access supports historical entries. Offline persistence matters. Existing daily macro totals are supporting health metrics, not a meal diary.
+Primary focus: health metrics, workout metrics, fast workout logging, and tracking growth over time. Include editable workout history, daily steps with distance traveled, active calories, workout duration and user-defined goals. Settings provides a saved miles/kilometers distance preference. Full calendar access supports historical entries. Offline persistence matters. Existing daily macro totals are supporting health metrics, not a meal diary.
 
 ## Confirmed direction
 Minimalist, premium, carefully crafted interfaces; maroon #800000 identity with conventional predominantly white/light and black/dark themes. Accessible interactions and readable data take priority over decorative effects.
