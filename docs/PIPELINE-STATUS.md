@@ -72,3 +72,7 @@ The subsequent UI and profile increment passed local checks and all three platfo
 ## Latest MVP continuation
 
 Personal routines, immutable session snapshots, earlier exercise sets and schema v4 are implemented. The latest local-validation.json passes nine checks plus all three platform exports after moving Hermes intermediates into ignored project storage. GitHub CI is configured and locally parsed, but has not run remotely. Expanded limited credential scanning passed across 61 files. Latest rendered/browser and native-device verification remain pending. The user confirmed signing accounts are not set up. See MVP-CHECKLIST.md for the exact remaining criteria; no complete milestone exit gate or release approval is inferred from these local passes.
+
+## GitHub connection resolved
+
+The private nahorgs/HypertrophyIQ upload is verified, including the remote commit and 99-file source tree. Its first GitHub Actions run started; a pass is not claimed. See GITHUB-UPLOAD.md for the exact evidence and reviewed checkout. Earlier statements about unverified publication/remote CI describe the state before this upload. Apple payment is not required to continue the free-development and content-preparation work documented in FREE-DEVELOPMENT.md.

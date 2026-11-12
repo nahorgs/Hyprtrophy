@@ -56,13 +56,13 @@
   },
   {
     "file": "docs/MVP-CHECKLIST.md",
-    "sha256": "1811a297fa5c8906ef81c264492e8e7ca52628fc8bc12418bcf6fecad692d1cd",
-    "bytes": 5850
+    "sha256": "271eccf1e2c68793194790e22b46928fc9caf6a74ed585c0d0b329e489fb85e6",
+    "bytes": 5926
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "84b19759f42f2597fd4b54cb017b75823cfa9ec950509d7394bf3536a7320490",
-    "bytes": 9875
+    "sha256": "f29135fdabcf22a39e5577d1a8fb26ca358a8dea1734d090ab7ef27c5211402e",
+    "bytes": 10365
   },
   {
     "file": "docs/plans/ios.md",
@@ -488,5 +488,10 @@
     "file": "UPLOAD-REVIEW.md",
     "sha256": "d6704ef0f2d64baa98fd880ee59e4aae8c2067c616677766989921efe409eb9f",
     "bytes": 1344
+  },
+  {
+    "file": "docs/GITHUB-UPLOAD.md",
+    "sha256": "2a670810d20ef57f967090140edf37565bf731c425d093f150fdfc5ceb064a30",
+    "bytes": 2247
   }
 ]
