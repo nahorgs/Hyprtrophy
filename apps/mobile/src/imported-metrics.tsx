@@ -1,12 +1,16 @@
-import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { createRef, useEffect, useRef, useState, type ReactNode } from 'react';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type TextInputInstance } from 'react-native';
+import { GlassSheen, useGlass } from './glass';
 import type { DailyGoals, MacroTotals } from './health-model';
-import { caloriesFromMacros } from './health-model';
+import { calorieGoalProgress, caloriesFromMacros } from './health-model';
 import { Icon, type IconName } from './icon';
 import { Button, Card, Copy, Field, Heading, IconBadge, usePalette, type Tone } from './ui';
 import { useReducedMotion } from './motion';
 import { GoalProgress } from './goal-progress';
 import { DistancePreferenceError, useDistanceReading } from './distance';
+import { labelCase } from './label-case';
+import { Cascade } from './scroll-cascade';
+import { GoalRing } from './metric-visuals';
 
 export type ImportedDailyMetrics = {
   activity?: {
@@ -27,19 +31,24 @@ export const sampleImports: ImportedDailyMetrics = {
   nutrition: { proteinGrams: 118, carbGrams: 172, fatGrams: 54, source: 'MyFitnessPal sample' },
 };
 export const sampleGoals: DailyGoals = {
-  steps: 8000, activeCalories: 500, workoutMinutes: 90, proteinGrams: 140, carbGrams: 210, fatGrams: 65,
+  steps: 8000, activeCalories: 500, workoutMinutes: 90, caloriesConsumed: 2000, proteinGrams: 140, carbGrams: 210, fatGrams: 65,
 };
 
-export function SourceDetails({ source }: { source?: string }) {
+export function SourceDetails({ source, exampleGoals = false }: { source?: string; exampleGoals?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
   const colors = usePalette();
   return <View>
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(!open)}
-      style={({ pressed }) => ({ minHeight: 44, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: pressed ? colors.soft : 'transparent' })}>
-      <Icon name="system" color={colors.accent} size={15} /><Text style={{ fontFamily: 'Manrope', fontSize: 12, color: colors.accent }}>About these readings</Text>
+      onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+      style={({ pressed }) => ({ minHeight: 44, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 8,
+        backgroundColor: pressed ? colors.soft : 'transparent',
+        ...(focused ? { outlineWidth: 2, outlineStyle: 'solid' as const, outlineOffset: 2, outlineColor: colors.accent } : {}) })}>
+      <Icon name="system" color={colors.accent} size={15} /><Text style={{ fontFamily: 'DMSans', fontSize: 12, color: colors.accent }}>About These Readings</Text>
       <Icon name={open ? 'close' : 'next'} color={colors.accent} size={12} />
     </Pressable>
-    {open && <Copy>{source ?? 'No readings for this date.'}{source?.includes('sample') ? ' — Illustrative preview data. No live connection is active; targets may also be examples.' : ''}</Copy>}
+    {open && <Copy>{source ?? 'No readings for this date.'}{source?.includes('sample') ? ' — Illustrative preview data. No live connection is active; targets may also be examples.' : ''}
+      {exampleGoals ? ' Targets are illustrative until you save your own goals.' : ''}</Copy>}
   </View>;
 }
 
@@ -50,6 +59,7 @@ type ReadingProps = {
   unit: 'steps' | 'kcal' | 'min' | 'g';
   tone: Tone;
   semanticColor?: string;
+  surfaceColor?: string;
   icon: IconName;
   featured?: boolean;
   expanded?: boolean;
@@ -67,7 +77,8 @@ const macroFields = [
 ] as const;
 const goalFields = [
   { key: 'steps', label: 'Steps' },
-  { key: 'activeCalories', label: 'Active calories (kcal)' },
+  { key: 'activeCalories', label: 'Energy Burned (kcal)' },
+  { key: 'caloriesConsumed', label: 'Calorie Target (kcal)' },
   { key: 'workoutMinutes', label: 'Training time (min)' },
   ...macroFields,
 ] as const;
@@ -76,7 +87,8 @@ function hasValue(value?: number): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
-export function Reading({ label, value, goal, unit, tone, icon, featured, expanded, onPress, semanticColor, detail, spokenDetail }: ReadingProps) {
+export function Reading({ label, value, goal, unit, tone, icon, featured, expanded, onPress, semanticColor, surfaceColor, detail, spokenDetail }: ReadingProps) {
+  const glass = useGlass();
   const colors = usePalette();
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -94,12 +106,12 @@ export function Reading({ label, value, goal, unit, tone, icon, featured, expand
   const content = <>
     <View style={styles.readingHeader}>
       <View style={styles.metricHeading}><Icon name={icon} size={20} color={semanticColor ?? colors[tone]} />
-        {onPress && <Text style={[styles.label, { color: muted }]}>{label}</Text>}
+        {onPress && <Text style={[styles.label, { color: muted }]}>{labelCase(label)}</Text>}
       </View>
       {onPress ? expanded ? <Text style={[styles.disclosure, { color: muted }]}>−</Text> :
         <Icon name="next" color={muted} size={16} /> : null}
     </View>
-    {!onPress && <Text style={[styles.label, { color: muted }]}>{label}</Text>}
+    {!onPress && <Text style={[styles.label, { color: muted }]}>{labelCase(label)}</Text>}
     <View style={styles.readingValue}>
       <View style={styles.valueLine}>
         <Text style={[onPress ? styles.largeValue : styles.value, featured && styles.featuredValue, { color: text }]}>{amount ?? '—'}</Text>
@@ -108,22 +120,23 @@ export function Reading({ label, value, goal, unit, tone, icon, featured, expand
       {detail ? <Text style={[styles.hint, { color: muted }]}>{detail}</Text> : null}
     </View>
     <View style={styles.progress}>
-      <GoalProgress value={value} goal={target ?? undefined} color={semanticColor ?? colors[tone]} />
+      <GoalRing value={value} goal={target ?? undefined} color={semanticColor ?? colors[tone]} size={64} />
       <Text style={[styles.hint, { color: muted }]}>
         {target === null ? 'No daily goal set' : (percentage === null ? 'Goal ' : Math.floor(percentage) + '% of ') + number.format(target) + ' ' + unit}
       </Text>
     </View>
   </>;
   return onPress ? (
-    <Pressable accessibilityRole="button" accessibilityLabel={accessible} accessibilityState={{ expanded }} aria-expanded={expanded}
+    <Cascade style={styles.readingSlot}><Pressable accessibilityRole="button" accessibilityLabel={accessible} accessibilityState={{ expanded }} aria-expanded={expanded}
       onPress={onPress} onHoverIn={() => setHovered(true)} onHoverOut={() => setHovered(false)}
       onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
       style={({ pressed }) => [styles.reading, styles.tile, {
-        backgroundColor: hovered || pressed || expanded ? colors.soft : colors.card,
-        borderColor: expanded ? (semanticColor ?? colors[tone]) : colors.line,
+        ...glass, backgroundColor: hovered || pressed ? colors.hover : glass.backgroundColor,
+        borderColor: expanded || hovered || pressed ? (semanticColor ?? colors[tone]) : glass.borderColor,
       }, focused && { outlineColor: colors.accent, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 2 }]}>
+      <GlassSheen />
       {content}
-    </Pressable>
+    </Pressable></Cascade>
   ) : <View accessible accessibilityLabel={accessible} style={styles.reading}>{content}</View>;
 }
 
@@ -136,6 +149,9 @@ function MetricsEditor({ kind, values, onSave, onCancel }: {
   const fields = kind === 'goals' ? goalFields : macroFields;
   const [draft, setDraft] = useState(() => Object.fromEntries(fields.map(({ key }) => [key, String(values[key] ?? '')])));
   const [error, setError] = useState('');
+  const invalidField = fields.find(({ label }) => error.startsWith(label + ' needs '))?.key;
+  const inputs = useRef<Record<string, { current: TextInputInstance | null }>>({});
+  fields.forEach(({ key }) => { inputs.current[key] ??= createRef<TextInputInstance>(); });
   const title = kind === 'goals' ? 'Daily goals' : 'Enter macros';
   const colors = usePalette();
   const reduced = useReducedMotion();
@@ -148,6 +164,7 @@ function MetricsEditor({ kind, values, onSave, onCancel }: {
       if (!/^(?:\d+\.?\d*|\.\d+)$/.test(input) || !Number.isFinite(amount) ||
           (kind === 'goals' && amount <= 0) || (key === 'steps' && !Number.isSafeInteger(amount))) {
         setError(label + (kind === 'goals' ? ' needs a positive target.' : ' needs a nonnegative number.'));
+        inputs.current[key]?.current?.focus();
         return;
       }
       next[key] = amount;
@@ -170,12 +187,12 @@ function MetricsEditor({ kind, values, onSave, onCancel }: {
       <View style={styles.inputs}>
         {fields.map(({ key, label }) => (
           <View key={key} style={styles.inputCell}>
-            <Field label={label} value={draft[key]} keyboardType={key === 'steps' ? 'number-pad' : 'decimal-pad'}
+            <Field label={label} value={draft[key]} inputRef={inputs.current[key]} errorText={invalidField === key ? error : undefined} keyboardType={key === 'steps' ? 'number-pad' : 'decimal-pad'}
               onChangeText={text => { setDraft(current => ({ ...current, [key]: text })); setError(''); }} />
           </View>
         ))}
       </View>
-      {error ? <Copy alert>{error}</Copy> : null}
+      {error && !invalidField ? <Copy alert>{error}</Copy> : null}
       <View style={styles.actions}>
         <View style={styles.grow}><Button label={kind === 'goals' ? 'Save goals' : 'Save macros'} icon="check" primary onPress={save} /></View>
         <Button label="Cancel" quiet onPress={onCancel} />
@@ -210,14 +227,15 @@ function ActivityBreakdown({ values, unit }: { values: number[]; unit: 'steps' |
 export type ActivityDetail = 'steps' | 'calories' | 'time';
 export type ActivitySection = ActivityDetail | 'goals';
 
-export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, initialDetail }: {
+export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, initialDetail, goalsUnavailable = false }: {
   activity?: ImportedDailyMetrics['activity']; goals?: DailyGoals; exampleGoals?: boolean;
   onSaveGoals: (goals: DailyGoals) => void; initialDetail?: ActivitySection;
+  goalsUnavailable?: boolean;
 }) {
   const colors = usePalette();
   const distance = useDistanceReading(activity?.distanceMeters);
   const { width, fontScale } = useWindowDimensions();
-  const stacked = width < 320 || fontScale > 1.4;
+  const stacked = width < 350 || fontScale > 1.3;
   const [expanded, setExpanded] = useState<ActivitySection | undefined>(initialDetail);
   const [message, setMessage] = useState('');
   const intervals = expanded === 'steps' ? activity?.stepsByInterval : activity?.caloriesByInterval;
@@ -228,35 +246,33 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
   }
 
   return (
-    <>
-      <View style={styles.sectionHeader}>
-          <View style={styles.grow}><Heading>Daily activity</Heading>
-        </View>
-        <Button label={expanded === 'goals' ? 'Close goals' : 'Edit goals'} quiet onPress={() => toggle('goals')} />
+    <View style={styles.activityPanel}>
+      <View style={styles.utilityRow}>
+        <Button label={expanded === 'goals' ? 'Close goals' : 'Edit goals'} disabled={goalsUnavailable} quiet onPress={() => toggle('goals')} />
       </View>
       <View style={[styles.row, stacked && styles.stacked]}>
-        <Reading label="Steps" value={activity?.steps} goal={goals?.steps} unit="steps" tone="teal" icon="steps" semanticColor={colors.movement}
+        <Reading label="Steps" value={activity?.steps} goal={goals?.steps} unit="steps" tone="teal" icon="steps" semanticColor={colors.movement} surfaceColor={colors.movementSoft}
           detail={distance.text} spokenDetail={distance.spoken}
           expanded={expanded === 'steps'} onPress={() => toggle('steps')} />
-        <Reading label="Active calories" value={activity?.activeCalories} goal={goals?.activeCalories} unit="kcal" tone="orange" icon="flame" semanticColor={colors.energy}
+        <Reading label="Energy Burned" value={activity?.activeCalories} goal={goals?.activeCalories} unit="kcal" tone="orange" icon="flame" semanticColor={colors.energy} surfaceColor={colors.energySoft}
           expanded={expanded === 'calories'} onPress={() => toggle('calories')} />
       </View>
       <DistancePreferenceError failed={distance.failed} refresh={distance.refresh} />
       {(expanded === 'steps' || expanded === 'calories') && (
         <Card>
-          <Heading>{expanded === 'steps' ? 'Step count' : 'Active calories burned'}</Heading>
+          <Heading>{expanded === 'steps' ? 'Step Count' : 'Energy Burned'}</Heading>
           {expanded === 'steps' ? <><Copy>{distance.text}</Copy><Copy>Walking and running distance. Choose miles or kilometers in Settings.</Copy></> : null}
           <Copy>{activity?.source ? 'Source: ' + activity.source : 'Readings from a connected health app will appear here.'}</Copy>
           {intervals && <ActivityBreakdown key={expanded} values={intervals} unit={expanded === 'steps' ? 'steps' : 'kcal'} />}
         </Card>
       )}
-      {expanded === 'goals' && (
+      {expanded === 'goals' && !goalsUnavailable && (
         <MetricsEditor kind="goals" values={goals ?? {}} onCancel={() => setExpanded(undefined)}
           onSave={values => { onSaveGoals(values); setExpanded(undefined); setMessage('Daily goals saved.'); }} />
       )}
       <View style={styles.row}>
         <Reading label="Training time" value={activity?.workoutMinutes} goal={goals?.workoutMinutes} unit="min"
-          tone="blue" icon="clock" semanticColor={colors.training} expanded={expanded === 'time'} onPress={() => toggle('time')} />
+          tone="blue" icon="clock" semanticColor={colors.training} surfaceColor={colors.trainingSoft} expanded={expanded === 'time'} onPress={() => toggle('time')} />
       </View>
       {expanded === 'time' && <Card>
         <Heading>Imported sessions</Heading>
@@ -269,43 +285,76 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
       </Card>}
       {message ? <Copy status>{message}</Copy> : null}
       <SourceDetails source={activity?.source} />
-    </>
+    </View>
   );
 }
 
-export function NutritionPanel({ nutrition, goals, onSaveMacros, onOpen, initialEditing = false, onCloseEditor }: {
+function CalorieSummary({ children, onOpen, label }: { children: ReactNode; onOpen?: () => void; label: string }) {
+  const colors = usePalette();
+  const glass = useGlass();
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  if (!onOpen) return <View style={[styles.calorieSummary, glass]}>{children}</View>;
+  return <Pressable accessibilityRole="button" accessibilityLabel={label + '. View nutrition.'} onPress={onOpen}
+    onHoverIn={() => setHovered(true)} onHoverOut={() => setHovered(false)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+    style={({ pressed }) => [styles.calorieSummary, glass,
+      (hovered || pressed) && { backgroundColor: colors.hover, borderColor: colors.accent },
+      focused && { outlineColor: colors.accent, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 3 }]}>{children}</Pressable>;
+}
+
+export function NutritionPanel({ nutrition, goals, exampleGoals = false, onSaveMacros, onOpen, onOpenGoals, initialEditing = false, onCloseEditor }: {
   nutrition?: ImportedDailyMetrics['nutrition']; goals?: DailyGoals;
   onSaveMacros?: (values: MacroTotals) => void; onOpen?: () => void;
   initialEditing?: boolean; onCloseEditor?: () => void;
+  onOpenGoals?: () => void;
+  exampleGoals?: boolean;
 }) {
   const [editing, setEditing] = useState(initialEditing);
+  const glass = useGlass();
   const colors = usePalette();
   useEffect(() => setEditing(initialEditing), [initialEditing]);
   const [saved, setSaved] = useState(false);
   const [selectedMacro, setSelectedMacro] = useState<keyof MacroTotals>('proteinGrams');
+  const [focusedMacro, setFocusedMacro] = useState<keyof MacroTotals>();
   const macroColors = [colors.protein, colors.carbohydrate, colors.fat];
   const totalCalories = caloriesFromMacros(nutrition);
+  const calorieProgress = calorieGoalProgress(totalCalories, goals?.caloriesConsumed);
   const { width, fontScale } = useWindowDimensions();
-  const stackMacros = width < 300 || fontScale > 1.4;
+  const stackMacros = width < 350 || fontScale > 1.3;
+  const showCalorieRing = fontScale <= 1.3;
+  const calorieLabel = 'Calories Consumed, ' + (totalCalories === undefined ? 'not available' : number.format(totalCalories) + ' kilocalories, calculated from macros') +
+    (calorieProgress.goal ? ', goal ' + number.format(calorieProgress.goal) + ' kilocalories' : ', no calorie goal set');
   const selectedValue = nutrition?.[selectedMacro];
   const selectedGoal = goals?.[selectedMacro];
   const selectedName = macroFields.find(field => field.key === selectedMacro)?.label.replace(' (g)', '');
   return (
     <>
       <View style={styles.nutrition}>
-        <View style={styles.sectionHeader}>
-          <View style={styles.grow}><Heading prominent>Daily macros</Heading></View>
-          {onOpen ? <Button label="Details" quiet accessibilityLabel="View nutrition" onPress={onOpen} /> :
-            onSaveMacros ? <Button label="Edit" icon="edit" accessibilityLabel="Edit macros" quiet onPress={() => {
-              setSaved(false);
-              setEditing(!editing);
+        <View style={[styles.calorieHeading, { borderColor: colors.line }]}><Icon name="energy" color={colors.energy} size={22} />
+          <Text accessibilityRole="header" {...(Platform.OS === 'web' ? { 'aria-level': 2 } : {})} style={[styles.calorieTitle, { color: colors.text }]}>Calories Consumed</Text></View>
+        <Cascade><CalorieSummary onOpen={onOpen} label={calorieLabel}>
+          <GlassSheen />
+          <View style={styles.calorieValueLine}>
+            <View accessible={!onOpen} accessibilityLabel={onOpen ? undefined : calorieLabel}
+              style={styles.calorieNumber}>
+              <Text style={[styles.calorieValue, { color: colors.text }]}>{totalCalories === undefined ? '—' : number.format(totalCalories)}</Text>
+              <Text style={[styles.calorieUnit, { color: colors.muted }]}>kcal</Text>
+            </View>
+            {showCalorieRing && <GoalRing value={totalCalories} goal={calorieProgress.goal} color={colors.accent} size={68} />}
+            {onOpen ? <View pointerEvents="none" aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants"><Icon name="next" color={colors.accent} size={22} /></View> :
+            onSaveMacros ? <Button label="Details" icon="edit" accessibilityLabel="Details, edit macros" quiet onPress={() => {
+              setSaved(false); setEditing(!editing);
             }} /> : null}
-        </View>
-        <View accessible accessibilityLabel={'Total calories, ' + (totalCalories === undefined ? 'not available' : number.format(totalCalories) + ' kilocalories, calculated from macros')}
-          style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}><Icon name="flame" color={colors.energy} size={20} /><Text style={{ fontFamily: 'ManropeSemiBold', fontSize: 14, color: colors.text }}>Total calories</Text></View>
-          <Text style={{ fontFamily: 'ManropeSemiBold', fontSize: 25, color: colors.text, fontVariant: ['tabular-nums'] }}>{totalCalories === undefined ? '—' : number.format(totalCalories)}<Text style={{ fontFamily: 'Manrope', fontSize: 12 }}> kcal</Text></Text>
-        </View>
+          </View>
+          {!showCalorieRing && <GoalProgress value={totalCalories} goal={calorieProgress.goal} color={colors.accent} />}
+          <View style={styles.calorieTargetRow}>
+            <View style={styles.grow}><Copy>{calorieProgress.goal ? number.format(calorieProgress.goal) + ' kcal Goal' +
+              (calorieProgress.percentage === undefined ? '' : ' · ' + calorieProgress.percentage + '%') : 'No Calorie Goal Set'}</Copy></View>
+            {onOpenGoals && <Button label={calorieProgress.goal ? 'Edit Target' : 'Set Target'} quiet onPress={onOpenGoals} />}
+          </View>
+          {calorieProgress.remaining !== undefined ? <Copy>{number.format(Math.abs(calorieProgress.remaining)) +
+            (calorieProgress.remaining >= 0 ? ' kcal remaining' : ' kcal above your target')}</Copy> : null}
+        </CalorieSummary></Cascade>
         <Copy>{totalCalories === undefined ? 'Log all three macros to calculate calories.' : 'Calculated from macros · 4 / 4 / 9 kcal per gram'}</Copy>
         <View style={[styles.macroComposition, stackMacros && styles.stacked]}>
           {macroFields.map(({ key, label }, index) => {
@@ -316,19 +365,21 @@ export function NutritionPanel({ nutrition, goals, onSaveMacros, onOpen, initial
             const target = hasValue(goal) && goal > 0 ? number.format(goal) : '—';
             return <Pressable key={key} accessibilityRole="button" accessibilityState={{ selected: selectedMacro === key }} onPress={() => setSelectedMacro(key)} accessibilityLabel={name + ', ' + (hasValue(value) ? total + ' grams logged' : 'No data') + ', ' +
               (hasValue(goal) && goal > 0 ? 'target ' + target + ' grams' : 'No target set')}
-              style={({ pressed }) => [styles.macroCell, { borderBottomColor: selectedMacro === key ? macroColors[index] : colors.line,
-                backgroundColor: pressed ? colors.soft : 'transparent' }]}>
+              onFocus={() => setFocusedMacro(key)} onBlur={() => setFocusedMacro(undefined)}
+              style={({ pressed }) => [styles.macroCell, glass, { borderBottomColor: selectedMacro === key ? macroColors[index] : glass.borderColor,
+                backgroundColor: pressed ? colors.hover : glass.backgroundColor },
+                focusedMacro === key && { outlineColor: colors.accent, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 2 }]}>
               <View style={styles.macroLabel}><Icon name={index === 0 ? 'protein' : index === 1 ? 'carbs' : 'fat'} size={18} color={macroColors[index]} />
                 <Text style={[styles.macroName, { color: colors.muted }]}>{name}</Text></View>
               <Text style={[styles.macroTotal, { color: colors.text }]}>{total}<Text style={styles.macroUnit}> g</Text></Text>
-              <GoalProgress value={value} goal={goal} color={macroColors[index]} />
+              <GoalRing value={value} goal={goal} color={macroColors[index]} size={60} />
               <Text style={[styles.macroTarget, { color: colors.muted }]}>{hasValue(goal) && goal > 0 ? target + ' g goal' : 'No target'}</Text>
             </Pressable>;
           })}
         </View>
         <Copy status>{selectedName}: {hasValue(selectedValue) && hasValue(selectedGoal) && selectedGoal > 0 ?
           selectedValue < selectedGoal ? number.format(selectedGoal - selectedValue) + ' g remaining' : selectedValue > selectedGoal ? number.format(selectedValue - selectedGoal) + ' g above target' : 'Target reached' : 'No reading or target for this date.'}</Copy>
-        <SourceDetails source={nutrition?.source} />
+        <View style={styles.sourceFooter}><SourceDetails source={nutrition?.source} exampleGoals={exampleGoals} /></View>
       </View>
       {editing && onSaveMacros && (
         <MetricsEditor kind="macros" values={nutrition ?? {}} onCancel={() => { setEditing(false); onCloseEditor?.(); }}
@@ -340,47 +391,53 @@ export function NutritionPanel({ nutrition, goals, onSaveMacros, onOpen, initial
 }
 
 const styles = StyleSheet.create({
-  nutrition: { gap: 8 },
-  macroComposition: { flexDirection: 'row', gap: 12 },
-  macroCell: { flex: 1, minWidth: 0, paddingVertical: 10, gap: 10, borderBottomWidth: 1 },
+  activityPanel: { gap: 16, minWidth: 0, paddingBottom: 4 },
+  readingSlot: { flex: 1, minWidth: 0, minHeight: 156 },
+  nutrition: { flexGrow: 1, gap: 16 },
+  sourceFooter: { marginTop: 'auto' },
+  calorieSummary: { gap: 10, padding: 20, borderRadius: 24, borderCurve: 'continuous' },
+  calorieHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingTop: 4, paddingBottom: 2 },
+  calorieTitle: { fontFamily: 'DMSansBold', fontSize: 23, lineHeight: 30, flexShrink: 1, textAlign: 'center', letterSpacing: -0.5 },
+  calorieValueLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 0 },
+  calorieNumber: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 7, flexShrink: 1 },
+  calorieTargetRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4 },
+  calorieValue: { fontFamily: 'DMSansSemiBold', fontSize: 44, lineHeight: 56, letterSpacing: -0.8, fontVariant: ['tabular-nums'], flexShrink: 1 },
+  calorieUnit: { fontFamily: 'DMSans', fontSize: 14 },
+  utilityRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end' },
+  macroComposition: { flexDirection: 'row', gap: 8 },
+  macroCell: { flex: 1, minWidth: 0, padding: 12, gap: 10, alignItems: 'center', borderBottomWidth: 2, borderRadius: 16, borderCurve: 'continuous' },
   macroLabel: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 5 },
-  macroUnit: { fontFamily: 'Manrope', fontSize: 13 },
-  compositionBar: { flexDirection: 'row', height: 5, gap: 3, overflow: 'hidden' },
-  macroLedger: { borderTopWidth: 1, borderBottomWidth: 1 },
-  macroColumns: { flexDirection: 'row', alignItems: 'baseline', paddingVertical: 10, gap: 12 },
-  macroRow: { flexDirection: 'row', alignItems: 'baseline', paddingVertical: 14, gap: 12 },
-  macroName: { minWidth: 0, fontSize: 12, fontFamily: 'ManropeSemiBold' },
-  macroTotal: { minWidth: 0, fontSize: 28, fontFamily: 'ManropeSemiBold', fontVariant: ['tabular-nums'], letterSpacing: -0.6 },
-  macroTarget: { minWidth: 0, fontSize: 11, fontFamily: 'Manrope', fontVariant: ['tabular-nums'] },
-  columnLabel: { fontSize: 12, fontFamily: 'Manrope', letterSpacing: 0 },
-  macroSource: { fontSize: 12, lineHeight: 18 },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 5 },
+  macroUnit: { fontFamily: 'DMSans', fontSize: 13 },
+  macroName: { minWidth: 0, fontSize: 12, fontFamily: 'DMSansSemiBold' },
+  macroTotal: { minWidth: 0, fontSize: 28, fontFamily: 'DMSansSemiBold', fontVariant: ['tabular-nums'], letterSpacing: -0.6 },
+  macroTarget: { minWidth: 0, fontSize: 11, fontFamily: 'DMSans', fontVariant: ['tabular-nums'] },
+  sectionHeader: { alignItems: 'center', gap: 8 },
   grow: { flex: 1, minWidth: 0 },
-  row: { flexDirection: 'row', gap: 9 },
+  row: { flexDirection: 'row', gap: 16 },
   stacked: { flexDirection: 'column' },
   reading: { flex: 1, minWidth: 0, gap: 8 },
   readingValue: { flexGrow: 1, gap: 4 },
   valueLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 6 },
   readingHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 3 },
   metricHeading: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  tile: { borderBottomWidth: 1, paddingVertical: 10, minHeight: 136 },
-  label: { fontSize: 13, fontFamily: 'ManropeBold', flexShrink: 1 },
-  largeValue: { fontSize: 30, fontFamily: 'ManropeSemiBold', letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
-  value: { fontSize: 23, fontFamily: 'ManropeBold', fontVariant: ['tabular-nums'], letterSpacing: -0.45 },
+  tile: { borderWidth: 1, borderRadius: 24, borderCurve: 'continuous', padding: 20, minHeight: 164 },
+  label: { fontSize: 13, fontFamily: 'DMSansBold', flexShrink: 1 },
+  largeValue: { fontSize: 30, fontFamily: 'DMSansSemiBold', letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
+  value: { fontSize: 23, fontFamily: 'DMSansBold', fontVariant: ['tabular-nums'], letterSpacing: -0.45 },
   featuredValue: { fontSize: 42, letterSpacing: -1.4 },
-  unit: { fontSize: 12, fontFamily: 'ManropeSemiBold' },
-  disclosure: { fontSize: 16, fontFamily: 'ManropeBold' },
+  unit: { fontSize: 12, fontFamily: 'DMSansSemiBold' },
+  disclosure: { fontSize: 16, fontFamily: 'DMSansBold' },
   progress: { gap: 6, marginTop: 4 },
   track: { height: 6, borderRadius: 5, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 5 },
-  hint: { fontSize: 12, lineHeight: 17 },
-  bars: { height: 72, flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
+  hint: { fontFamily: 'DMSans', fontSize: 12, lineHeight: 17 },
+  bars: { height: 136, flexDirection: 'row', alignItems: 'flex-end', gap: 6, paddingTop: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: 'transparent' },
   bar: { flex: 1, borderTopLeftRadius: 4, borderTopRightRadius: 4 },
   axis: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 6 },
   inputs: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   inputCell: { flexBasis: 115, flexGrow: 1 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
-  editorOverlay: { flex: 1, backgroundColor: '#17142688' },
+  editorOverlay: { flex: 1, backgroundColor: '#00000088' },
   editorScroll: { flexGrow: 1, justifyContent: 'center', padding: 16 },
   editor: { width: '100%', maxWidth: 480, alignSelf: 'center', borderRadius: 26, padding: 20, gap: 18 },
 });

@@ -16,10 +16,11 @@ function Find-CompatibleNode {
             $reported = & $candidate --version 2>$null
             if ($LASTEXITCODE -ne 0) { continue }
             $version = [version]($reported.Trim() -replace '^v', '')
-            if ($version -ge [version]'22.13.0') { return $candidate }
+            if (($version.Major -eq 22 -and $version -ge [version]'22.13.0') -or
+                ($version.Major -eq 24 -and $version -ge [version]'24.3.0') -or $version.Major -ge 26) { return $candidate }
         } catch { continue }
     }
-    throw 'Install Node.js 22.13 or newer, then launch again. Your saved records have not been changed.'
+    throw 'Use a Node.js version supported by Expo SDK 58 (Node 22.13+, 24.3+, or 26+ in the supported major releases), then launch again. Your saved records have not been changed.'
 }
 
 function Get-ServicePage([string]$Url) {

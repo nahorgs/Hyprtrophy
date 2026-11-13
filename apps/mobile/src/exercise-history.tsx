@@ -4,8 +4,9 @@ import { View } from 'react-native';
 import { ActionRow, Button, Card, Copy, Field, Heading, useLocalData } from './ui';
 import { displayDay, exerciseHistory, loggedExerciseNames, readWeightUnit } from './workouts';
 import { weightText } from './workout-model';
+import { ExerciseProgressSummary } from './exercise-progress';
 
-export function ExerciseHistory() {
+export function ExerciseHistory({ day }: { day: string }) {
   const { data: names, failed, refresh } = useLocalData(loggedExerciseNames);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string>();
@@ -25,7 +26,7 @@ export function ExerciseHistory() {
         {matches?.length ? matches.slice(0, visible).map(name => <View key={name} style={{ gap: 10 }}>
           <ActionRow title={name} expanded={selected === name} trailing={selected === name ? 'Hide' : 'View'}
             label={name + ', exercise history'} onPress={() => setSelected(selected === name ? undefined : name)} />
-          {selected === name ? <RecentEntries name={name} /> : null}
+          {selected === name ? <RecentEntries name={name} day={day} /> : null}
         </View>) :
           <Copy>No saved exercise matches. Try another name.</Copy>}
         {matches && matches.length > visible ? <Button label="Show more exercises" quiet onPress={() => setVisible(count => count + 8)} /> : null}
@@ -33,12 +34,13 @@ export function ExerciseHistory() {
   </Card>;
 }
 
-function RecentEntries({ name }: { name: string }) {
+function RecentEntries({ name, day }: { name: string; day: string }) {
   const router = useRouter();
   const read = useCallback(() => ({ entries: exerciseHistory(name), unit: readWeightUnit() }), [name]);
   const { data, failed, refresh } = useLocalData(read);
   return <View style={{ gap: 10 }}>
-    <Heading>{name}</Heading>
+    <Heading preserveCase>{name}</Heading>
+    <ExerciseProgressSummary name={name} day={day} />
     <Copy>Up to 10 most recent entries, newest workout date first. Only this exact exercise name is included.</Copy>
     {failed ? <><Copy alert>These entries or your weight unit couldn’t load. Try again.</Copy>
       <Button label="Retry saved entries" quiet onPress={refresh} /></> :

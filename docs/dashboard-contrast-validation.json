@@ -1,0 +1,133 @@
+{
+  "checked_at": "2026-11-13T17:28:49.564728+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "theme": "light",
+      "background": "#F5E8EE",
+      "foreground": "#171717",
+      "contrast_ratio": 15.08,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#F5E8EE",
+      "foreground": "#646464",
+      "contrast_ratio": 4.98,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#F5E8EE",
+      "foreground": "#800000",
+      "contrast_ratio": 9.21,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#FCF2F4",
+      "foreground": "#171717",
+      "contrast_ratio": 16.35,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#FCF2F4",
+      "foreground": "#646464",
+      "contrast_ratio": 5.4,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#FCF2F4",
+      "foreground": "#800000",
+      "contrast_ratio": 9.98,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#FFFFFF",
+      "foreground": "#171717",
+      "contrast_ratio": 17.93,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#FFFFFF",
+      "foreground": "#646464",
+      "contrast_ratio": 5.92,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "background": "#FFFFFF",
+      "foreground": "#800000",
+      "contrast_ratio": 10.95,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#392333",
+      "foreground": "#FFFFFF",
+      "contrast_ratio": 14.36,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#392333",
+      "foreground": "#B5B5B5",
+      "contrast_ratio": 7.0,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#392333",
+      "foreground": "#FF8A9B",
+      "contrast_ratio": 6.4,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#23131C",
+      "foreground": "#FFFFFF",
+      "contrast_ratio": 17.78,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#23131C",
+      "foreground": "#B5B5B5",
+      "contrast_ratio": 8.67,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#23131C",
+      "foreground": "#FF8A9B",
+      "contrast_ratio": 7.92,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#000000",
+      "foreground": "#FFFFFF",
+      "contrast_ratio": 21.0,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#000000",
+      "foreground": "#B5B5B5",
+      "contrast_ratio": 10.24,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "background": "#000000",
+      "foreground": "#FF8A9B",
+      "contrast_ratio": 9.36,
+      "minimum": 4.5
+    }
+  ],
+  "note": "Computed warm-wash endpoint text/interactive-color pairs; existing 26 metric/photo pairs also passed. Does not prove rendered accessibility or motion performance."
+}

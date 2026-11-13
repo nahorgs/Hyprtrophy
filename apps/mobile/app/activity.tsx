@@ -16,6 +16,7 @@ export default function Activity() {
       {failed ? <><Copy alert>Couldn’t open your local data.</Copy><Button label="Retry" onPress={refresh} /></> : null}
       {error ? <Copy alert>Couldn’t open a workout. Try again.</Copy> : null}
       <ActivityPanel key={day + (detail ?? '')} activity={activity} goals={goals} exampleGoals={exampleGoals}
+        goalsUnavailable={failed || !data}
         initialDetail={detail} onSaveGoals={targets => { saveGoals(targets); refresh(); }} />
     </Page>
   );

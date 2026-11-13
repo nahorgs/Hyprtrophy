@@ -9,7 +9,7 @@ export function safeNavigationPath(input: unknown) {
     let path = url.pathname;
     if (url.protocol === 'hypertrophyiq:' && url.host !== 'app') path = '/' + url.host + path;
     if (path.includes('/--/')) path = path.slice(path.indexOf('/--/') + 3);
-    if (!['/', '/activity', '/nutrition', '/history', '/workout', '/settings', '/profile'].includes(path)) return '/';
+    if (!['/', '/activity', '/nutrition', '/history', '/workout', '/routine', '/settings', '/profile', '/account'].includes(path)) return '/';
     for (const [key, value] of url.searchParams) {
       if (key === 'id' && /^[a-zA-Z0-9_-]{1,128}$/.test(value)) continue;
       if (key === 'day' && /^\d{4}-\d{2}-\d{2}$/.test(value)) continue;

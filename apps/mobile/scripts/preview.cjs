@@ -11,7 +11,7 @@ if (!existsSync(resolve(root, 'index.html'))) {
 }
 const files = serve(root, { maxAge: '1h' });
 const index = serve(root, { maxAge: 0, setHeaders: response => response.setHeader('Cache-Control', 'no-store') });
-const pages = new Set(['/', '/activity', '/nutrition', '/history', '/workout', '/settings', '/profile']);
+const pages = new Set(['/', '/activity', '/nutrition', '/history', '/workout', '/routine', '/settings', '/profile', '/account']);
 
 createServer((request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');

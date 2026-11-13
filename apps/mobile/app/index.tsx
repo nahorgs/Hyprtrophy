@@ -1,13 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { CalendarControl, WeekStrip } from '../src/calendar';
 import { NutritionPanel, type ActivityDetail } from '../src/imported-metrics';
 import { DailyOverview } from '../src/daily-overview';
 import { Icon } from '../src/icon';
 import { useDailyJournal, useJournalDay, useWorkoutAction } from '../src/journal';
-import { Enter } from '../src/motion';
-import { Button, Copy, Heading, Page, WorkoutCard, useDesktopLayout, useLocalData, usePalette } from '../src/ui';
+import { labelCase } from '../src/label-case';
+import { GreetingSymbol } from '../src/greeting-symbol';
+import { Button, Copy, Heading, Page, ProfileButton, SettingsButton, WorkoutCard, maroon, plum, useDesktopLayout, useLocalData, usePalette } from '../src/ui';
 import { readProfile } from '../src/profile';
 import { profileGreeting } from '../src/profile-model';
 import { displayDay } from '../src/workouts';
@@ -15,6 +16,8 @@ import { displayDay } from '../src/workouts';
 export default function Today() {
   const router = useRouter();
   const colors = usePalette();
+  const { width, fontScale } = useWindowDimensions();
+  const compact = width < 350 && fontScale <= 1.3;
   const { data: profile } = useLocalData(readProfile);
   const [hour, setHour] = useState(() => new Date().getHours());
   useEffect(() => { const timer = setInterval(() => setHour(new Date().getHours()), 60000); return () => clearInterval(timer); }, []);
@@ -22,7 +25,7 @@ export default function Today() {
   const [actionHovered, setActionHovered] = useState(false);
   const desktop = useDesktopLayout();
   const { day, today, selectDay } = useJournalDay();
-  const { data, failed, refresh, activity, nutrition, goals } = useDailyJournal(day, true);
+  const { data, failed, refresh, activity, nutrition, goals, exampleGoals } = useDailyJournal(day, true);
   const { action, error } = useWorkoutAction(day, Boolean(data?.active), Boolean(data) && !failed);
   const entries = data?.day === day ? data.history : [];
   const sets = entries.reduce((sum, workout) => sum + workout.setCount, 0);
@@ -31,30 +34,46 @@ export default function Today() {
   }
   return (
     <Page tab="today" day={day} action={action} onToday={() => selectDay(today)}>
-      <View style={{ gap: 0 }}>
-      <Text accessibilityRole="header" style={[styles.sessionTitle, { color: colors.text }]}>{profile ? profileGreeting(profile.name, hour) : 'Welcome back'}</Text>
-      <CalendarControl day={day} onSelect={selectDay} centered />
+      <View style={styles.welcome}>
+      <View style={styles.welcomeTop}>
+        <View style={styles.logoSpace} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+        <View style={styles.tools}><ProfileButton /><SettingsButton selected={false} onPress={() => router.navigate({ pathname: '/settings', params: { day } })} /></View></View>
+      <CalendarControl day={day} onSelect={selectDay} centered={false} quiet />
+      <View style={styles.greetingRow}>
+        <Text accessibilityRole="header" style={[styles.sessionTitle, compact && styles.compactTitle, { color: colors.text }]}>{profile ? profileGreeting(profile.name, hour) : 'Welcome back'}</Text>
+        <GreetingSymbol hour={hour} />
+      </View>
       <WeekStrip day={day} onSelect={selectDay} />
       </View>
-      <Enter><View style={styles.session}>
-        <Pressable accessibilityRole="button" accessibilityState={{ disabled: action.disabled }} disabled={action.disabled}
+      {error ? <Copy alert>Couldn’t open a workout. Try again.</Copy> : null}
+      <View style={styles.session}>
+        <Pressable accessibilityRole="button" accessibilityLabel={action.label} accessibilityState={{ disabled: action.disabled }} disabled={action.disabled}
           onFocus={() => setActionFocused(true)} onBlur={() => setActionFocused(false)}
           onHoverIn={() => setActionHovered(true)} onHoverOut={() => setActionHovered(false)}
           onPress={action.onPress} style={({ pressed }) => [styles.sessionAction,
-            { backgroundColor: pressed || actionHovered ? colors.soft : 'transparent', borderColor: colors.accent, opacity: action.disabled ? 0.6 : 1 },
+            compact && styles.compactSession,
+            { backgroundColor: pressed || actionHovered ? plum : maroon, opacity: action.disabled ? 0.6 : 1 },
             actionFocused && { outlineWidth: 2, outlineColor: colors.accent, outlineOffset: 3, outlineStyle: 'solid' }]}>
-          <Icon name={action.resume ? 'resume' : 'workouts'} size={27} color={colors.accent} />
-          <Text style={[styles.sessionActionLabel, { color: colors.accent }]}>{action.label}</Text><Icon name="next" size={18} color={colors.accent} />
+          <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.sessionPhoto}>
+            <Image source={require('../assets/images/workout-background.png')} resizeMode="cover" fadeDuration={0}
+              accessible={false} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: 0.7 }]} />
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.25)' }]} />
+          </View>
+          <View style={styles.sessionCopy}><Text style={[styles.sessionActionLabel, compact && { fontSize: 20, lineHeight: 26 }]}>{labelCase(action.label)}</Text>
+            <Text style={styles.sessionDetail}>Exercises, sets & reps</Text>
+            </View>
+          <View style={[styles.sessionIcon, compact && { width: 40, height: 40, borderRadius: 20 }]}><Icon name={action.resume ? 'resume' : 'add'} size={22} color="#FFFFFF" /></View>
         </Pressable>
-      </View></Enter>
-      {error ? <Copy alert>Couldn’t open a workout. Try again.</Copy> : null}
+      </View>
       <View style={[styles.dashboard, desktop && styles.columns]}>
         <View style={[styles.dashboard, desktop && styles.column]}>
           <DailyOverview activity={activity} goals={goals} onOpen={openActivity} />
         </View>
         <View style={[styles.dashboard, desktop && styles.column]}>
-          <NutritionPanel key={day} nutrition={nutrition} goals={goals}
+          <NutritionPanel key={day} nutrition={nutrition} goals={goals} exampleGoals={exampleGoals}
             onOpen={() => router.navigate({ pathname: '/nutrition', params: { day } })} />
+        </View>
+      </View>
           <View style={[styles.log, { borderColor: colors.line }]}>
             <View style={styles.panelHeading}>
               <Heading>Training log</Heading>
@@ -72,24 +91,29 @@ export default function Today() {
                   onPress={() => router.navigate({ pathname: '/workout', params: { id: workout.id } })} />)}
               </>}
           </View>
-        </View>
-      </View>
     </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  session: { paddingBottom: 2 },
-  sessionTitle: { width: '100%', textAlign: 'center', fontFamily: 'ManropeSemiBold', fontSize: 28, lineHeight: 36, letterSpacing: -0.7 },
-  sessionAction: { minHeight: 50, borderBottomWidth: 1, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  sessionActionLabel: { fontFamily: 'ManropeBold', fontSize: 22, flex: 1 },
-  log: { gap: 12, borderTopWidth: 1, paddingTop: 12 },
-  dashboard: { minWidth: 0, gap: 14 },
-  columns: { flexDirection: 'row', alignItems: 'flex-start', gap: 20 },
+  welcome: { gap: 0, paddingTop: 0, paddingBottom: 0 },
+  welcomeTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4 },
+  tools: { flexDirection: 'row', alignItems: 'center', flexShrink: 0 },
+  logoSpace: { flex: 1, minWidth: 80, minHeight: 44 },
+  session: { minWidth: 0 },
+  greetingRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minWidth: 0, paddingBottom: 8 },
+  sessionTitle: { flexShrink: 1, fontFamily: 'DMSansSemiBold', fontSize: 28, lineHeight: 36, letterSpacing: -0.8 },
+  compactTitle: { fontSize: 24, lineHeight: 31, letterSpacing: -0.6 },
+  sessionAction: { minHeight: 148, borderRadius: 32, borderCurve: 'continuous', paddingVertical: 28, paddingHorizontal: 26, flexDirection: 'row', alignItems: 'center', gap: 12, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 16px 36px rgba(65,0,15,0.14)' },
+  compactSession: { paddingHorizontal: 20, gap: 8 },
+  sessionPhoto: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: 32, overflow: 'hidden' },
+  sessionIcon: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#FFFFFF30', borderWidth: 1, borderColor: '#FFFFFF70', alignItems: 'center', justifyContent: 'center' },
+  sessionCopy: { flex: 1, minWidth: 0, gap: 10 },
+  sessionActionLabel: { fontFamily: 'DMSansBold', fontSize: 22, letterSpacing: -0.5, color: '#FFFFFF' },
+  sessionDetail: { fontFamily: 'DMSans', fontSize: 13, lineHeight: 19, color: '#FFFFFF' },
+  log: { gap: 12, borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 16 },
+  dashboard: { minWidth: 0, gap: 16 },
+  columns: { flexDirection: 'row', alignItems: 'stretch', gap: 24 },
   column: { flex: 1 },
-  row: { flexDirection: 'row', gap: 12 },
-  stacked: { flexDirection: 'column' },
-  source: { fontSize: 12, textAlign: 'right', marginTop: -6 },
-  panelHeading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2 },
-  heading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  panelHeading: { alignItems: 'center', gap: 2 },
 });

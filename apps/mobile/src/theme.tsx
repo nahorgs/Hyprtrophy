@@ -22,7 +22,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState(initial.error);
   const scheme = preference === 'system' ? systemScheme === 'dark' ? 'dark' : 'light' : preference;
   useEffect(() => {
-    const background = scheme === 'dark' ? '#000000' : '#FFFFFF';
+    const background = scheme === 'dark' ? '#252329' : '#EBECF0';
     if (Platform.OS === 'web') {
       document.documentElement.style.colorScheme = scheme;
       document.body.style.backgroundColor = background;

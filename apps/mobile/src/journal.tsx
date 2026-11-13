@@ -63,7 +63,7 @@ export function JournalHeader({ title, subtitle, day, onSelectDay }: {
   return (
     <View style={styles.heading}>
       <View style={styles.title}><Title title={title} subtitle={subtitle} /></View>
-      <CalendarControl day={day} onSelect={onSelectDay} />
+      <CalendarControl day={day} onSelect={onSelectDay} quiet centered={false} />
     </View>
   );
 }

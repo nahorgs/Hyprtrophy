@@ -29,7 +29,9 @@ def write(relative, data):
     p = target / relative
     if not p.resolve().is_relative_to(target.resolve()):
         raise ValueError('Unsafe archive path')
-    if p.suffix.lower() not in {'.ttf'}:
+    if p.suffix.lower() == '.png' and not data.startswith(b'\x89PNG\r\n\x1a\n'):
+        raise ValueError('Invalid PNG asset: ' + str(relative))
+    if p.suffix.lower() not in {'.ttf', '.png'}:
         text = data.decode('utf-8-sig')
         # Redact workstation paths, while retaining technical content and filenames.
         for home in ['<local-user-home>', r'<local-user-home>']:
@@ -50,16 +52,22 @@ def write(relative, data):
 
 for name in ['AGENTS.md', 'PRODUCT.md', 'DESIGN.md', 'Launch HypertrophyIQ.cmd']:
     write(Path(name), (root / name).read_bytes())
+design_tokens = Path('.impeccable/design.json')
+if (root / design_tokens).is_file():
+    write(design_tokens, (root / design_tokens).read_bytes())
 workflow = Path('.github/workflows/validate.yml')
 if (root / workflow).is_file():
     write(workflow, (root / workflow).read_bytes())
-for folder, suffixes in [('docs', {'.md', '.json'}), ('scripts', {'.py', '.ps1'}), ('research', {'.py', '.md', '.json', '.sha256'})]:
+for folder, suffixes in [('docs', {'.md', '.json', '.patch'}), ('scripts', {'.py', '.ps1'}), ('research', {'.py', '.md', '.json', '.sha256'})]:
     for p in sorted((root / folder).rglob('*')):
         if p.is_file() and p.suffix in suffixes and '__pycache__' not in p.parts:
             write(p.relative_to(root), p.read_bytes())
 mobile = root / 'apps/mobile'
-for name in ['package.json', 'package-lock.json', 'app.json', 'eas.json', 'tsconfig.json', 'README.md', '.gitignore']:
+for name in ['package.json', 'package-lock.json', 'app.json', 'eas.json', 'tsconfig.json', 'README.md', '.gitignore', '.env.example']:
     write(Path('apps/mobile') / name, (mobile / name).read_bytes())
+for name in ['metro.config.js', 'metro.config.cjs', 'babel.config.js', 'babel.config.cjs']:
+    if (mobile / name).is_file():
+        write(Path('apps/mobile') / name, (mobile / name).read_bytes())
 for folder in ['app', 'src', 'scripts']:
     for p in sorted((mobile / folder).rglob('*')):
         if p.is_file() and p.suffix in {'.ts', '.tsx', '.js', '.cjs'}:
@@ -67,6 +75,8 @@ for folder in ['app', 'src', 'scripts']:
 for p in sorted((mobile / 'assets/fonts').iterdir()):
     if p.is_file() and p.suffix in {'.ttf', '.txt'}:
         write(p.relative_to(root), p.read_bytes())
+for p in sorted((mobile / 'assets/images').glob('*.png')):
+    write(p.relative_to(root), p.read_bytes())
 for p in sorted((mobile / 'docs').glob('*.md')):
     write(p.relative_to(root), p.read_bytes())
 write(Path('UI references/README.md'), (root / 'UI references/README.md').read_bytes())
@@ -125,7 +135,7 @@ Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In anoth
 
 ## Status
 
-This is a private development snapshot, not a release. Health imports are illustrative; the research corpus is synthetic. Native-device, signing, accessibility and independent review gates remain open. The dependency audit identifies 3 high and 4 moderate affected packages; do not deploy this snapshot. Installed dependencies and generated bundles are excluded, while the lockfile and audit findings remain available for remediation.
+This is a development snapshot, not a release. Health imports are illustrative; the research corpus is synthetic. Native-device, signing, accessibility and independent review gates remain open. See docs/PIPELINE-STATUS.md and timestamped validation reports for current results and pending checks; an earlier passing report does not validate later edits. Installed dependencies and generated bundles are excluded, while the lockfile and audit evidence are retained.
 
 No live account credentials or personal workout/profile records belong in Git. See UPLOAD-REVIEW.md for exclusions.
 ''')

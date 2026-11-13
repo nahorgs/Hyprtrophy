@@ -2,6 +2,8 @@ import { cleanExerciseName, isPastOrToday, localDay, type ExerciseLog, type SetL
 import type { DailyGoals, MacroTotals } from './health-model';
 import { validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
 import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry } from './workout-model';
+import { routineRevision } from './routine-edit-model';
+import { MAX_PROGRESS_SETS, progressRange, summarizeExerciseProgress, type ProgressDays, type ProgressSet } from './exercise-progress-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const storageKey = 'hypertrophyiq.preview.workouts.v1';
@@ -77,6 +79,18 @@ export function deleteRoutine(id: string) {
   window.localStorage.setItem(routinesKey, JSON.stringify(next));
 }
 
+export function updateRoutine(id: string, expectedVersion: number, input: unknown): Routine {
+  const routines = readRoutines();
+  const current = routines.find(routine => routine.id === id);
+  const next = routineRevision(current, expectedVersion, input);
+  if (next !== current) {
+    const updated = routines.map(routine => routine.id === id ? next : routine);
+    validateRoutines(updated);
+    window.localStorage.setItem(routinesKey, JSON.stringify(updated));
+  }
+  return next;
+}
+
 export function previousExercise(workoutId: string, name: string): PreviousExercise | null {
   const workouts = read();
   const current = findWorkout(workouts, workoutId);
@@ -105,6 +119,23 @@ export function exerciseHistory(name: string): ExerciseHistoryEntry[] {
     .flatMap(workout => workout.exercises.filter(exercise => exercise.name === cleaned && exercise.sets.length > 0)
       .map(exercise => ({ workoutId: workout.id, exerciseId: exercise.id, day: workout.day,
         sets: [...exercise.sets].sort((left, right) => left.position - right.position) }))).slice(0, 10);
+}
+
+export function exerciseProgress(name: string, endDay = localDay(), days: ProgressDays = 28) {
+  const cleaned = cleanExerciseName(name);
+  const range = progressRange(endDay, days);
+  const rows: ProgressSet[] = [];
+  for (const workout of read()) {
+    if (workout.completedAt === null || workout.day < range.startDay || workout.day > range.endDay) continue;
+    for (const exercise of workout.exercises) {
+      if (exercise.name !== cleaned) continue;
+      for (const set of exercise.sets) {
+        if (rows.length >= MAX_PROGRESS_SETS) throw new Error('Progress data exceeds its read limit');
+        rows.push({ workoutId: workout.id, day: workout.day, position: set.position, reps: set.reps, loadGrams: set.loadGrams });
+      }
+    }
+  }
+  return summarizeExerciseProgress(cleaned, endDay, days, rows);
 }
 
 function findWorkout(workouts: Workout[], id: string) {

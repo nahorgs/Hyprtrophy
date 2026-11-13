@@ -34,11 +34,13 @@ export function Routines({ day, active, unavailable }: { day: string; active: bo
       !data ? <Copy>Opening routines…</Copy> : data.length === 0 ?
         <Copy>Open a finished workout and choose Save as routine to keep its exercises here.</Copy> :
         data.map(routine => <Card key={routine.id}>
-          <Heading>{routine.name}</Heading>
+          <Heading preserveCase>{routine.name}</Heading>
           <Copy>{routine.exercises.join(' · ')}</Copy>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             <Button label="Start routine" icon="add" primary disabled={active || unavailable}
               accessibilityLabel={'Start routine, ' + routine.name} onPress={() => start(routine.id)} />
+            <Button label="Edit" icon="edit" quiet accessibilityLabel={'Edit routine, ' + routine.name}
+              onPress={() => router.navigate({ pathname: '/routine', params: { id: routine.id } })} />
             <Button label="Remove" quiet accessibilityLabel={'Remove routine, ' + routine.name} onPress={() => remove(routine.id)} />
           </View>
         </Card>)}

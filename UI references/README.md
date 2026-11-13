@@ -8,6 +8,8 @@ Current source inventory: Airbnb iOS 2, 7 and 29; How We Feel iOS 37; Jomo iOS 3
 
 Use these references for visual quality only. The product focuses on health metrics, workout logging and progress; do not reproduce meal features.
 
+Additional source, supplied November 12: [Mobile UI Pinterest board](https://www.pinterest.com/nahorgs/mobile-ui/). The direct board was fetched successfully; all 24 returned pin images were reviewed, including eight individual close inspections. Its wellness/schedule layouts, CALM/KIT controls and Inter typography, Bloom maroon statistics, dark workout logger and restrained metric panels informed the [November 12 visual refinement](../docs/UI-REFINEMENT-2026-11-12.md). Reference downloads and contact sheets remain in ignored `apps/mobile/.expo/ui-reference`; they are not shipped app assets. Check the live board for later additions rather than treating this inventory as permanent.
+
 Previously supplied references:
 - MyFitnessPal iOS 30.png: spacious daily overview and clear metric progress.
 - MyFitnessPal iOS 48.png: readable editable values and progress breakdowns.

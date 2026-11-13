@@ -6,15 +6,16 @@ import { usePalette } from '../src/ui';
 import { MotionProvider, useReducedMotion } from '../src/motion';
 import { ThemeProvider, useTheme } from '../src/theme';
 import { cleanupWorkoutExports } from '../src/workout-sharing';
+import { AccountProvider } from '../src/account-provider';
 
 export default function Layout() {
   useFonts({
-    Manrope: require('../assets/fonts/ManropeRegular.ttf'),
-    ManropeSemiBold: require('../assets/fonts/ManropeSemiBold.ttf'),
-    ManropeBold: require('../assets/fonts/ManropeBold.ttf'),
+    DMSans: require('@expo-google-fonts/dm-sans/400Regular/DMSans_400Regular.ttf'),
+    DMSansSemiBold: require('@expo-google-fonts/dm-sans/600SemiBold/DMSans_600SemiBold.ttf'),
+    DMSansBold: require('@expo-google-fonts/dm-sans/700Bold/DMSans_700Bold.ttf'),
   });
   useEffect(() => { void cleanupWorkoutExports().catch(() => { /* Retry and report through Settings on next export. */ }); }, []);
-  return <ThemeProvider><MotionProvider><Navigation /></MotionProvider></ThemeProvider>;
+  return <ThemeProvider><MotionProvider><AccountProvider><Navigation /></AccountProvider></MotionProvider></ThemeProvider>;
 }
 
 function Navigation() {
@@ -24,7 +25,13 @@ function Navigation() {
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, animation: reduced ? 'none' : 'fade', contentStyle: { backgroundColor: palette.background } }} />
+      <Stack screenOptions={{ headerShown: false, animation: reduced ? 'none' : 'fade', contentStyle: { backgroundColor: palette.background } }}>
+        <Stack.Screen name="index" options={{ animation: 'none' }} />
+        <Stack.Screen name="activity" options={{ animation: 'none' }} />
+        <Stack.Screen name="nutrition" options={{ animation: 'none' }} />
+        <Stack.Screen name="history" options={{ animation: 'none' }} />
+        <Stack.Screen name="settings" options={{ animation: 'none' }} />
+      </Stack>
     </>
   );
 }

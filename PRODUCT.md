@@ -8,14 +8,16 @@ ios. iPhone is the primary experience; retain the existing responsive web previe
 Existing Expo / React Native app in apps/mobile. Preserve the stack unless a concrete capability warrants a separately evaluated native implementation.
 
 ## Purpose and workflows
-Primary focus: health metrics, workout metrics, fast workout logging, and tracking growth over time. Include editable workout history, daily steps with distance traveled, active calories, workout duration and user-defined goals. Settings provides a saved miles/kilometers distance preference. Full calendar access supports historical entries. Offline persistence matters. Existing daily macro totals are supporting health metrics, not a meal diary.
+Primary focus: health metrics, workout metrics, fast workout logging, and tracking growth over time. Include editable workout history, daily steps with distance traveled, active calories labeled Energy Burned, workout duration and user-defined goals. Calories Consumed is calculated from complete daily macro totals and has an optional user-defined calorie target. Settings provides a saved miles/kilometers distance preference. Full calendar access supports historical entries. Offline persistence matters. Existing daily macro totals are supporting health metrics, not a meal diary.
 
 ## Confirmed direction
+
+November 13 glass-reference follow-up supersedes the earlier flat white/black treatment: use the supplied frosted dashboards, a soft gray light canvas and smoky dark canvas, one DM Sans family and maroon actions. Reserve future-logo space, keep the wider quiet date control close to the greeting, center the rolling week on the selected day, place Log/Resume Workout above metrics, use circular activity/nutrition progress, make Home Calories Consumed open Nutrition for that date, and keep tab motion brief with a static Reduce Motion path. These are implemented directions; final runtime/rendered acceptance is pending in docs/GLASS-UI-2026-11-13.md. The older appearance notes below are historical where they conflict.
 Minimalist, premium, carefully crafted interfaces; maroon #800000 identity with conventional predominantly white/light and black/dark themes. Accessible interactions and readable data take priority over decorative effects.
 
 ## Product priorities
 
-Latest refinements: exactly white and black canvases, one Manrope type family, compact spacing and a time-based greeting. Activity patterns reference Apple Health/Fitness; macro totals and goals reference MyFitnessPal. Include an editable local profile initially named Rohan, with optional personal and training details. See DESIGN.md for implemented decisions.
+Latest refinements: exactly white and black canvases, one DM Sans type family, compact spacing and a time-based greeting. Center page and section headings, avoid redundant Daily activity/Daily macros headings, and emphasize Calories Consumed. Activity patterns reference Apple Health/Fitness; macro totals and goals reference MyFitnessPal. Include an editable local profile initially named Rohan, with optional personal and training details. See DESIGN.md for implemented decisions.
 1. Clear daily health and activity overview with progress toward personal goals.
 2. Fast workout entry, exercise lookup with manual fallback, sets, reps and weight, and reliable editing of previous sessions.
 3. Useful progress history: strength, training volume, consistency and changes over time, grounded in actual logged data.

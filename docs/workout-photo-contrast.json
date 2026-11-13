@@ -1,0 +1,190 @@
+{
+  "checked_at": "2026-11-13T17:30:16.863968+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "theme": "light",
+      "surface": "movement",
+      "foreground": "text",
+      "contrast_ratio": 16.21,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "surface": "movement",
+      "foreground": "muted",
+      "contrast_ratio": 5.35,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "surface": "movement",
+      "foreground": "movement",
+      "contrast_ratio": 6.68,
+      "required": 3
+    },
+    {
+      "theme": "light",
+      "surface": "movement",
+      "foreground": "accent",
+      "contrast_ratio": 9.9,
+      "required": 3
+    },
+    {
+      "theme": "light",
+      "surface": "energy",
+      "foreground": "text",
+      "contrast_ratio": 16.42,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "surface": "energy",
+      "foreground": "muted",
+      "contrast_ratio": 5.42,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "surface": "energy",
+      "foreground": "energy",
+      "contrast_ratio": 4.56,
+      "required": 3
+    },
+    {
+      "theme": "light",
+      "surface": "energy",
+      "foreground": "accent",
+      "contrast_ratio": 10.03,
+      "required": 3
+    },
+    {
+      "theme": "light",
+      "surface": "training",
+      "foreground": "text",
+      "contrast_ratio": 15.97,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "surface": "training",
+      "foreground": "muted",
+      "contrast_ratio": 5.27,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "surface": "training",
+      "foreground": "training",
+      "contrast_ratio": 7.51,
+      "required": 3
+    },
+    {
+      "theme": "light",
+      "surface": "training",
+      "foreground": "accent",
+      "contrast_ratio": 9.75,
+      "required": 3
+    },
+    {
+      "theme": "dark",
+      "surface": "movement",
+      "foreground": "text",
+      "contrast_ratio": 18.17,
+      "required": 4.5
+    },
+    {
+      "theme": "dark",
+      "surface": "movement",
+      "foreground": "muted",
+      "contrast_ratio": 8.86,
+      "required": 4.5
+    },
+    {
+      "theme": "dark",
+      "surface": "movement",
+      "foreground": "movement",
+      "contrast_ratio": 6.39,
+      "required": 3
+    },
+    {
+      "theme": "dark",
+      "surface": "movement",
+      "foreground": "accent",
+      "contrast_ratio": 8.1,
+      "required": 3
+    },
+    {
+      "theme": "dark",
+      "surface": "energy",
+      "foreground": "text",
+      "contrast_ratio": 16.32,
+      "required": 4.5
+    },
+    {
+      "theme": "dark",
+      "surface": "energy",
+      "foreground": "muted",
+      "contrast_ratio": 7.96,
+      "required": 4.5
+    },
+    {
+      "theme": "dark",
+      "surface": "energy",
+      "foreground": "energy",
+      "contrast_ratio": 7.39,
+      "required": 3
+    },
+    {
+      "theme": "dark",
+      "surface": "energy",
+      "foreground": "accent",
+      "contrast_ratio": 7.28,
+      "required": 3
+    },
+    {
+      "theme": "dark",
+      "surface": "training",
+      "foreground": "text",
+      "contrast_ratio": 16.21,
+      "required": 4.5
+    },
+    {
+      "theme": "dark",
+      "surface": "training",
+      "foreground": "muted",
+      "contrast_ratio": 7.91,
+      "required": 4.5
+    },
+    {
+      "theme": "dark",
+      "surface": "training",
+      "foreground": "training",
+      "contrast_ratio": 5.78,
+      "required": 3
+    },
+    {
+      "theme": "dark",
+      "surface": "training",
+      "foreground": "accent",
+      "contrast_ratio": 7.23,
+      "required": 3
+    },
+    {
+      "surface": "workout_photo",
+      "state": "default",
+      "contrast_ratio_lower_bound": 3.33,
+      "required": 3,
+      "content": "22px bold action label and white icons"
+    },
+    {
+      "surface": "workout_photo",
+      "state": "hover_pressed",
+      "contrast_ratio_lower_bound": 3.16,
+      "required": 3,
+      "content": "22px bold action label and white icons"
+    }
+  ],
+  "rendered_accessibility_verified": false,
+  "limitations": "Computed color/opacity checks only; disabled controls excluded. No screen-reader, layout, focus visibility or native conformance claim."
+}

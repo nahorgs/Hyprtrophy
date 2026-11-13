@@ -11,6 +11,7 @@ import type { WeightUnit } from '../src/workout-model';
 import { useRouter } from 'expo-router';
 import { readDistanceUnit, saveDistanceUnit } from '../src/preferences';
 import type { DistanceUnit } from '../src/distance-model';
+import { useAccount } from '../src/account-provider';
 
 const options: { key: AppearancePreference; title: string; description: string; icon: IconName }[] = [
   { key: 'system', title: 'System', description: 'Match your device’s appearance', icon: 'system' },
@@ -48,6 +49,7 @@ function AppearanceOption({ option, selected, onPress }: {
 
 export default function Settings() {
   const router = useRouter();
+  const { state: account } = useAccount();
   const { day } = useJournalDay();
   const { preference, scheme, error, setPreference } = useTheme();
   const colors = usePalette();
@@ -89,6 +91,7 @@ export default function Settings() {
   }
   return <Page tab="settings" day={day}>
     <Title title="Settings" />
+    <Button label={account.phase === 'signed-in' ? 'Account · Signed in with Apple' : 'Account · Sign in with Apple'} onPress={() => router.navigate('/account')} />
     <Button label="Your profile" icon="system" onPress={() => router.navigate('/profile')} />
     <Card>
       <View style={styles.cardHeading}><Icon name="sun" color={colors.accent} size={22} /><Heading>Appearance</Heading></View>
@@ -142,19 +145,19 @@ export default function Settings() {
     </Card>
     <Card>
       <Heading>Privacy and connections</Heading>
-      <Copy>No account or live health connection is configured in this build. Apple Health and MyFitnessPal examples remain labeled samples. Workout exports contain personal training records; choose where you save or share them.</Copy>
+      <Copy>Account access is managed separately from your local profile. No live health connection is configured; Apple Health and MyFitnessPal readings are illustrative. Workout exports contain personal training records; choose where you save or share them.</Copy>
     </Card>
   </Page>;
 }
 
 const styles = StyleSheet.create({
   unitActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cardHeading: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  cardHeading: { alignItems: 'center', gap: 10 },
   options: { gap: 10 },
   option: { minHeight: 80, padding: 13, gap: 12, flexDirection: 'row', alignItems: 'center', borderRadius: 16, borderWidth: 1 },
   optionIcon: { width: 42, height: 42, borderRadius: 13, justifyContent: 'center', alignItems: 'center' },
   labels: { flex: 1, minWidth: 0, gap: 4 },
-  label: { fontSize: 16, fontFamily: 'ManropeSemiBold' },
+  label: { fontSize: 16, fontFamily: 'DMSansSemiBold' },
   description: { fontSize: 13, lineHeight: 19 },
   selector: { width: 23, height: 23, flexShrink: 0, borderWidth: 1.5, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

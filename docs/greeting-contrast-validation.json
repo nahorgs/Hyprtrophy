@@ -1,0 +1,151 @@
+{
+  "checked_at": "2026-11-13T17:30:16.865972+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "theme": "light",
+      "period": "morning",
+      "background": "#F5E8EE",
+      "foreground": "#A86400",
+      "contrast_ratio": 3.94,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "afternoon",
+      "background": "#F5E8EE",
+      "foreground": "#9D6500",
+      "contrast_ratio": 4.11,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "evening",
+      "background": "#F5E8EE",
+      "foreground": "#5067A8",
+      "contrast_ratio": 4.59,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "morning",
+      "background": "#FCF2F4",
+      "foreground": "#A86400",
+      "contrast_ratio": 4.27,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "afternoon",
+      "background": "#FCF2F4",
+      "foreground": "#9D6500",
+      "contrast_ratio": 4.46,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "evening",
+      "background": "#FCF2F4",
+      "foreground": "#5067A8",
+      "contrast_ratio": 4.98,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "morning",
+      "background": "#FFFFFF",
+      "foreground": "#A86400",
+      "contrast_ratio": 4.68,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "afternoon",
+      "background": "#FFFFFF",
+      "foreground": "#9D6500",
+      "contrast_ratio": 4.89,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "period": "evening",
+      "background": "#FFFFFF",
+      "foreground": "#5067A8",
+      "contrast_ratio": 5.46,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "morning",
+      "background": "#392333",
+      "foreground": "#F7B955",
+      "contrast_ratio": 8.22,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "afternoon",
+      "background": "#392333",
+      "foreground": "#FFD166",
+      "contrast_ratio": 9.96,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "evening",
+      "background": "#392333",
+      "foreground": "#B7C8FF",
+      "contrast_ratio": 8.7,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "morning",
+      "background": "#23131C",
+      "foreground": "#F7B955",
+      "contrast_ratio": 10.18,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "afternoon",
+      "background": "#23131C",
+      "foreground": "#FFD166",
+      "contrast_ratio": 12.33,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "evening",
+      "background": "#23131C",
+      "foreground": "#B7C8FF",
+      "contrast_ratio": 10.77,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "morning",
+      "background": "#000000",
+      "foreground": "#F7B955",
+      "contrast_ratio": 12.03,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "afternoon",
+      "background": "#000000",
+      "foreground": "#FFD166",
+      "contrast_ratio": 14.56,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "period": "evening",
+      "background": "#000000",
+      "foreground": "#B7C8FF",
+      "contrast_ratio": 12.72,
+      "minimum": 3
+    }
+  ],
+  "note": "Computed decorative glyph contrast against welcome-wash endpoints only; not rendered accessibility conformance."
+}

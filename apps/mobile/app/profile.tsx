@@ -44,7 +44,7 @@ function ProfileForm({ initial }: { initial: UserProfile }) {
     </View>
     <View style={styles.section}>
       <Heading>Training focus</Heading>
-      <Copy>Your goal</Copy><View style={styles.choices}>{trainingGoals.map(goal => <Button key={goal} label={goal} selected={draft.goal === goal} onPress={() => change('goal', draft.goal === goal ? '' : goal)} />)}</View>
+      <Copy>Your Goal</Copy><View style={styles.choices}>{trainingGoals.map(goal => <Button key={goal} label={goal} selected={draft.goal === goal} onPress={() => change('goal', draft.goal === goal ? '' : goal)} />)}</View>
       <Copy>Experience</Copy><View style={styles.choices}>{experienceLevels.map(level => <Button key={level} label={level} selected={draft.experience === level} onPress={() => change('experience', draft.experience === level ? '' : level)} />)}</View>
       <Field label="Training days per week (1–7)" value={draft.daysPerWeek} maxLength={1} keyboardType="number-pad" onChangeText={v => change('daysPerWeek', v)} />
       <Field label="Available equipment" placeholder="For example, dumbbells and a bench" value={draft.equipment} maxLength={300} onChangeText={v => change('equipment', v)} />

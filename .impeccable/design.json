@@ -1,0 +1,205 @@
+{
+    "schemaVersion":  2,
+    "generatedAt":  "2026-11-13T20:46:57.7824485Z",
+    "title":  "Design System: HypertrophyIQ",
+    "extensions":  {
+                       "typographyMeta":  {
+                                              "energy-hero":  {
+                                                                  "displayName":  "Energy hero",
+                                                                  "purpose":  "Wide Energy Burned panel; not a universal value size."
+                                                              },
+                                              "summary-value":  {
+                                                                    "displayName":  "Joined activity values",
+                                                                    "purpose":  "Steps and Training Time in their shared strip."
+                                                                },
+                                              "calories":  {
+                                                               "displayName":  "Calories total",
+                                                               "purpose":  "Calculated complete macro totals; not an independent measured reading."
+                                                           }
+                                          },
+                       "shadows":  [
+                                       {
+                                           "name":  "glass-light",
+                                           "value":  "inset 0 1px 0 rgba(255,255,255,1), 0 20px 44px rgba(42,35,53,0.10)",
+                                           "purpose":  "Light glass, omitted with reduced transparency."
+                                       },
+                                       {
+                                           "name":  "glass-dark",
+                                           "value":  "inset 0 1px 0 rgba(255,255,255,0.10), 0 20px 44px rgba(0,0,0,0.12)",
+                                           "purpose":  "Dark glass, omitted with reduced transparency."
+                                       },
+                                       {
+                                           "name":  "photo-action",
+                                           "value":  "inset 0 1px 0 rgba(255,255,255,0.25), 0 16px 36px rgba(65,0,15,0.14)",
+                                           "purpose":  "Existing photographic workout action."
+                                       },
+                                       {
+                                           "name":  "dock-add",
+                                           "value":  "inset 0 1px 0 rgba(255,255,255,0.28), 0 6px 16px rgba(70,0,12,0.18)",
+                                           "purpose":  "Maroon Add disc."
+                                       }
+                                   ],
+                       "motion":  [
+                                      {
+                                          "name":  "scroll-cascade",
+                                          "value":  "translateY: 8px to 0 to 0 to -8px; fully opaque",
+                                          "purpose":  "Reversible viewport-driven cascade; static with Reduce Motion, invalid measurements or oversized content."
+                                      },
+                                      {
+                                          "name":  "modal",
+                                          "value":  "fade; none with Reduce Motion",
+                                          "purpose":  "Existing calendar and entry sheet presentation. No new duration or easing scale is inferred."
+                                      },
+                                      {
+                                          "name":  "tab-content-slide",
+                                          "value":  "translateX: direction * 10px to 0; 220ms cubic-bezier(0.16,1,0.3,1)",
+                                          "purpose":  "Content-only tab transition; first/same-tab focus and Reduce Motion are static. Interrupted/blurred scenes stop and reset; chrome stays anchored."
+                                      },
+                                      {
+                                          "name":  "tab-content-fade",
+                                          "value":  "opacity: 0.94 to 1; 180ms",
+                                          "purpose":  "Parallel with the tab slide. Main tab native stack animations are disabled; detail fade still respects Reduce Motion."
+                                      }
+                                  ],
+                       "breakpoints":  [
+                                           {
+                                               "value":  "width \u003e= 960px AND fontScale \u003c 1.4",
+                                               "name":  "desktop"
+                                           },
+                                           {
+                                               "value":  "width \u003c 350px OR fontScale \u003e 1.3",
+                                               "name":  "supporting-macro-stack"
+                                           },
+                                           {
+                                               "value":  "fontScale \u003e 1.3",
+                                               "name":  "joined-metric-stack"
+                                           },
+                                           {
+                                               "value":  "width \u003e= 300px AND fontScale \u003c= 1.3; mobile only",
+                                               "name":  "compact-dock-add"
+                                           },
+                                           {
+                                               "value":  "fontScale \u003c= 1.3; mobile only",
+                                               "name":  "floating-dock"
+                                           }
+                                       ]
+                   },
+    "components":  [
+                       {
+                           "name":  "Primary button",
+                           "kind":  "button",
+                           "refersTo":  "button-primary",
+                           "description":  "Shared maroon action; its fill stays maroon on hover and press.",
+                           "html":  "\u003cbutton class=\"ds-primary\"\u003eAdd Entry\u003c/button\u003e",
+                           "css":  ".ds-primary{font-family:\u0027DM Sans\u0027,sans-serif;min-height:48px;min-width:48px;max-width:100%;padding:11px 14px;border:1px solid #800000;border-radius:12px;background:#800000;color:#FFFFFF;font-size:14px;font-weight:700;text-align:center}.ds-primary:hover,.ds-primary:active{background:#800000}.ds-primary:focus-visible{outline:2px solid #800000;outline-offset:2px}.ds-primary:disabled{opacity:.55}"
+                       },
+                       {
+                           "name":  "Outlined button",
+                           "kind":  "button",
+                           "refersTo":  "button-outline",
+                           "description":  "Secondary action with the current light-theme border and soft interaction fill.",
+                           "html":  "\u003cbutton class=\"ds-outline\"\u003eRetry\u003c/button\u003e",
+                           "css":  ".ds-outline{font-family:\u0027DM Sans\u0027,sans-serif;min-height:48px;min-width:48px;max-width:100%;padding:11px 14px;border:1px solid #858585;border-radius:12px;background:#F4F4F7;color:#800000;font-size:14px;font-weight:700;text-align:center}.ds-outline:hover,.ds-outline:active{background:#FFF0F1}.ds-outline:focus-visible{outline:2px solid #800000;outline-offset:2px}.ds-outline:disabled{opacity:.55}"
+                       },
+                       {
+                           "name":  "Quiet button",
+                           "kind":  "button",
+                           "refersTo":  "button-quiet",
+                           "description":  "A low-emphasis action with an explicit focus state.",
+                           "html":  "\u003cbutton class=\"ds-quiet\"\u003eDetails\u003c/button\u003e",
+                           "css":  ".ds-quiet{font-family:\u0027DM Sans\u0027,sans-serif;min-height:48px;min-width:48px;max-width:100%;padding:11px 14px;border:1px solid transparent;border-radius:12px;background:transparent;color:#800000;font-size:14px;font-weight:700;text-align:center}.ds-quiet:hover,.ds-quiet:active{background:#FFF0F1}.ds-quiet:focus-visible{outline:2px solid #800000;outline-offset:2px}.ds-quiet:disabled{opacity:.55}"
+                       },
+                       {
+                           "name":  "Labeled field",
+                           "kind":  "input",
+                           "refersTo":  "field",
+                           "description":  "Visible label and tabular input with the existing focus treatment.",
+                           "html":  "\u003clabel class=\"ds-field\"\u003eReps\u003cinput class=\"ds-input\" inputmode=\"numeric\" value=\"8\"\u003e\u003c/label\u003e",
+                           "css":  ".ds-field{font-family:\u0027DM Sans\u0027,sans-serif;display:flex;flex-direction:column;gap:7px;color:#19171C;font-size:14px;font-weight:600}.ds-input{font-family:\u0027DM Sans\u0027,sans-serif;min-height:50px;min-width:0;padding:12px 14px;border:1px solid #858585;border-radius:12px;background:#EBECF0;color:#19171C;font-size:16px;font-variant-numeric:tabular-nums}.ds-input:hover{border-color:#858585}.ds-input:focus-visible{outline:2px solid #800000;outline-offset:2px;border-color:#800000}.ds-input[aria-invalid=\u0027true\u0027]{border-color:#800000}"
+                       },
+                       {
+                           "name":  "Mobile navigation",
+                           "kind":  "nav",
+                           "refersTo":  "dock",
+                           "description":  "Frosted mobile dock with a central 64px Add disc; specimen has no runtime navigation.",
+                           "html":  "\u003cnav class=\"ds-dock\" aria-label=\"Main navigation\"\u003e\u003cbutton class=\"ds-nav-item\" aria-current=\"page\"\u003eOverview\u003c/button\u003e\u003cbutton class=\"ds-nav-item\"\u003eActivity\u003c/button\u003e\u003cbutton class=\"ds-nav-item ds-add-slot\" aria-label=\"Add entry\"\u003e\u003cspan class=\"ds-add-disc\"\u003e\u003csvg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"\u003e\u003cpath d=\"M12 5v14M5 12h14\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003c/button\u003e\u003cbutton class=\"ds-nav-item\"\u003eNutrition\u003c/button\u003e\u003cbutton class=\"ds-nav-item\"\u003eWorkouts\u003c/button\u003e\u003c/nav\u003e",
+                           "css":  ".ds-dock{display:flex;align-items:center;gap:4px;width:96%;max-width:580px;padding:12px 8px;margin:6px auto;background:rgba(242,242,247,.78);border:1.5px solid rgba(255,255,255,.94);border-radius:34px;box-shadow:inset 0 1px 0 #fff,0 20px 44px rgba(42,35,53,.10);backdrop-filter:blur(28px) saturate(115%)}.ds-nav-item{font-family:\u0027DM Sans\u0027,sans-serif;flex:1;min-width:44px;min-height:48px;padding:7px 1px;border:0;border-radius:18px;background:transparent;color:#67616D;font-size:11px;font-weight:600;text-align:center}.ds-nav-item[aria-current=\u0027page\u0027]{color:#800000}.ds-nav-item:hover,.ds-nav-item:active{background:#FAFAFC}.ds-nav-item:focus-visible{outline:2px solid #800000}.ds-add-slot{flex:0 0 64px;min-width:64px}.ds-add-disc{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:32px;background:#800000;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(70,0,12,.18)}@media(prefers-reduced-transparency:reduce){.ds-dock{background:#F0F0F4;backdrop-filter:none;box-shadow:none}}"
+                       },
+                       {
+                           "name":  "Selected weekday",
+                           "kind":  "chip",
+                           "refersTo":  "date-selected",
+                           "description":  "A selected weekday retains maroon and white in both themes.",
+                           "html":  "\u003cbutton class=\"ds-weekday\" aria-pressed=\"true\" aria-label=\"Friday, November 13, 2026\"\u003e\u003cspan class=\"ds-week-label\"\u003eFri\u003c/span\u003e\u003cspan class=\"ds-week-number\"\u003e13\u003c/span\u003e\u003c/button\u003e",
+                           "css":  ".ds-weekday{font-family:\u0027DM Sans\u0027,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:58px;border:1px solid transparent;border-radius:16px;background:#800000;color:#FFFFFF}.ds-week-label{font-size:11px;font-weight:400}.ds-week-number{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.ds-weekday:hover,.ds-weekday:active{background:#800000}.ds-weekday:focus-visible{outline:2px solid #800000;outline-offset:2px}"
+                       },
+                       {
+                           "name":  "Energy panel",
+                           "kind":  "card",
+                           "refersTo":  "energy-panel",
+                           "description":  "Wide frosted Energy Burned action; illustrative readout with an honest no-interval state.",
+                           "html":  "\u003cbutton class=\"ds-energy\" aria-label=\"Energy Burned, 318 kilocalories, goal 500. View activity and interval values.\"\u003e\u003cspan class=\"ds-energy-top\"\u003e\u003cspan\u003e\u003cspan class=\"ds-energy-label\"\u003eEnergy Burned\u003c/span\u003e\u003cspan class=\"ds-value-row\"\u003e\u003cspan class=\"ds-energy-value\"\u003e318\u003c/span\u003e\u003cspan class=\"ds-energy-unit\"\u003ekcal\u003c/span\u003e\u003c/span\u003e\u003c/span\u003e\u003cspan class=\"ds-disclosure\" aria-hidden=\"true\"\u003e\u003csvg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"m9 5 7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003c/span\u003e\u003cspan class=\"ds-no-trace\"\u003eNo interval readings for this date.\u003c/span\u003e\u003cspan class=\"ds-energy-goals\"\u003e\u003cspan\u003e500 kcal goal\u003c/span\u003e\u003cspan class=\"ds-energy-remainder\"\u003e182 kcal to go\u003c/span\u003e\u003c/span\u003e\u003c/button\u003e",
+                           "css":  ".ds-energy{font-family:\u0027DM Sans\u0027,sans-serif;display:flex;flex-direction:column;gap:16px;width:100%;min-width:0;padding:24px;text-align:left;border:1.5px solid rgba(255,255,255,.94);border-radius:32px;background:rgba(255,255,255,.36);color:#19171C;box-shadow:inset 0 1px 0 #fff,0 20px 44px rgba(42,35,53,.10);backdrop-filter:blur(18px)}.ds-energy-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ds-energy-label{display:block;font-size:18px;line-height:26px;color:#67616D}.ds-value-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}.ds-energy-value{font-size:56px;line-height:68px;letter-spacing:-1.8px;font-weight:600;font-variant-numeric:tabular-nums}.ds-energy-unit{font-size:23px}.ds-disclosure{display:flex;align-items:center;justify-content:center;flex:0 0 52px;height:52px;border-radius:26px;border:1.5px solid rgba(255,255,255,.94);background:#ffffff65}.ds-no-trace{display:flex;align-items:center;min-height:112px;color:#67616D;font-size:11px;line-height:17px}.ds-energy-goals{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#67616D;font-size:12px;line-height:18px}.ds-energy-remainder{color:#A43F00}.ds-energy:active{background:#FAFAFC}.ds-energy:focus-visible{outline:2px solid #800000;outline-offset:3px}@media(prefers-reduced-transparency:reduce){.ds-energy{background:#F0F0F4;backdrop-filter:none;box-shadow:none}}"
+                       },
+                       {
+                           "name":  "Inset exercise group",
+                           "kind":  "card",
+                           "refersTo":  "inset-group",
+                           "description":  "Static frosted exercise inset; no container hover interaction is invented.",
+                           "html":  "\u003csection class=\"ds-inset\"\u003e\u003ch3 class=\"ds-inset-title\"\u003eBench Press\u003c/h3\u003e\u003cp class=\"ds-inset-copy\"\u003e1 set Ã‚Â· 8 reps Ã‚Â· 135 lb\u003c/p\u003e\u003c/section\u003e",
+                           "css":  ".ds-inset{font-family:\u0027DM Sans\u0027,sans-serif;display:flex;flex-direction:column;gap:12px;padding:18px;border:1.5px solid rgba(255,255,255,.94);border-radius:20px;background:rgba(255,255,255,.36);color:#19171C;box-shadow:inset 0 1px 0 #fff,0 20px 44px rgba(42,35,53,.10);backdrop-filter:blur(18px)}.ds-inset-title{margin:0;text-align:center;font-size:18px;font-weight:600;letter-spacing:-.3px}.ds-inset-copy{margin:0;color:#67616D;font-size:13px;line-height:19px}@media(prefers-reduced-transparency:reduce){.ds-inset{background:#F0F0F4;backdrop-filter:none;box-shadow:none}}"
+                       },
+                       {
+                           "name":  "Joined activity strip",
+                           "kind":  "card",
+                           "refersTo":  "summary-strip",
+                           "description":  "Centered Steps and training controls with 68px circular goals in a shared frosted strip; values are illustrative.",
+                           "html":  "\u003csection class=\"ds-strip\" aria-label=\"Activity summary\"\u003e\u003cbutton class=\"ds-summary\"\u003e\u003cspan class=\"ds-summary-label\"\u003eSteps\u003c/span\u003e\u003csvg class=\"ds-summary-ring\" width=\"68\" height=\"68\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"\u003e\u003ccircle cx=\"32\" cy=\"32\" r=\"25\" stroke=\"#E8E8E8\" stroke-width=\"7\" fill=\"none\"/\u003e\u003ccircle cx=\"32\" cy=\"32\" r=\"25\" stroke=\"#A51D3D\" stroke-width=\"7\" fill=\"none\" stroke-dasharray=\"122.68 157.08\" stroke-linecap=\"round\" transform=\"rotate(-90 32 32)\"/\u003e\u003c/svg\u003e\u003cspan class=\"ds-summary-value\"\u003e6,248\u003c/span\u003e\u003cspan class=\"ds-caption\"\u003e3.1 mi traveled\u003c/span\u003e\u003cspan class=\"ds-caption\"\u003e8,000 step goal\u003c/span\u003e\u003c/button\u003e\u003cspan class=\"ds-strip-divider\"\u003e\u003c/span\u003e\u003cbutton class=\"ds-summary\"\u003e\u003cspan class=\"ds-summary-label\"\u003eTraining Time\u003c/span\u003e\u003csvg class=\"ds-summary-ring\" width=\"68\" height=\"68\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"\u003e\u003ccircle cx=\"32\" cy=\"32\" r=\"25\" stroke=\"#E8E8E8\" stroke-width=\"7\" fill=\"none\"/\u003e\u003ccircle cx=\"32\" cy=\"32\" r=\"25\" stroke=\"#0047AB\" stroke-width=\"7\" fill=\"none\" stroke-dasharray=\"109.96 157.08\" stroke-linecap=\"round\" transform=\"rotate(-90 32 32)\"/\u003e\u003c/svg\u003e\u003cspan class=\"ds-summary-value\"\u003e42 \u003cspan class=\"ds-caption\"\u003emin\u003c/span\u003e\u003c/span\u003e\u003cspan class=\"ds-caption\"\u003e60 min goal\u003c/span\u003e\u003c/button\u003e\u003c/section\u003e",
+                           "css":  ".ds-strip{display:flex;border:1.5px solid rgba(255,255,255,.94);border-radius:28px;background:rgba(255,255,255,.36);box-shadow:inset 0 1px 0 #fff,0 20px 44px rgba(42,35,53,.10);backdrop-filter:blur(18px)}.ds-summary{font-family:\u0027DM Sans\u0027,sans-serif;display:flex;flex:1;flex-direction:column;gap:7px;align-items:center;min-width:0;min-height:200px;padding:16px;border:0;border-radius:24px;background:transparent;color:#19171C;text-align:left}.ds-summary-label{color:#67616D;font-size:12px}.ds-summary-value{font-size:30px;line-height:39px;letter-spacing:-.7px;font-weight:600;font-variant-numeric:tabular-nums}.ds-caption{color:#67616D;font-size:11px;line-height:17px;font-weight:400}.ds-strip-divider{width:1px;margin:22px 0;background:#E5E5E5}.ds-summary:focus-visible{outline:2px solid #800000;outline-offset:3px}@media(prefers-reduced-transparency:reduce){.ds-strip{background:#F0F0F4;backdrop-filter:none;box-shadow:none}}"
+                       },
+                       {
+                           "name":  "Home calorie summary",
+                           "kind":  "button",
+                           "refersTo":  "calorie-summary",
+                           "description":  "Entire Home summary opens Nutrition for the selected date; illustrative complete macro-derived total.",
+                           "html":  "\u003cbutton class=\"ds-calories\" aria-label=\"Calories Consumed, 1,350 kilocalories, calculated from macros, goal 2,000 kilocalories. View nutrition.\"\u003e\u003cspan class=\"ds-calorie-top\"\u003e\u003cspan class=\"ds-calorie-number\"\u003e1,350 \u003cspan class=\"ds-calorie-unit\"\u003ekcal\u003c/span\u003e\u003c/span\u003e\u003csvg width=\"68\" height=\"68\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"\u003e\u003ccircle cx=\"32\" cy=\"32\" r=\"25\" stroke=\"#E8E8E8\" stroke-width=\"7\" fill=\"none\"/\u003e\u003ccircle cx=\"32\" cy=\"32\" r=\"25\" stroke=\"#800000\" stroke-width=\"7\" fill=\"none\" stroke-dasharray=\"106.03 157.08\" stroke-linecap=\"round\" transform=\"rotate(-90 32 32)\"/\u003e\u003c/svg\u003e\u003csvg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"\u003e\u003cpath d=\"m9 5 7 7-7 7\" fill=\"none\" stroke=\"#800000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003cspan class=\"ds-calorie-copy\"\u003e2,000 kcal Goal · 67%\u003c/span\u003e\u003cspan class=\"ds-calorie-copy\"\u003e650 kcal remaining\u003c/span\u003e\u003c/button\u003e",
+                           "css":  ".ds-calories{font-family:\u0027DM Sans\u0027,sans-serif;display:flex;flex-direction:column;gap:10px;width:100%;padding:20px;border:1.5px solid rgba(255,255,255,.94);border-radius:24px;background:rgba(255,255,255,.36);color:#19171C;text-align:left;box-shadow:inset 0 1px 0 #fff,0 20px 44px rgba(42,35,53,.10);backdrop-filter:blur(18px)}.ds-calorie-top{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.ds-calorie-number{font-size:44px;line-height:56px;font-weight:600;letter-spacing:-.8px;font-variant-numeric:tabular-nums}.ds-calorie-unit{font-size:14px;font-weight:400;letter-spacing:0;color:#67616D}.ds-calorie-copy{font-size:13px;line-height:19px;color:#67616D}.ds-calories:hover,.ds-calories:active{background:#FAFAFC;border-color:#800000}.ds-calories:focus-visible{outline:2px solid #800000;outline-offset:3px}@media(prefers-reduced-transparency:reduce){.ds-calories{background:#F0F0F4;backdrop-filter:none;box-shadow:none}}"
+                       }
+                   ],
+    "narrative":  {
+                      "overview":  "Milky gray daylight and smoky graphite at night support a continuous frosted health dashboard. Broad curves, luminous edges and diffuse shadows connect the full-width photograph-backed workout action, energy chart, circular goal summaries and navigation. Maroon remains the action identity; DM Sans remains the single family. The wider quiet date sits directly above the greeting after a blank logo reservation and profile/settings. The latest user refinement places the workout action before all metrics, activity/nutrition columns below it on desktop, and Training Log after the entire metrics row. Fresh rendered/native acceptance and final-source automated validation remain pending.",
+                      "keyCharacteristics":  [
+                                                 "Blank logo space, shared quiet 220px-minimum date with 20px text aligned to the content gutter and selected-centered rolling seven-day strip.",
+                                                 "Full-width Log/Resume Workout before metrics.",
+                                                 "Wide energy chart and joined circular Steps / Training Time goals.",
+                                                 "Desktop activity/nutrition columns, full-width Training Log below.",
+                                                 "Broad glass mobile dock with 64px Add disc.",
+                                                 "Calories summary opens selected-day Nutrition; content-only interruptible tab motion."
+                                             ],
+                      "rules":  [
+                                    {
+                                        "section":  "colors",
+                                        "body":  "Keep dense neutral support beneath text and charts; transparency yields to the implemented opaque fallback.",
+                                        "name":  "The Readable Material Rule"
+                                    },
+                                    {
+                                        "section":  "typography",
+                                        "body":  "Keep value, unit, goal and source understandable without chart, ring, color or photograph.",
+                                        "name":  "The Readable Value Rule"
+                                    }
+                                ],
+                      "dos":  [
+                                  "Do follow the pinned reference material, silhouette and hierarchy while retaining maroon identity.",
+                                  "Do preserve DM Sans, explicit units, truthful missing data and source details.",
+                                  "Do place the workout action before all metrics, pair activity/nutrition on desktop, and place Training Log below that complete row.",
+                                  "Do preserve logging, drafts, saved records, editing and recovery.",
+                                  "Do compare fresh renders in both themes and record actual platform/settings tested."
+                              ],
+                      "donts":  [
+                                    "Do not restore the superseded pure white/black canvas or centered Home greeting.",
+                                    "Do not copy reference branding or fabricate interval history, goals, integration or muscle-growth claims.",
+                                    "Do not canonize the optional uppercase Title eyebrow style.",
+                                    "Do not treat old review PNGs, source inspection, exports or automated checks as current visual/native acceptance or release approval."
+                                ]
+                  }
+}

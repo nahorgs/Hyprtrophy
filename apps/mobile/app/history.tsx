@@ -24,22 +24,22 @@ export default function History() {
   const totalSets = data?.workouts.reduce((sum, workout) => sum + workout.setCount, 0) ?? 0;
   return (
     <Page tab="history" day={day} action={action}>
-      <JournalHeader title="Training journal" day={day}
+      <JournalHeader title="Training Journal" day={day}
         onSelectDay={selected => { selectDay(selected); setSelectedDayOnly(true); }} />
       {data && !failed ? <View style={[styles.summary, { borderColor: colors.line }]}>
-        <View style={styles.summaryItem}><Text style={[styles.summaryValue, { color: colors.text }]}>{data.workouts.length}</Text><Copy>Workouts logged</Copy></View>
-        <View style={[styles.summaryItem, { borderLeftWidth: 1, borderColor: colors.line, paddingLeft: 20 }]}><Text style={[styles.summaryValue, { color: colors.text }]}>{totalSets}</Text><Copy>Sets recorded</Copy></View>
+        <View style={styles.summaryItem}><Text style={[styles.summaryValue, { color: colors.text }]}>{data.workouts.length}</Text><Text style={[styles.summaryLabel, { color: colors.muted }]}>Workouts Logged</Text></View>
+        <View style={[styles.summaryItem, { borderLeftWidth: 1, borderColor: colors.line, paddingLeft: 14 }]}><Text style={[styles.summaryValue, { color: colors.text }]}>{totalSets}</Text><Text style={[styles.summaryLabel, { color: colors.muted }]}>Sets Recorded</Text></View>
       </View> : null}
-      <View style={[styles.tabs, { backgroundColor: colors.background, borderColor: colors.line }]}>
+      <View style={[styles.tabs, { backgroundColor: colors.surface }]}>
         {(['History', 'Trends', 'Routines'] as const).map(label => <View key={label} style={styles.tab}>
-          <Button label={label} quiet selected={section === label} onPress={() => setSection(label)} />
+          <Button label={label} labelSize={13} quiet compact selected={section === label} onPress={() => setSection(label)} />
         </View>)}
       </View>
       {error ? <Copy alert>Couldn’t open a workout. Try again.</Copy> : null}
       {failed ? <><Copy alert>Your workout history couldn’t open.</Copy><Button label="Retry" onPress={refresh} /></> :
         !data ? <Copy>Opening your workouts…</Copy> :
         section === 'Routines' ? <Routines day={day} active={Boolean(data.active)} unavailable={failed} /> :
-        section === 'Trends' ? <><WeeklyTrends workouts={data.workouts} /><ExerciseHistory /></> : <>
+        section === 'Trends' ? <><WeeklyTrends workouts={data.workouts} /><ExerciseHistory day={day} /></> : <>
           <View style={styles.filter}>
             <Heading>Saved workouts</Heading>
             <Button label={selectedDayOnly ? 'Show all dates' : 'Filter to selected day'}
@@ -85,11 +85,11 @@ function WeeklyTrends({ workouts }: { workouts: WorkoutSummary[] }) {
         const label = dateLabel.format(dayDate(week.start));
         return (
           <View key={week.start} accessible accessibilityLabel={'Week of ' + label + ', ' + week.count + ' workouts'} style={styles.trendRow}>
-            <Text style={{ color: colors.muted }}>{label}</Text>
+            <Text style={{ color: colors.muted, fontFamily: 'DMSans' }}>{label}</Text>
             <View style={[styles.track, { backgroundColor: colors.soft }]}>
               <View style={[styles.fill, { backgroundColor: colors.purple, width: `${week.count / peak * 100}%` }]} />
             </View>
-            <Text style={{ color: colors.text, fontFamily: 'ManropeBold' }}>{week.count}</Text>
+            <Text style={{ color: colors.text, fontFamily: 'DMSansBold' }}>{week.count}</Text>
           </View>
         );
       })}
@@ -99,14 +99,15 @@ function WeeklyTrends({ workouts }: { workouts: WorkoutSummary[] }) {
 }
 
 const styles = StyleSheet.create({
-  summary: { flexDirection: 'row', gap: 20, paddingVertical: 20, borderTopWidth: 1, borderBottomWidth: 1 },
-  summaryItem: { flex: 1, gap: 6 },
-  summaryValue: { fontSize: 38, fontFamily: 'ManropeSemiBold', letterSpacing: -1, fontVariant: ['tabular-nums'] },
+  summary: { flexDirection: 'row', gap: 14, paddingVertical: 12, borderTopWidth: 1, borderBottomWidth: 1 },
+  summaryItem: { flex: 1, gap: 4, alignItems: 'center' },
+  summaryValue: { fontSize: 32, fontFamily: 'DMSansSemiBold', letterSpacing: -0.6, fontVariant: ['tabular-nums'] },
+  summaryLabel: { fontSize: 12, lineHeight: 18, fontFamily: 'DMSans', textAlign: 'center' },
   empty: { paddingVertical: 18, gap: 14, borderTopWidth: 1 },
-  tabs: { flexDirection: 'row', gap: 4, paddingVertical: 4, borderBottomWidth: 1 },
+  tabs: { flexDirection: 'row', gap: 2, padding: 2, borderRadius: 14, borderCurve: 'continuous' },
   tab: { flex: 1 },
-  filter: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 5 },
-  trendRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 25 },
-  track: { flex: 1, height: 7, borderRadius: 7, overflow: 'hidden' },
+  filter: { alignItems: 'center', gap: 5 },
+  trendRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 36 },
+  track: { flex: 1, height: 12, borderRadius: 6, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 7 },
 });

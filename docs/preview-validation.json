@@ -1,0 +1,128 @@
+{
+  "checked_at": "2026-11-13T17:28:49.694652+00:00",
+  "checks": [
+    {
+      "url": "http://127.0.0.1:8099/",
+      "status": 200,
+      "bytes": 1276,
+      "content_type": "text/html",
+      "sha256": "7d2dcd4577be7826c51f138aa8f366ed3558d966c7684c086040a11c00993b7c"
+    },
+    {
+      "url": "http://127.0.0.1:8099/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable",
+      "status": 200,
+      "bytes": 4632291,
+      "content_type": "application/javascript; charset=UTF-8",
+      "sha256": "e3fe4b42a88a509c74b9e9e01c2b0355aa3cad5cb8892963500ee27222978907"
+    },
+    {
+      "url": "http://127.0.0.1:8099/history",
+      "status": 200,
+      "bytes": 1276,
+      "content_type": "text/html",
+      "sha256": "7d2dcd4577be7826c51f138aa8f366ed3558d966c7684c086040a11c00993b7c"
+    },
+    {
+      "url": "http://127.0.0.1:8099/routine",
+      "status": 200,
+      "bytes": 1276,
+      "content_type": "text/html",
+      "sha256": "7d2dcd4577be7826c51f138aa8f366ed3558d966c7684c086040a11c00993b7c"
+    },
+    {
+      "url": "http://127.0.0.1:8101/",
+      "status": 200,
+      "bytes": 1797,
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "2db67bc1228a4983d05483ffa20a63e88d06ed56d60971745b65f9cbae622125"
+    },
+    {
+      "url": "http://127.0.0.1:8114/",
+      "status": 200,
+      "bytes": 1372,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "9a066e1a276631e988dc528e5679900bec3975e02d9fe384508c789c8c72ee28"
+    },
+    {
+      "url": "http://127.0.0.1:8114/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js",
+      "status": 200,
+      "bytes": 9884,
+      "content_type": "application/javascript; charset=UTF-8",
+      "sha256": "140415269cc2e3324e3d674839d15dc9bf468174e059958b29db4a5b78725162"
+    },
+    {
+      "url": "http://127.0.0.1:8114/_expo/static/js/web/__common-9c1a92fbdfbab766657f7dd5ca55fe9e.js",
+      "status": 200,
+      "bytes": 101902,
+      "content_type": "application/javascript; charset=UTF-8",
+      "sha256": "6a450f3bf9660978c33cc0b31a8a1798add2a24aeb5abdf4791b105cd45cfe7c"
+    },
+    {
+      "url": "http://127.0.0.1:8114/_expo/static/js/web/entry-a43e1fafb6ecc5c5a9747ca1af28a90a.js",
+      "status": 200,
+      "bytes": 1117271,
+      "content_type": "application/javascript; charset=UTF-8",
+      "sha256": "c1d411b9773e114a34e81ab3a98bcb40c40dd2a5719e62d9a4289757fdc9f517"
+    },
+    {
+      "url": "http://127.0.0.1:8114/history",
+      "status": 200,
+      "bytes": 1372,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "9a066e1a276631e988dc528e5679900bec3975e02d9fe384508c789c8c72ee28"
+    },
+    {
+      "url": "http://127.0.0.1:8114/routine",
+      "status": 200,
+      "bytes": 1372,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "9a066e1a276631e988dc528e5679900bec3975e02d9fe384508c789c8c72ee28"
+    },
+    {
+      "url": "http://127.0.0.1:8118/",
+      "status": 200,
+      "bytes": 1372,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "e49f08fcd3bef39b36d7d2915de91be2526b41fa75ae57034624bec001bfcdc6"
+    },
+    {
+      "url": "http://127.0.0.1:8118/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js",
+      "status": 200,
+      "bytes": 9884,
+      "content_type": "application/javascript; charset=UTF-8",
+      "sha256": "140415269cc2e3324e3d674839d15dc9bf468174e059958b29db4a5b78725162"
+    },
+    {
+      "url": "http://127.0.0.1:8118/_expo/static/js/web/__common-61bf0e7486e9e2bc250030d3dc1ba97c.js",
+      "status": 200,
+      "bytes": 96729,
+      "content_type": "application/javascript; charset=UTF-8",
+      "sha256": "0a085782011d9075d0742488486733f5d4fdab95eb0494b8eb26e5dbb236992a"
+    },
+    {
+      "url": "http://127.0.0.1:8118/_expo/static/js/web/entry-8ec6e24066613c67d5ef14cec3024889.js",
+      "status": 200,
+      "bytes": 1117271,
+      "content_type": "application/javascript; charset=UTF-8",
+      "sha256": "231ac43f38c80d7c9e47e6b26db5a1557b42aea3f4b4269f43392b1f134b6b2a"
+    },
+    {
+      "url": "http://127.0.0.1:8118/history",
+      "status": 200,
+      "bytes": 1372,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "e49f08fcd3bef39b36d7d2915de91be2526b41fa75ae57034624bec001bfcdc6"
+    },
+    {
+      "url": "http://127.0.0.1:8118/routine",
+      "status": 200,
+      "bytes": 1372,
+      "content_type": "text/html; charset=UTF-8",
+      "sha256": "e49f08fcd3bef39b36d7d2915de91be2526b41fa75ae57034624bec001bfcdc6"
+    }
+  ],
+  "rendered_ui_verified": false,
+  "native_runtime_verified": false,
+  "release_approved": false,
+  "passed": true
+}

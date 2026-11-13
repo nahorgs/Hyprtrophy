@@ -1,0 +1,199 @@
+{
+  "checked_at": "2026-11-13T06:16:30.758951+00:00",
+  "passed": true,
+  "reviewed_targets": 20,
+  "source_files": [
+    {
+      "file": "apps/mobile/package.json",
+      "sha256": "152c6ac104a9436c75fbbc1c9af9362fa8842590f6e89f4f8c54a6b627f2d91c",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/package-lock.json",
+      "sha256": "2ab757065067ade989c827b2ca9246bbf29403545c00c10a847646071a3354a8",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/app/workout.tsx",
+      "sha256": "07baec908b1736fb9116425631a925a8e6f63291375676b0503b5252cc60e17c",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/calendar.tsx",
+      "sha256": "21787ce072b77e3e9e638675a48ae0a77f840ab78c00389c0a9cd37cae058a46",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/profile-measurements.tsx",
+      "sha256": "88d02d57d6b561c7a33fccaa8d26898f818040e0897cdbc43d71e7ed71adf6cf",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/routine-editor.tsx",
+      "sha256": "7976a8b33944fc3e5a59a5f529cac13c16570764c345e113dc067b30f067eade",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/ui.tsx",
+      "sha256": "329c3cc58906d5b7f6cc8ce22c01b998e5b94cc1f6b75f564ef46690f3521c54",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/workout-sharing.ts",
+      "sha256": "662db5ad824ebd7d3d9dbc3c348be3091e844e95eaf08174e5f14a9af0e8c6a9",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/scripts/check-dependency-compatibility.cjs",
+      "sha256": "d707f5e001efccb1c6aed4b4d08c3c044d94dbe0f8f3a32bd0252a8f782ec75e",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/scripts/check-routine-editor.cjs",
+      "sha256": "9c9c6927cece95972da17aa6f5344344e61a7da78b343213ce699250cd124e53",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/scripts/check-workout-editor.cjs",
+      "sha256": "5b6e464a1601a965a12d62a52e11822ccf2aa6d3977b1919c405cc11c67f3fb9",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/scripts/check-workout-sharing.cjs",
+      "sha256": "0bae239961aa9dbe5dea7129d7ad85e9a158f19a9f61c0870d06b5bae5d198fd",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/safe-area.ts",
+      "sha256": "f1a4e451f9a63b5eb87b4e5ad7eb15f22ead79d068df192f7efa1a585dd51716",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/safe-area-model.ts",
+      "sha256": "6b8d6be3a5958a99d43d4eaeb8611836e3c4a1df21761e71eb85f6a761e0b289",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/src/safe-area.web.tsx",
+      "sha256": "e8334fb01eba8e1f6ac6019af23641f32e819f3ef8b524f06e761012a0bc6ba1",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/scripts/navigation-harness.cjs",
+      "sha256": "3a6183c47b9fbb9bf8900480a30186816fa5bbed005ffb15911247988a16a8d8",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/scripts/check-sdk-compatibility.cjs",
+      "sha256": "911b5c01e97ea1934417a99defada0aaf25be1f428212d0437855cbdadae9138",
+      "matches_reviewed_candidate": false
+    },
+    {
+      "file": "scripts/start-app.ps1",
+      "sha256": "c4447db1c7cbeba7ab48dbd7045edcfe10046c2c4f850f5f888247d8563a7f95",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "scripts/validate-pipeline.py",
+      "sha256": "6590de6f4f0ec55dae8d315cdf226f6d75a39978286700901ffc9585462b57d7",
+      "matches_reviewed_candidate": true
+    },
+    {
+      "file": "apps/mobile/README.md",
+      "sha256": "6269d9969042d4cd79a98065dde78bca1c47eb4351f5a3f6d0631dc54a0e142f",
+      "matches_reviewed_candidate": false
+    },
+    {
+      "file": "apps/mobile/metro.config.js",
+      "sha256": "7940f225ca36da17a055925d7629bc9cf2bd2927454a2632eec30dfea46f7854",
+      "reason": "Exclude rollback/trial/clean-install trees from Metro crawling and watching"
+    }
+  ],
+  "unchanged_mobile_baseline_files": [
+    "app.json",
+    "eas.json",
+    "tsconfig.json",
+    "app/+native-intent.tsx",
+    "app/account.tsx",
+    "app/activity.tsx",
+    "app/history.tsx",
+    "app/index.tsx",
+    "app/nutrition.tsx",
+    "app/profile.tsx",
+    "app/routine.tsx",
+    "app/settings.tsx",
+    "app/_layout.tsx",
+    "src/account-model.ts",
+    "src/account-platform.ios.ts",
+    "src/account-platform.ts",
+    "src/account-provider.tsx",
+    "src/account-service.ts",
+    "src/appearance-model.ts",
+    "src/apple-account-button.ios.tsx",
+    "src/apple-account-button.tsx",
+    "src/daily-overview.tsx",
+    "src/data-validation.ts",
+    "src/distance-model.ts",
+    "src/distance.tsx",
+    "src/exercise-history.tsx",
+    "src/exercise-progress-model.ts",
+    "src/exercise-progress.tsx",
+    "src/goal-progress.tsx",
+    "src/health-model.ts",
+    "src/icon.tsx",
+    "src/icon.web.tsx",
+    "src/imported-metrics.tsx",
+    "src/journal.tsx",
+    "src/motion.tsx",
+    "src/navigation-input.ts",
+    "src/nutrient-icons.ts",
+    "src/preferences.ts",
+    "src/preferences.web.ts",
+    "src/previous-exercise.tsx",
+    "src/profile-date-wheel.ios.tsx",
+    "src/profile-date-wheel.tsx",
+    "src/profile-model.ts",
+    "src/profile-wheel.ios.tsx",
+    "src/profile-wheel.tsx",
+    "src/profile-wheel.web.tsx",
+    "src/profile.ts",
+    "src/profile.web.ts",
+    "src/routine-edit-model.ts",
+    "src/routines.tsx",
+    "src/supabase-account.ts",
+    "src/theme.tsx",
+    "src/workout-model.ts",
+    "src/workout-sharing.web.ts",
+    "src/workouts.ts",
+    "src/workouts.web.ts",
+    "scripts/check-account-backend.cjs",
+    "scripts/check-account.cjs",
+    "scripts/check-data.cjs",
+    "scripts/check-distance.cjs",
+    "scripts/check-exercise-history.cjs",
+    "scripts/check-exercise-progress-ui.cjs",
+    "scripts/check-exercise-progress.cjs",
+    "scripts/check-migrations.cjs",
+    "scripts/check-navigation.cjs",
+    "scripts/check-profile.cjs",
+    "scripts/check-routine-editing.cjs",
+    "scripts/check-routines.cjs",
+    "scripts/mobile-viewer.cjs",
+    "scripts/preview.cjs"
+  ],
+  "prior_source_backup_verified": true,
+  "backup": "apps\\mobile\\.expo\\sdk58-backup-20261112",
+  "checks": [
+    {
+      "name": "Active installed dependency tree",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "name": "Active Expo dependency alignment",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "release_approved": false
+}

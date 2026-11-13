@@ -6,13 +6,13 @@
   },
   {
     "file": "PRODUCT.md",
-    "sha256": "9fe2a37bfd9a1c21953ac24872ac5a6093bd520ae8804dd94234a150efdc6b7f",
-    "bytes": 2691
+    "sha256": "5c37e2ce70fc85223d21dc841ac97380ec12bbfbd974a08068cad3e63685dd89",
+    "bytes": 3703
   },
   {
     "file": "DESIGN.md",
-    "sha256": "5bf8d973bd449b99d9f57d847ef645d30e522d4d0ef5f22d1387dfbc926b0b30",
-    "bytes": 4863
+    "sha256": "3dcfd4f6000b6efea1b196b488dab60ec01d127e0505f175c865179286a3cd02",
+    "bytes": 47442
   },
   {
     "file": "Launch HypertrophyIQ.cmd",
@@ -20,9 +20,19 @@
     "bytes": 111
   },
   {
+    "file": ".impeccable/design.json",
+    "sha256": "a9d18264703fc0302d493336bd5cf674648c1eea316df28b7aba3f250ceff454",
+    "bytes": 26718
+  },
+  {
     "file": ".github/workflows/validate.yml",
     "sha256": "63e5c0ff619a30f915787f199a4ff8457c7591b16519554a07e93312cd81d74d",
     "bytes": 1373
+  },
+  {
+    "file": "docs/clean-install-validation.json",
+    "sha256": "72ae4a4f68074a3b7498559d044a31c1c0570f834ba67ba4ce14687254a2d679",
+    "bytes": 98075
   },
   {
     "file": "docs/CONTENT-REVIEW-PACKET.md",
@@ -30,19 +40,39 @@
     "bytes": 2418
   },
   {
+    "file": "docs/DASHBOARD-CASCADE-2026-11-13.md",
+    "sha256": "cfa62a9789381d788bd0995a3617f60854b484b2a90f3204125d438a59c25b35",
+    "bytes": 9524
+  },
+  {
+    "file": "docs/dashboard-contrast-validation.json",
+    "sha256": "442044c80f4ea9a820d7e15e602345b2d0516878269401fb6a9ddecf00b4c66f",
+    "bytes": 3093
+  },
+  {
     "file": "docs/dependency-audit.json",
-    "sha256": "776b27605733d9820145bc4e414e70c56b13216624f5083227d5a51e6b3daedb",
-    "bytes": 5728
+    "sha256": "7fc382336856bbfae86c7b5a84e29b16aeacdc6ecd4445eac89488dd1d5cac49",
+    "bytes": 386
+  },
+  {
+    "file": "docs/DEPENDENCY-REMEDIATION-2026-11-12.md",
+    "sha256": "ecc45cfa1f143a4385ca1e8521aa019da830fe1b03fb0dbc9e403826f3ae33f7",
+    "bytes": 6711
   },
   {
     "file": "docs/DESIGN-DIRECTION.md",
-    "sha256": "81540374596f8706e929272bc9d507c5d43b9f2aa9a44876e8769627133a4fd9",
-    "bytes": 2870
+    "sha256": "033fd557b3c66d1a217f1e9515e0418f4b08d7525edf7e3939d4a2ca89c2a1ec",
+    "bytes": 4938
   },
   {
     "file": "docs/DEVELOPMENT-2026-11-11.md",
     "sha256": "7c07f751ded1ce8d167dac245ab2a026cfba26956aa001404768706d7110e59b",
     "bytes": 21782
+  },
+  {
+    "file": "docs/DEVELOPMENT-CONTINUITY.md",
+    "sha256": "f2b534a9f92bf38f4b497c6b4e85018e860c6fb00fa3c0161b9d02a7bb37a862",
+    "bytes": 4110
   },
   {
     "file": "docs/DISTANCE-UNITS.md",
@@ -55,8 +85,18 @@
     "bytes": 7096
   },
   {
+    "file": "docs/EXERCISE-PROGRESS-2026-11-12.md",
+    "sha256": "47748b2d2249bf0064df69c8fcb9f8bde9f018f9c2e0928a8e9b0c1e946579ab",
+    "bytes": 7590
+  },
+  {
+    "file": "docs/font-delivery-validation.json",
+    "sha256": "b81d357f8781715ca5f1cccce1b34beaf2ff843f740c40b28c696235684002c1",
+    "bytes": 2274
+  },
+  {
     "file": "docs/FREE-DEVELOPMENT.md",
-    "sha256": "a5622771b8f1090b05b3a768fde9c02c9132a9a8baee9b20f3cb9425fc9a9a3a",
+    "sha256": "b0ed87b6402678b9634750e0ab0a69fc16819eb3ffc7cde53eca3de596fa8ae7",
     "bytes": 4811
   },
   {
@@ -66,23 +106,58 @@
   },
   {
     "file": "docs/GITHUB-UPLOAD.md",
-    "sha256": "2a670810d20ef57f967090140edf37565bf731c425d093f150fdfc5ceb064a30",
-    "bytes": 2247
+    "sha256": "ff98215a46952fe366858e9d3ef3ad00db99e2cbff5a9e7a5a3889f1a6024b59",
+    "bytes": 3086
+  },
+  {
+    "file": "docs/GLASS-REFERENCE-BRIEF.md",
+    "sha256": "684e1ca412656b4f04f65fded1ecda4d9f5b11f18f13acdb76358e968c8cde04",
+    "bytes": 2120
+  },
+  {
+    "file": "docs/GLASS-UI-2026-11-13.md",
+    "sha256": "fd8e19218c784266539110b08eec8e58060162318a124554947d848219859a8b",
+    "bytes": 7811
+  },
+  {
+    "file": "docs/greeting-contrast-validation.json",
+    "sha256": "7882839be805fb7a28d95da3e2b5e707f10f1f38a0555485124a70cf4d01a6d1",
+    "bytes": 3523
+  },
+  {
+    "file": "docs/HOME-ACTIVITY-POLISH-2026-11-13.md",
+    "sha256": "6e5e4b18beb27aef756431823df80da10c4b01a46f6103681847d2d090965336",
+    "bytes": 3398
   },
   {
     "file": "docs/local-validation.json",
-    "sha256": "ad8c36b95af0a1bf16f94e98167187ece94ab6d0eac142a4a00dbe46c3100aa7",
-    "bytes": 11564
+    "sha256": "c32085ddb90f1bd1913d7a186a4d15b9397b7c7d6cfe48153497fa2b648c6697",
+    "bytes": 16273
+  },
+  {
+    "file": "docs/M1-NAVIGATION-RECOVERY-2026-11-12.md",
+    "sha256": "9c775defe279d4d610f685e741d3535d8726dd4f741cab906df0681912aa1612",
+    "bytes": 6142
+  },
+  {
+    "file": "docs/M2-EXPORT-RECOVERY-2026-11-12.md",
+    "sha256": "697145a861e4a6cab7356369dad203ae6fdcf9cc0e75023f5712625012f4d0f4",
+    "bytes": 6747
+  },
+  {
+    "file": "docs/M2-ROUTINE-EDITING-2026-11-12.md",
+    "sha256": "085935a8b003c945679bd5cbb03fd4f88c2f1f786b40a221797bef28b5773c1f",
+    "bytes": 8107
   },
   {
     "file": "docs/MVP-CHECKLIST.md",
-    "sha256": "d6fcf7f66c3ad0d5ec7201ffacc05dee2f99ba0fffd289b0e419233e3e3b7261",
-    "bytes": 6816
+    "sha256": "e6b0db3620e136dc79df45f470b3e920f5037a46d7405faad6a9eac52fff34ea",
+    "bytes": 11268
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "1c19cb5db868a2d828dc5648a9a21d4b1d57cd4fcf8629253f399a418b72ead3",
-    "bytes": 13464
+    "sha256": "da928ec6b48b07e259444100aae86c6469024668d72e825f332868da68cb5e15",
+    "bytes": 28425
   },
   {
     "file": "docs/plans/ios.md",
@@ -105,14 +180,94 @@
     "bytes": 11403
   },
   {
+    "file": "docs/preview-validation.json",
+    "sha256": "8be5488c15a9b3cefa7829ca3fe0ed0d8649ca08bd7d6e864c28a9e3e5093531",
+    "bytes": 4844
+  },
+  {
+    "file": "docs/REFERENCE-UI-2026-11-13.md",
+    "sha256": "1ae01cecb82d2fe421b527077cd948bd872ba0d3523c15edaf0df967d45456f1",
+    "bytes": 8655
+  },
+  {
+    "file": "docs/sdk58-application-validation.json",
+    "sha256": "16982b983c68d350e56ae1344afacd1aea2256e89e96b7464c63e7b423cd4a91",
+    "bytes": 6827
+  },
+  {
+    "file": "docs/SDK58-APPLIED-2026-11-13.md",
+    "sha256": "95dcd1729247fbc6161bd8bfdbff757e01a3297dd69fea923b2fce4a957975c2",
+    "bytes": 5878
+  },
+  {
+    "file": "docs/sdk58-dependency-audit.json",
+    "sha256": "3238358a546f495dd1d495893a8e63961838bea7c3c64b746122c3f84a8e6773",
+    "bytes": 384
+  },
+  {
+    "file": "docs/sdk58-source-scan.json",
+    "sha256": "c0766d378824a0984c340774990516829b53e9cde182e55f921359becd608935",
+    "bytes": 314
+  },
+  {
+    "file": "docs/sdk58-trial-validation.json",
+    "sha256": "5d8e23c765da2422bf6d13826ea86aedb5278c6a12799a846eaa1558d33849f5",
+    "bytes": 109926
+  },
+  {
+    "file": "docs/sdk58-upgrade-files.json",
+    "sha256": "45cbb6e9c39eb29df0b4886258a7b5159fe7ebe1e3f5b80c03dc6e1f0783e021",
+    "bytes": 4492
+  },
+  {
+    "file": "docs/SDK58-UPGRADE-REVIEW-2026-11-12.md",
+    "sha256": "e6b271c4816bc43dadd69eea4670f3a2f946a3aba8139f3ee03d82a0ddb17da7",
+    "bytes": 7418
+  },
+  {
+    "file": "docs/sdk58-upgrade.patch",
+    "sha256": "507da0bfc818e7d02891627c98e9e7b6079627495dbb2980e36d7be8acac63ec",
+    "bytes": 711899
+  },
+  {
     "file": "docs/SECURITY-ACCESSIBILITY.md",
-    "sha256": "13139c3116aa243395de098742253eacc68c48d4c10ff9464d9342d8b7398f1c",
-    "bytes": 13112
+    "sha256": "91a5bda9ea97172465367f85e113b1dac0ce3951a486152e94dce17fb05aafa8",
+    "bytes": 24753
   },
   {
     "file": "docs/TRAINING-TIME-2026-11-11.md",
     "sha256": "b5b442387c97934ad50903c0de081826482da48dc185ac45836b3974d51f0655",
     "bytes": 3303
+  },
+  {
+    "file": "docs/TYPOGRAPHY-2026-11-13.md",
+    "sha256": "d58952af20be7e76e00e98c4ae8b142b4b8c8218d800647ad5f73794276bf01c",
+    "bytes": 4586
+  },
+  {
+    "file": "docs/UI-REFINEMENT-2026-11-12.md",
+    "sha256": "dd4b469c1507318e982559ae975c50d27eea7e3221f14ed6972174cd8514f5ad",
+    "bytes": 16361
+  },
+  {
+    "file": "docs/WORKOUT-PHOTO-2026-11-13.md",
+    "sha256": "1181b80967eb8cdc1c8227a0a9821f1feac0336688ec38a704f75c2b2d91ebde",
+    "bytes": 5742
+  },
+  {
+    "file": "docs/workout-photo-contrast.json",
+    "sha256": "31b504776c8abb74bf2fef0165c0883741b5ba1a215489cfc3bd244116cde32f",
+    "bytes": 4368
+  },
+  {
+    "file": "docs/workout-photo-delivery.json",
+    "sha256": "b53168d5cf62f89d63737ec16e21db64bea0910b059e1915f4ffcd981f1281ae",
+    "bytes": 750
+  },
+  {
+    "file": "scripts/check-clean-install.py",
+    "sha256": "62b6407008cb0e0144bc679d93d008f0f8cafc8e0d7f4e267d01f260bef10ade",
+    "bytes": 3459
   },
   {
     "file": "scripts/check-source-secrets.py",
@@ -121,18 +276,18 @@
   },
   {
     "file": "scripts/prepare-github-upload.py",
-    "sha256": "b52409f79ba1ebab4d249bc75af5cd9efb7ab8941030c7481bd9ca14129c4ec6",
-    "bytes": 7587
+    "sha256": "b6bb884ca6f508f3da74658a29c53d0a278a8cfd7f5bbf1247e3bbf986c99765",
+    "bytes": 8247
   },
   {
     "file": "scripts/start-app.ps1",
-    "sha256": "298e5ac3ee5db7f27dc94ac99309710e5d24d59e6b60e71353176c767b45277d",
-    "bytes": 3744
+    "sha256": "c4447db1c7cbeba7ab48dbd7045edcfe10046c2c4f850f5f888247d8563a7f95",
+    "bytes": 4036
   },
   {
     "file": "scripts/validate-pipeline.py",
-    "sha256": "f9cc8cc0942d0b116824e07ded62dc65ba2f5f97ee673485e2b1023d96c52e02",
-    "bytes": 4129
+    "sha256": "0db6f371359987063606924e8309c8dcab56b7f606a9e9b442e443274d0baa05",
+    "bytes": 5927
   },
   {
     "file": "research/evaluate.py",
@@ -171,18 +326,18 @@
   },
   {
     "file": "apps/mobile/package.json",
-    "sha256": "6e5c61097f8a1d265ab4fac6a02e5734cf5160cea8f5254c79b427a0ec42db81",
-    "bytes": 1495
+    "sha256": "0c809ef337268444d76310639bd0b0fdcf32729ccc796e128dd9a7aef2650126",
+    "bytes": 1911
   },
   {
     "file": "apps/mobile/package-lock.json",
-    "sha256": "4136bdcdf57140690f1141ba10a24a5e44c3c24a0b63aa3081a7864d48fb5696",
-    "bytes": 284632
+    "sha256": "7a1a55c0db7bc77da0775f28796bac9915f96ad9221faf9c110dc8e8d8352bc6",
+    "bytes": 295496
   },
   {
     "file": "apps/mobile/app.json",
-    "sha256": "a3d3b9f0b6312ba34c3a07d83adc218a3d693981c0438a904b343776743de643",
-    "bytes": 259
+    "sha256": "74b76288c7f668840972eb8403baaf0a682e6352c74343f2583dfc5bd1608739",
+    "bytes": 399
   },
   {
     "file": "apps/mobile/eas.json",
@@ -196,13 +351,23 @@
   },
   {
     "file": "apps/mobile/README.md",
-    "sha256": "068093e98e00e863f5bef7f7376d3eecc3c9854b120baa8e989ea25689686eb1",
-    "bytes": 5133
+    "sha256": "5ac459882f434934dafc80b35ad0c66afa71b77e2df6b0077309441947e30b45",
+    "bytes": 8682
   },
   {
     "file": "apps/mobile/.gitignore",
-    "sha256": "c7cc1b33b67ed94cb97c184a11edc19106dfbc24d3bacaf7f760ae8661e65777",
-    "bytes": 41
+    "sha256": "294f49fdcc248dcb6a5adff13408b8230f49e84e4471c991a662c8170220088b",
+    "bytes": 67
+  },
+  {
+    "file": "apps/mobile/.env.example",
+    "sha256": "97aa35a614830bd6608888c207a04b3a082d31c029150b69148af52b8d6ea53d",
+    "bytes": 272
+  },
+  {
+    "file": "apps/mobile/metro.config.js",
+    "sha256": "7940f225ca36da17a055925d7629bc9cf2bd2927454a2632eec30dfea46f7854",
+    "bytes": 529
   },
   {
     "file": "apps/mobile/app/+native-intent.tsx",
@@ -211,43 +376,83 @@
   },
   {
     "file": "apps/mobile/app/_layout.tsx",
-    "sha256": "1a970728b14de28e965017b9381816217396fbb2e37816c7d1dc8a7c1d454db6",
-    "bytes": 1252
+    "sha256": "957a373c91c3d31befeccddf81d90ea01d237138a201f806ebea85783ed5f538",
+    "bytes": 1798
+  },
+  {
+    "file": "apps/mobile/app/account.tsx",
+    "sha256": "60e1f6e00d89958f9b1f4da010fb4eb88d34bd251e404d81647ca730da8079ac",
+    "bytes": 2930
   },
   {
     "file": "apps/mobile/app/activity.tsx",
-    "sha256": "4000c77cdb9690f1f731b90a8ba2221839a2a9911b8d5437db1c5537932f387e",
-    "bytes": 1351
+    "sha256": "0bb28ee76a09b92ee48e3174b7b5c4236bd925582c555ed94c71d0bea9ddac2f",
+    "bytes": 1395
   },
   {
     "file": "apps/mobile/app/history.tsx",
-    "sha256": "261fa7c19e2b9294d17d8dc7488216690e9f4154494507c25d63ba32b7fb2c4b",
-    "bytes": 6863
+    "sha256": "e94ebdf7a2d1d40c79262a4c99d2d0e829e001e98f00c6e010ee79b53099e60e",
+    "bytes": 7058
   },
   {
     "file": "apps/mobile/app/index.tsx",
-    "sha256": "adc4931b1e05490c7eb19bbd8deaa5356bc759fc4198aaeaa867b80ea59a9292",
-    "bytes": 6107
+    "sha256": "29b143470d911c7d9a2a3a4d2f40b3b595685259cf4ae08112c1ec893e006aab",
+    "bytes": 8444
   },
   {
     "file": "apps/mobile/app/nutrition.tsx",
-    "sha256": "5282a62e8e43fbc00bd5512f6c3e0ce6647132b8117fa316169c716a24232f35",
-    "bytes": 1619
+    "sha256": "19ea92e14ac9c039be9bd0d13cafcb9aba7e412c826c66ddfde47a883ed1c068",
+    "bytes": 1767
   },
   {
     "file": "apps/mobile/app/profile.tsx",
-    "sha256": "36e1b4ac9ece2e4755e833d9d1b272bab726689c27e4f3a9a2eedb00dd9c78c0",
+    "sha256": "dac182fc89d08439ad1c3f15e933fcd90fcaa0ef1bf2ff1bc7862260de8dfa75",
     "bytes": 4511
   },
   {
+    "file": "apps/mobile/app/routine.tsx",
+    "sha256": "50c5a65e823cad93d830e9a43c56d8ff12938d3115c83ea9de1627f5edb3c7b6",
+    "bytes": 1632
+  },
+  {
     "file": "apps/mobile/app/settings.tsx",
-    "sha256": "a7cc70c265ba7e3f8a232fa19b61eabdebd510576840b794e6ef9953a8fda191",
-    "bytes": 10371
+    "sha256": "c178a92771039210fc9ca6e8d3f5531dd7b7d939c0872ec327f08c510e248f2f",
+    "bytes": 10646
   },
   {
     "file": "apps/mobile/app/workout.tsx",
-    "sha256": "a8cea9f21bec6cae0dc9c11c1c48c4b02b0ce28668934c91f71c0cc150b12e9f",
-    "bytes": 19136
+    "sha256": "136a1472a12e8cdd48e33a67e9a70174b237f638cd1c4cc384bf6a0e3bcfbf96",
+    "bytes": 20361
+  },
+  {
+    "file": "apps/mobile/src/account-model.ts",
+    "sha256": "9fdacca28352fd631f6f41058b2cb0a3698fa71a84d534d283bb1aa343062ecc",
+    "bytes": 3165
+  },
+  {
+    "file": "apps/mobile/src/account-platform.ios.ts",
+    "sha256": "f0480c55df4f041c182b5e3bbf8b73baf100901112d48f2d9928899dbe6ef89e",
+    "bytes": 3134
+  },
+  {
+    "file": "apps/mobile/src/account-platform.ts",
+    "sha256": "e577a37ac7a25b82c06a5dec480c8955f6d8ea746fbc5d5aeb03a1e388569720",
+    "bytes": 228
+  },
+  {
+    "file": "apps/mobile/src/account-provider.tsx",
+    "sha256": "c1992a06731d046c2f4ab0755638024becf07d0a3ca179de238e3e31ed6172b7",
+    "bytes": 1757
+  },
+  {
+    "file": "apps/mobile/src/account-service.ts",
+    "sha256": "a8bc5e473316bb6825c57c0427d922765f5d79a4a54f55b35413a9459e4daa55",
+    "bytes": 7281
+  },
+  {
+    "file": "apps/mobile/src/ambient-surface.tsx",
+    "sha256": "363b9001c9f0ad741ac2ff7320ecfe69a7458b2a6bd825f25f8bf3b7ca3f2bbe",
+    "bytes": 938
   },
   {
     "file": "apps/mobile/src/appearance-model.ts",
@@ -255,19 +460,29 @@
     "bytes": 266
   },
   {
+    "file": "apps/mobile/src/apple-account-button.ios.tsx",
+    "sha256": "14180097f2056958907f8297856c78982434735e8f4092dba30a6fe254f25b27",
+    "bytes": 621
+  },
+  {
+    "file": "apps/mobile/src/apple-account-button.tsx",
+    "sha256": "5a68c85d5d94052f315e9581681ca8cd5d79cc4ec40e2f812546b82dc6a85b1e",
+    "bytes": 85
+  },
+  {
     "file": "apps/mobile/src/calendar.tsx",
-    "sha256": "1bd91deb32e4e7d34548d2651564c06306092d993eb23f03cbbc03d3c57982cf",
-    "bytes": 8679
+    "sha256": "d4730ddd1e74a211ab7516385dd232fa495a8766368398796eca47927c1fcaa0",
+    "bytes": 11327
   },
   {
     "file": "apps/mobile/src/daily-overview.tsx",
-    "sha256": "ed0f13d8fe03ba02b02895d65f5a5c926feaaf34ff1ac3ce70193bac3661540c",
-    "bytes": 4642
+    "sha256": "036ba3f7518388ac364bacf2a30bd895db9ecca649b6a45259aa45bf624a19f3",
+    "bytes": 9928
   },
   {
     "file": "apps/mobile/src/data-validation.ts",
-    "sha256": "5a6c01f0d015d8f66cd5cb4f27356cf50eea97e66c29cca95e76873713ff3453",
-    "bytes": 6199
+    "sha256": "92c520d2f58c46faf272d5c0afbf15466b4ffd29dcc0a6cbbe0a577a20fc928f",
+    "bytes": 6219
   },
   {
     "file": "apps/mobile/src/distance-model.ts",
@@ -281,8 +496,23 @@
   },
   {
     "file": "apps/mobile/src/exercise-history.tsx",
-    "sha256": "96b8102efb6f591820a964f2e25858c83a449cb851cbaa3c550f4f2f5c531b68",
-    "bytes": 3922
+    "sha256": "b7451a1f2449231b8b9b063cb55c2e49d3d3eeff8d4744599df69f824e2ac79f",
+    "bytes": 4104
+  },
+  {
+    "file": "apps/mobile/src/exercise-progress-model.ts",
+    "sha256": "3a9afeb4cf2c56ea1957d083e3c93cc3b902377257e86f132c0a55ef9d71f8dd",
+    "bytes": 3798
+  },
+  {
+    "file": "apps/mobile/src/exercise-progress.tsx",
+    "sha256": "911d966c7a825acd8fde1b913bdf52802add2679408ec2f2192ffaeaec42521d",
+    "bytes": 5102
+  },
+  {
+    "file": "apps/mobile/src/glass.tsx",
+    "sha256": "179b3911618da7546fd5a26eb67ac82b1e647bca9be9e3135f63aaabd7e3bc20",
+    "bytes": 4347
   },
   {
     "file": "apps/mobile/src/goal-progress.tsx",
@@ -290,39 +520,54 @@
     "bytes": 964
   },
   {
+    "file": "apps/mobile/src/greeting-symbol.tsx",
+    "sha256": "7373272ac35b53c01c02608afe8f83859d0a923b189354a062ec322469bd3ed3",
+    "bytes": 1144
+  },
+  {
     "file": "apps/mobile/src/health-model.ts",
-    "sha256": "4f724a2d5663ee562a47fa448878fb4bb614935c2d277563c1b31de7532dc718",
-    "bytes": 531
+    "sha256": "a4ba823c92620c17b769bcc73a0be00722887d44453513ad7abed3911a3bb503",
+    "bytes": 1223
   },
   {
     "file": "apps/mobile/src/icon.tsx",
-    "sha256": "931d893ca719deb014a8456ec8262f7d7f496e86a094b389fa3946484a91d3a2",
-    "bytes": 2145
+    "sha256": "d1bf29720cd3533ae49c28e04e533d09a375eda06d36617d38a0fed07f202190",
+    "bytes": 2190
   },
   {
     "file": "apps/mobile/src/icon.web.tsx",
-    "sha256": "69eb47758286c2fd26bfd53acac22c03c9deef2d8302ccb707397925f4fd0301",
-    "bytes": 2115
+    "sha256": "50b5f178be8b12751cfe4fa6e93d8ef87ad8d1fadb4f8fdecd8b53770661020b",
+    "bytes": 2156
   },
   {
     "file": "apps/mobile/src/imported-metrics.tsx",
-    "sha256": "a079513152f33224a155c57f853dbbb376ee5b07fcc7e3b15a355685e35b1862",
-    "bytes": 22648
+    "sha256": "2df30a0e562931d6346b65d2944fe158ad1dfed9a7ad2d97661cf8b00d86bdb5",
+    "bytes": 27860
   },
   {
     "file": "apps/mobile/src/journal.tsx",
-    "sha256": "1d8d22972247ce79252f733676ae0cb9bbb0b1686405eb96b1fe73e180998532",
-    "bytes": 2622
+    "sha256": "a913536f4906ba16183b80658e0c97ce68298ff93020ac3f41300cd9f558198e",
+    "bytes": 2645
+  },
+  {
+    "file": "apps/mobile/src/label-case.ts",
+    "sha256": "7e2d672f4d07e66665806269487c12c054c82eb15364ccd15003d5d01f60dd7d",
+    "bytes": 577
+  },
+  {
+    "file": "apps/mobile/src/metric-visuals.tsx",
+    "sha256": "29c6ad4deb78a6c356092849b179f5a038dc1d4c2815a3a8ec6776db831696bf",
+    "bytes": 2103
   },
   {
     "file": "apps/mobile/src/motion.tsx",
-    "sha256": "72791928abe3a187b5c03c69118f44d0149f06b94d3e2c5c77ec57ec61b4ffa2",
-    "bytes": 2070
+    "sha256": "7246640bd68ad449235bef33d05b507d41b53e52f345e8b364658ea5c127431b",
+    "bytes": 3728
   },
   {
     "file": "apps/mobile/src/navigation-input.ts",
-    "sha256": "58bd1fcade525a08cd47d68cd47b700d683445ce981aaf09cb42bdf2dc32d188",
-    "bytes": 1230
+    "sha256": "a1160f068db4f63cb9cef10fd726cdc2fd0e9b74f69429504c845f2d5daec25f",
+    "bytes": 1254
   },
   {
     "file": "apps/mobile/src/nutrient-icons.ts",
@@ -356,13 +601,13 @@
   },
   {
     "file": "apps/mobile/src/profile-measurements.tsx",
-    "sha256": "9bedd2baa7efe561a1a297c3761ba9157cfdfa63a8fff2767d7c6b7d403bab12",
-    "bytes": 5640
+    "sha256": "348f0788c98951523ebb5e56ca160e8d9668af129b6bf2aebaf46019860b042c",
+    "bytes": 5718
   },
   {
     "file": "apps/mobile/src/profile-model.ts",
-    "sha256": "0031dddf8182b6eda407e1453bf62b40f3e4acdec8c772f78ca8ff8ceffc3b0d",
-    "bytes": 4816
+    "sha256": "8c2e5e3269f2d631dc9a1247e39f4aab498c37477fed6448b1fe47c818542c66",
+    "bytes": 5050
   },
   {
     "file": "apps/mobile/src/profile-wheel.ios.tsx",
@@ -371,13 +616,13 @@
   },
   {
     "file": "apps/mobile/src/profile-wheel.tsx",
-    "sha256": "0cdebdc41f82753870a5cdb375ed0176d2b6db9055fe74bf2d7335b9e85c68e2",
-    "bytes": 891
+    "sha256": "a5297868bded234e9f3b2bac375a91a95f437488eaa65bc6bb0fecc2aadab72c",
+    "bytes": 903
   },
   {
     "file": "apps/mobile/src/profile-wheel.web.tsx",
-    "sha256": "eb71c26de8ba58a61b6586ca434de28bd59537afdea419a703feb1cbaba0cb78",
-    "bytes": 641
+    "sha256": "4174f517d511a03dd71328dbdcb46a669a8701e99b42a5e02934f3314ffa669b",
+    "bytes": 650
   },
   {
     "file": "apps/mobile/src/profile.ts",
@@ -390,19 +635,59 @@
     "bytes": 363
   },
   {
+    "file": "apps/mobile/src/routine-edit-model.ts",
+    "sha256": "ca47a7ecd108d3e90e9640a70ee21e6f2d764ae629116ca79b412baa7f9b9808",
+    "bytes": 2171
+  },
+  {
+    "file": "apps/mobile/src/routine-editor.tsx",
+    "sha256": "7976a8b33944fc3e5a59a5f529cac13c16570764c345e113dc067b30f067eade",
+    "bytes": 9056
+  },
+  {
     "file": "apps/mobile/src/routines.tsx",
-    "sha256": "ad9712e09b0917417029bfdb8ede084830082ca64f92d994aa125147d7b85173",
-    "bytes": 2777
+    "sha256": "686b963a30c775ed571fe8b3f407945d02581d54850465e74ac469df54daa82b",
+    "bytes": 2997
+  },
+  {
+    "file": "apps/mobile/src/safe-area-model.ts",
+    "sha256": "6b8d6be3a5958a99d43d4eaeb8611836e3c4a1df21761e71eb85f6a761e0b289",
+    "bytes": 729
+  },
+  {
+    "file": "apps/mobile/src/safe-area.ts",
+    "sha256": "f1a4e451f9a63b5eb87b4e5ad7eb15f22ead79d068df192f7efa1a585dd51716",
+    "bytes": 63
+  },
+  {
+    "file": "apps/mobile/src/safe-area.web.tsx",
+    "sha256": "e8334fb01eba8e1f6ac6019af23641f32e819f3ef8b524f06e761012a0bc6ba1",
+    "bytes": 577
+  },
+  {
+    "file": "apps/mobile/src/scroll-cascade-model.ts",
+    "sha256": "93c160e5720c58ca91a7b543c9904fcb6d0b854912bc0899726665fa56af0aa3",
+    "bytes": 531
+  },
+  {
+    "file": "apps/mobile/src/scroll-cascade.tsx",
+    "sha256": "2cab1332a397735176343ee8c52292f374b172e0323cb8f3b603ebdd62f45e75",
+    "bytes": 2736
+  },
+  {
+    "file": "apps/mobile/src/supabase-account.ts",
+    "sha256": "dd5a0ab3a84a7d3272b7a1d435642df2f67ec8fdcd97a3fa1ffe272d98b7fe8a",
+    "bytes": 3338
   },
   {
     "file": "apps/mobile/src/theme.tsx",
-    "sha256": "b6cb0ef0216c2564b63b4390e7f750ded27007b703703a4e8573b10ed8c58a0b",
+    "sha256": "57ec117891353876bca12bbccbe8b37134c48f1424dfa28817ceb29d5d946e03",
     "bytes": 2084
   },
   {
     "file": "apps/mobile/src/ui.tsx",
-    "sha256": "7e8965d72f5c422c2a1e7ca08509b01ee33de2ffc36a012bcd51b5f3d448cfcf",
-    "bytes": 21986
+    "sha256": "dfc677b45ebdfbb558929da5bda62a1d4d3d82dbe2696a30da387474997d777b",
+    "bytes": 26271
   },
   {
     "file": "apps/mobile/src/workout-model.ts",
@@ -411,28 +696,48 @@
   },
   {
     "file": "apps/mobile/src/workout-sharing.ts",
-    "sha256": "4ff3b1d757251317aa0d3d9a3ebd7d65a0cd00500119f6e1696c64266d6f2206",
-    "bytes": 1079
+    "sha256": "662db5ad824ebd7d3d9dbc3c348be3091e844e95eaf08174e5f14a9af0e8c6a9",
+    "bytes": 1167
   },
   {
     "file": "apps/mobile/src/workout-sharing.web.ts",
-    "sha256": "10f9ea1cb1fcd73f016dfea35719f66132ecb52821cc71080e05bbc78ef46450",
-    "bytes": 518
+    "sha256": "cd8d4c307d0591f903d143f9ff588f4f9def6ae5ade68081be2194885f135823",
+    "bytes": 578
   },
   {
     "file": "apps/mobile/src/workouts.ts",
-    "sha256": "2c0b8b9780e5baf98a132bdeefd4c2691110f742b04499333526f891100b7158",
-    "bytes": 16112
+    "sha256": "e07cd1103a170f2642e64c20b08d12ad1e8624ae2012f83d6609a5faddaa1f16",
+    "bytes": 17479
   },
   {
     "file": "apps/mobile/src/workouts.web.ts",
-    "sha256": "4263acdec3ba5417d45238f122d84981199f891845448d00ac3d8f08d91724b6",
-    "bytes": 11983
+    "sha256": "99c0be016accd37fc728bfe72ca00fed7cc133ac8ded5ee11181e62c4b94560c",
+    "bytes": 13485
+  },
+  {
+    "file": "apps/mobile/scripts/check-account-backend.cjs",
+    "sha256": "939fb528849a472f49705e1128d842bd16f58bd63e6b11fdef83a5f78f100024",
+    "bytes": 5340
+  },
+  {
+    "file": "apps/mobile/scripts/check-account.cjs",
+    "sha256": "6705a20fb6689ab2aaf23c0b1d0c57f72780ae78d636c3473087b2b654471e06",
+    "bytes": 14670
+  },
+  {
+    "file": "apps/mobile/scripts/check-dashboard-refinement.cjs",
+    "sha256": "ae7a23002767039d0019ebfff9f7c4d11435ce617159ab1fdccf440955bf0e64",
+    "bytes": 12705
   },
   {
     "file": "apps/mobile/scripts/check-data.cjs",
     "sha256": "4a29a05b092340402491c3df8f07cef92351eeab7d79e7128b3b465a7ed64f05",
     "bytes": 10639
+  },
+  {
+    "file": "apps/mobile/scripts/check-dependency-compatibility.cjs",
+    "sha256": "d707f5e001efccb1c6aed4b4d08c3c044d94dbe0f8f3a32bd0252a8f782ec75e",
+    "bytes": 5209
   },
   {
     "file": "apps/mobile/scripts/check-distance.cjs",
@@ -445,19 +750,39 @@
     "bytes": 5126
   },
   {
+    "file": "apps/mobile/scripts/check-exercise-progress-ui.cjs",
+    "sha256": "16be00351119f707f5aeb6113cf78f78cb402fc3d80279d796cc1dc08d54114e",
+    "bytes": 5935
+  },
+  {
+    "file": "apps/mobile/scripts/check-exercise-progress.cjs",
+    "sha256": "b8b20e7d5bb52523c302c36da5e001fca3d19c196a89cea454b2eaa5164b83c4",
+    "bytes": 9238
+  },
+  {
     "file": "apps/mobile/scripts/check-migrations.cjs",
     "sha256": "be010f8a31edaf19b853fd808b83be2f28c25caf4741ed0d5782404756826598",
     "bytes": 8926
   },
   {
     "file": "apps/mobile/scripts/check-navigation.cjs",
-    "sha256": "912e397ff7266d367ced96cf50a4b47268b0102c46321783f01d89b7c0f5a592",
-    "bytes": 1337
+    "sha256": "0d15ea58ddcebd757f6e3347851f72ed8a2e6c0e9385779554eeaf4c8c5bd5a0",
+    "bytes": 1595
   },
   {
     "file": "apps/mobile/scripts/check-profile.cjs",
-    "sha256": "cc4fa86bc2dd36a0cad4c9ed7b2c4515fb892c81380f230d69f2f3424de550ab",
-    "bytes": 3749
+    "sha256": "ac07c135eb885ad76e377f5a0e32a8556e4b2a6ec1a014694a44c15af717933d",
+    "bytes": 3777
+  },
+  {
+    "file": "apps/mobile/scripts/check-routine-editing.cjs",
+    "sha256": "d32c94f95e1e10e30cd0aa0bbbf6fa480c2c8249e2ff4f7ff2406d1481eb6d2b",
+    "bytes": 7003
+  },
+  {
+    "file": "apps/mobile/scripts/check-routine-editor.cjs",
+    "sha256": "9c9c6927cece95972da17aa6f5344344e61a7da78b343213ce699250cd124e53",
+    "bytes": 10167
   },
   {
     "file": "apps/mobile/scripts/check-routines.cjs",
@@ -465,14 +790,34 @@
     "bytes": 6364
   },
   {
+    "file": "apps/mobile/scripts/check-sdk-compatibility.cjs",
+    "sha256": "911b5c01e97ea1934417a99defada0aaf25be1f428212d0437855cbdadae9138",
+    "bytes": 2968
+  },
+  {
+    "file": "apps/mobile/scripts/check-workout-editor.cjs",
+    "sha256": "5b6e464a1601a965a12d62a52e11822ccf2aa6d3977b1919c405cc11c67f3fb9",
+    "bytes": 10391
+  },
+  {
+    "file": "apps/mobile/scripts/check-workout-sharing.cjs",
+    "sha256": "0bae239961aa9dbe5dea7129d7ad85e9a158f19a9f61c0870d06b5bae5d198fd",
+    "bytes": 10149
+  },
+  {
     "file": "apps/mobile/scripts/mobile-viewer.cjs",
     "sha256": "aaa5b4a05d01790d9e4f3a58787d06aa8754110e0f20ae1c754e50caad9929b7",
     "bytes": 2641
   },
   {
+    "file": "apps/mobile/scripts/navigation-harness.cjs",
+    "sha256": "3a6183c47b9fbb9bf8900480a30186816fa5bbed005ffb15911247988a16a8d8",
+    "bytes": 2320
+  },
+  {
     "file": "apps/mobile/scripts/preview.cjs",
-    "sha256": "8b9169698c5810d4c47865bc661a24032cad1d62331e17576366b9ba7da8d2c4",
-    "bytes": 1794
+    "sha256": "8340b404e8a377c4024d0c9daffa8ae0da1e400335ddee2995647056bd82442d",
+    "bytes": 1818
   },
   {
     "file": "apps/mobile/assets/fonts/Fraunces-LICENSE.txt",
@@ -488,6 +833,26 @@
     "file": "apps/mobile/assets/fonts/FrauncesDisplay.ttf",
     "sha256": "603ee240267ace0577239861297f84f627e5d87525e2ea1f52d52e824868949a",
     "bytes": 72816
+  },
+  {
+    "file": "apps/mobile/assets/fonts/Inter-LICENSE.txt",
+    "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "bytes": 4377
+  },
+  {
+    "file": "apps/mobile/assets/fonts/InterBold.ttf",
+    "sha256": "aee9848c7f98159786e3dd5349b8afc17847e27e2578ae96766998e3a87cf898",
+    "bytes": 343088
+  },
+  {
+    "file": "apps/mobile/assets/fonts/InterRegular.ttf",
+    "sha256": "4ec86ac27573916c88f70db4e5eeaf19f45ed1fef8e41d9e2f2cd6239ea4a97c",
+    "bytes": 341368
+  },
+  {
+    "file": "apps/mobile/assets/fonts/InterSemiBold.ttf",
+    "sha256": "f7b1218495f51816ba1beb65a6fa98faf7f72fd67183b4f9e3915d362f35bdbf",
+    "bytes": 342660
   },
   {
     "file": "apps/mobile/assets/fonts/Manrope-LICENSE.txt",
@@ -515,14 +880,19 @@
     "bytes": 97616
   },
   {
+    "file": "apps/mobile/assets/images/workout-background.png",
+    "sha256": "8d63c0f3b9c60e0d8d04e884df50e009bf2d0523b6bc4fe8637126d61f6d64aa",
+    "bytes": 1824605
+  },
+  {
     "file": "apps/mobile/docs/UI-AUDIT.md",
     "sha256": "7e630fa43003a32cdfcc6d8a55d5c312ca65754a4339daf6006e76ef670d66d8",
     "bytes": 5810
   },
   {
     "file": "UI references/README.md",
-    "sha256": "4e590132faa5aae61838d0056613192e8ddebdfb4817e9bce8b73d85674c79f0",
-    "bytes": 1545
+    "sha256": "0f60245b76a1edbd6d14cac54da38a548b53e05ca87ced4c0108bbae1f2371c0",
+    "bytes": 2236
   },
   {
     "file": ".gitignore",
@@ -536,8 +906,8 @@
   },
   {
     "file": "README.md",
-    "sha256": "5f2f1719ac037ce0aeaf4656b1407dc7862c58c5acb0b6e800cb9609c8a899a0",
-    "bytes": 1483
+    "sha256": "0fbe9917ef2c0ad4a818f98aad419f7461fd8b260ec69552e2bfd8d68eb792d2",
+    "bytes": 1513
   },
   {
     "file": "UPLOAD-REVIEW.md",

@@ -15,7 +15,7 @@ function load(file, imports = {}, extra = {}) {
   return module.exports;
 }
 const model = load('profile-model.ts');
-for (const [hour, word] of [[0,'morning'],[11,'morning'],[12,'afternoon'],[16,'afternoon'],[17,'evening'],[23,'evening']])
+for (const [hour, word] of [[0,'evening'],[4,'evening'],[5,'morning'],[11,'morning'],[12,'afternoon'],[16,'afternoon'],[17,'evening'],[23,'evening']])
   assert.equal(model.profileGreeting('Rohan', hour), 'Good ' + word + ', Rohan!');
 assert.equal(model.displayBirthDate('1995-06-15'), '15-06-1995');
 assert.equal(model.displayBirthDate(''), 'DD-MM-YYYY');

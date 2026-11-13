@@ -1,0 +1,7 @@
+{
+  "scope": "Candidate mobile sources/scripts/config, prepared root scripts and unchanged shared research/tooling",
+  "patterns_changed": false,
+  "passed": true,
+  "output": "Source credential-pattern guard: 99 files checked; no matching patterns. This is a limited check.\n",
+  "release_approved": false
+}

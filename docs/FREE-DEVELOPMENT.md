@@ -12,7 +12,7 @@ Apple membership is not required to write code, use GitHub, run local tests, pre
 | Android emulator or personally available Android device | Native Android logging, offline persistence and accessibility development | Does not establish iPhone compatibility |
 | Paid Apple Developer Program, later | TestFlight and App Store Connect distribution through an authorized account | Account-holder enrollment, signing and Apple review remain necessary |
 
-Apple documents [free Personal Team provisioning and its limits](https://developer.apple.com/help/account/basics/about-your-developer-account/). Expo documents [development builds](https://docs.expo.dev/develop/development-builds/introduction/). Do not promise that a particular Expo Go installation will run this SDK 57 app on iPhone: availability, SDK compatibility and provisioning must be checked first. Expo Go also cannot replace testing the final app binary.
+Apple documents [free Personal Team provisioning and its limits](https://developer.apple.com/help/account/basics/about-your-developer-account/). Expo documents [development builds](https://docs.expo.dev/develop/development-builds/introduction/). Do not promise that a particular Expo Go installation will run this SDK 58 app on iPhone: availability, SDK compatibility and provisioning must be checked first. Expo Go also cannot replace testing the final app binary.
 
 The original M0 combined native persistence proof with internal TestFlight installation. We can record free Personal Team testing as native-development evidence if a Mac becomes available. Internal/external TestFlight milestones remain pending until paid membership is available. Do not mark the distribution criteria passed or require payment to continue local implementation.
 

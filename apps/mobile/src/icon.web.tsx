@@ -12,6 +12,7 @@ const paths: Record<IconName, string> = {
   next: 'M9 6l6 6-6 6',
   steps: 'M13 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4 M7 21l4-7 3 3v4 M6 12l3-4h4l2 5h4 M12 8l-1 6',
   flame: 'M12 2c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-6 4-8 0 4 2 5 2 5s3-4 1-10z',
+  energy: 'M13 2L5 13h6l-1 9 9-13h-6z',
   clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2',
   protein: 'M13 2L5 13h6l-1 9 9-13h-6z',
   carbs: 'M20 3C8 2 2 8 5 15c3 7 15 4 15-12z M4 21L15 9',

@@ -14,6 +14,7 @@ const symbols = {
   next: { ios: 'chevron.right', android: 'chevron_right' },
   steps: { ios: 'figure.walk', android: 'directions_walk' },
   flame: { ios: 'flame', android: 'local_fire_department' },
+  energy: { ios: 'bolt', android: 'bolt' },
   clock: { ios: 'clock', android: 'schedule' },
   protein: { ios: 'bolt', android: 'bolt' },
   carbs: { ios: 'leaf', android: 'eco' },

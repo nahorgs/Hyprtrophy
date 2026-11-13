@@ -1,0 +1,102 @@
+[
+  {
+    "file": "apps/mobile/package.json",
+    "before_sha256": "625d5ab6f8672a0974b858a0c7f1626f22166fd71ed492fe6edc06d3deb104f6",
+    "after_sha256": "152c6ac104a9436c75fbbc1c9af9362fa8842590f6e89f4f8c54a6b627f2d91c"
+  },
+  {
+    "file": "apps/mobile/package-lock.json",
+    "before_sha256": "7698f53499c00bb887cbdbf7501faa676b7caa0803c9b34a8a58507a90063c8c",
+    "after_sha256": "2ab757065067ade989c827b2ca9246bbf29403545c00c10a847646071a3354a8"
+  },
+  {
+    "file": "apps/mobile/app/workout.tsx",
+    "before_sha256": "3677ca2e0a776047fed3d43cbcbb6828cc2e371b50c3247e09f67b85c51b9116",
+    "after_sha256": "07baec908b1736fb9116425631a925a8e6f63291375676b0503b5252cc60e17c"
+  },
+  {
+    "file": "apps/mobile/src/calendar.tsx",
+    "before_sha256": "d8ba1d1ca5f43744d84098b8a745977c00d74971b0c4cae9a0488cf6242d4cbb",
+    "after_sha256": "21787ce072b77e3e9e638675a48ae0a77f840ab78c00389c0a9cd37cae058a46"
+  },
+  {
+    "file": "apps/mobile/src/profile-measurements.tsx",
+    "before_sha256": "2224a7388ffa04e517a019a185f98e3318d01d05079234b3912954cf51945675",
+    "after_sha256": "88d02d57d6b561c7a33fccaa8d26898f818040e0897cdbc43d71e7ed71adf6cf"
+  },
+  {
+    "file": "apps/mobile/src/routine-editor.tsx",
+    "before_sha256": "13ad9ea94319593bfb0492142b85a43601baff0bfc6507fa497c11739afe4c25",
+    "after_sha256": "7976a8b33944fc3e5a59a5f529cac13c16570764c345e113dc067b30f067eade"
+  },
+  {
+    "file": "apps/mobile/src/ui.tsx",
+    "before_sha256": "d3523bf06fb41187a594845ff56a1078a0f9468fb6070dc1dcad64e8fdf45bc2",
+    "after_sha256": "329c3cc58906d5b7f6cc8ce22c01b998e5b94cc1f6b75f564ef46690f3521c54"
+  },
+  {
+    "file": "apps/mobile/src/workout-sharing.ts",
+    "before_sha256": "0e607bf5035824cc494c5a5bcbb411312a5aa90c12f7085746239d0fa4c14602",
+    "after_sha256": "662db5ad824ebd7d3d9dbc3c348be3091e844e95eaf08174e5f14a9af0e8c6a9"
+  },
+  {
+    "file": "apps/mobile/scripts/check-dependency-compatibility.cjs",
+    "before_sha256": "27230b2a5991c925a3e01ebde6e9f90d6d8edf6b5e7b6254308ca451d574cca8",
+    "after_sha256": "d707f5e001efccb1c6aed4b4d08c3c044d94dbe0f8f3a32bd0252a8f782ec75e"
+  },
+  {
+    "file": "apps/mobile/scripts/check-routine-editor.cjs",
+    "before_sha256": "8c2dbe152d3fe16daf8344476d53a5ecc95f6ea0a62f96a33ef23bc52076e9c1",
+    "after_sha256": "9c9c6927cece95972da17aa6f5344344e61a7da78b343213ce699250cd124e53"
+  },
+  {
+    "file": "apps/mobile/scripts/check-workout-editor.cjs",
+    "before_sha256": "a2ae2debd8ad399ae3745e2ca868cdf36497e7523969dfae18c3382b4aa18faf",
+    "after_sha256": "5b6e464a1601a965a12d62a52e11822ccf2aa6d3977b1919c405cc11c67f3fb9"
+  },
+  {
+    "file": "apps/mobile/scripts/check-workout-sharing.cjs",
+    "before_sha256": "d94c665654dd0d725b90a9507e44d9b9a9d0429456b1d572cb63e61448ee32b6",
+    "after_sha256": "0bae239961aa9dbe5dea7129d7ad85e9a158f19a9f61c0870d06b5bae5d198fd"
+  },
+  {
+    "file": "apps/mobile/src/safe-area.ts",
+    "before_sha256": null,
+    "after_sha256": "f1a4e451f9a63b5eb87b4e5ad7eb15f22ead79d068df192f7efa1a585dd51716"
+  },
+  {
+    "file": "apps/mobile/src/safe-area-model.ts",
+    "before_sha256": null,
+    "after_sha256": "6b8d6be3a5958a99d43d4eaeb8611836e3c4a1df21761e71eb85f6a761e0b289"
+  },
+  {
+    "file": "apps/mobile/src/safe-area.web.tsx",
+    "before_sha256": null,
+    "after_sha256": "e8334fb01eba8e1f6ac6019af23641f32e819f3ef8b524f06e761012a0bc6ba1"
+  },
+  {
+    "file": "apps/mobile/scripts/navigation-harness.cjs",
+    "before_sha256": null,
+    "after_sha256": "3a6183c47b9fbb9bf8900480a30186816fa5bbed005ffb15911247988a16a8d8"
+  },
+  {
+    "file": "apps/mobile/scripts/check-sdk-compatibility.cjs",
+    "before_sha256": null,
+    "after_sha256": "358c1e7d514d72ca85fd55e3ede15964c07017afb5ce4e9687d965cd094c1785"
+  },
+  {
+    "file": "scripts/start-app.ps1",
+    "before_sha256": "298e5ac3ee5db7f27dc94ac99309710e5d24d59e6b60e71353176c767b45277d",
+    "after_sha256": "c4447db1c7cbeba7ab48dbd7045edcfe10046c2c4f850f5f888247d8563a7f95"
+  },
+  {
+    "file": "scripts/validate-pipeline.py",
+    "before_sha256": "e957bf4250defdce55eb3d2a8bf638198f8bfc0e0df6ce3cced9a763dd2acb32",
+    "after_sha256": "6590de6f4f0ec55dae8d315cdf226f6d75a39978286700901ffc9585462b57d7"
+  },
+  {
+    "file": "apps/mobile/README.md",
+    "before_sha256": "964446b9857fcd081ef339ba4977e50e9b929293716715c6ea265ddf0a14d330",
+    "after_sha256": "ee16c7522ad3dd2ca46f294b633b9dec3fdf8a71a0d64e25bdad2e1f1bd14753"
+  }
+]

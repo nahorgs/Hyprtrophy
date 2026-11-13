@@ -1,4 +1,4 @@
-import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useFocusEffect, useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { Alert, BackHandler, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { CalendarControl } from '../src/calendar';
@@ -19,15 +19,16 @@ const catalog = [
 type SetDraft = { id: string; exerciseId: string; position: number; reps: string; weight: string; rir: string;
   unit: WeightUnit; originalWeight: string; originalGrams: number | null };
 
-function confirmRemoval(title: string, message: string, label: string, onConfirm: () => void) {
+function confirmRemoval(title: string, message: string, label: string, onConfirm: () => void, onCancel = () => {}) {
   if (Platform.OS === 'web') {
     if (window.confirm(title + '\n\n' + message)) onConfirm();
+    else onCancel();
     return;
   }
   Alert.alert(title, message, [
-    { text: 'Cancel', style: 'cancel' },
+    { text: 'Cancel', style: 'cancel', onPress: onCancel },
     { text: label, style: 'destructive', onPress: onConfirm },
-  ]);
+  ], { cancelable: true, onDismiss: onCancel });
 }
 
 export default function WorkoutScreen() {
@@ -52,8 +53,22 @@ function WorkoutEditor({ id }: { id?: string }) {
   const [savingRoutine, setSavingRoutine] = useState(false);
   const [routineError, setRoutineError] = useState('');
   const savedRoutine = useRef<string | null>(null);
+  const leavePrompt = useRef(false);
+  const confirmedDiscard = useRef(false);
   const colors = usePalette();
   const hasInput = Boolean(setDraft || renaming || name.trim() || savingRoutine);
+  function discardInput() {
+    setSetDraft(undefined); setRenaming(undefined); setName(''); setSavingRoutine(false);
+  }
+  usePreventRemove(hasInput, ({ repeat }) => {
+    // SDK 58 queues the original action after the updated prevention condition commits.
+    if (confirmedDiscard.current) { discardInput(); repeat(); return; }
+    if (leavePrompt.current) return;
+    leavePrompt.current = true;
+    const close = () => { leavePrompt.current = false; };
+    confirmRemoval('Leave without saving?', 'Your current input will be discarded. Saved sets are stored.', 'Leave',
+      () => { close(); discardInput(); repeat(); }, close);
+  });
   useFocusEffect(useCallback(() => {
     if (!hasInput) return;
     if (Platform.OS === 'web') {
@@ -61,8 +76,15 @@ function WorkoutEditor({ id }: { id?: string }) {
       window.addEventListener('beforeunload', preventReload);
       return () => window.removeEventListener('beforeunload', preventReload);
     }
+    if (Platform.OS !== 'android') return;
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      confirmRemoval('Leave without saving?', 'Your current input will be discarded. Saved sets are stored.', 'Leave', () => router.back());
+      // Stack navigation is handled by usePreventRemove. Android app exit is not.
+      if (router.canGoBack()) return false;
+      if (leavePrompt.current) return true;
+      leavePrompt.current = true;
+      const close = () => { leavePrompt.current = false; };
+      confirmRemoval('Leave without saving?', 'Your current input will be discarded. Saved sets are stored.', 'Leave',
+        () => { close(); BackHandler.exitApp(); }, close);
       return true;
     });
     return () => subscription.remove();
@@ -82,9 +104,7 @@ function WorkoutEditor({ id }: { id?: string }) {
   }
 
   function leave() {
-    if (hasInput) {
-      confirmRemoval('Leave without saving?', 'Your current input will be discarded. Saved sets are stored.', 'Leave', goBack);
-    } else goBack();
+    goBack();
   }
 
   function saveName() {
@@ -197,6 +217,8 @@ function WorkoutEditor({ id }: { id?: string }) {
     confirmRemoval('Discard workout?', 'This removes the draft and all of its sets.', 'Discard workout', () => {
         try {
           discardDraft(id);
+          // Discard was already confirmed and committed; do not prompt again.
+          confirmedDiscard.current = true;
           router.replace('/');
         } catch {
           setError('Couldn’t discard the draft. Try again.');
@@ -265,7 +287,7 @@ function WorkoutEditor({ id }: { id?: string }) {
             </View>
           </Card> : <Button label="Save as routine" quiet icon="add" onPress={() => { savedRoutine.current = null; setSavingRoutine(true); }} /> : null}
           {workout.exercises.map(exercise => (
-            <Card key={exercise.id}>
+            <Card inset key={exercise.id}>
               {renaming?.id === exercise.id ? <>
                 <Field label="Exercise name" value={renaming.name} maxLength={60} autoFocus
                   onChangeText={name => setRenaming({ ...renaming, name })} />
@@ -273,7 +295,7 @@ function WorkoutEditor({ id }: { id?: string }) {
                   <Button label="Cancel" quiet onPress={() => setRenaming(undefined)} /></View>
               </> : <View style={styles.exerciseHeader}>
                 <IconBadge name="workouts" tone="purple" />
-                <View style={styles.grow}><Heading>{exercise.name}</Heading></View>
+                <View style={styles.grow}><Heading preserveCase>{exercise.name}</Heading></View>
                 <Button label="Edit" icon="edit" quiet accessibilityLabel={'Edit exercise name, ' + exercise.name}
                   disabled={Boolean(setDraft || renaming)} onPress={() => setRenaming({ id: exercise.id, name: exercise.name })} />
               </View>}
@@ -281,7 +303,7 @@ function WorkoutEditor({ id }: { id?: string }) {
               {exercise.sets.length ? exercise.sets.filter(set =>
                 setDraft?.exerciseId !== exercise.id || setDraft.position !== set.position
               ).map(set => (
-                <ActionRow key={set.position} title={'Set ' + set.position}
+                <ActionRow compact key={set.position} title={'Set ' + set.position}
                   detail={set.reps + ' reps' + (set.loadGrams === null ? '' : ' · ' + weightText(set.loadGrams, unit ?? 'lb') + ' ' + (unit ?? 'lb')) +
                     (set.rir == null ? '' : ' · RIR ' + set.rir)}
                   trailing="Edit" label={'Edit set ' + set.position + ', ' + exercise.name + ', ' + set.reps + ' reps' +
@@ -290,7 +312,7 @@ function WorkoutEditor({ id }: { id?: string }) {
                   disabled={Boolean(setDraft || renaming)} onPress={() => openSet(exercise, set)} />
               )) : <Copy>No saved sets yet.</Copy>}
               {setDraft?.exerciseId === exercise.id ? (
-                <View style={[styles.editor, { backgroundColor: colors.background }]}>
+                <View style={[styles.editor, { backgroundColor: colors.surface }]}>
                   <Heading>{'Set ' + setDraft.position}</Heading>
                   <View style={[styles.inputs, fontScale > 1.4 && styles.stacked]}>
                     <View style={styles.grow}><Field label="Reps" value={setDraft.reps} keyboardType="number-pad" autoFocus
@@ -346,10 +368,10 @@ function WorkoutEditor({ id }: { id?: string }) {
 
 const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start' },
-  editor: { gap: 10, padding: 12, borderRadius: 14 },
+  editor: { gap: 14, paddingVertical: 12 },
   inputs: { flexDirection: 'row', gap: 8 },
   stacked: { flexDirection: 'column' },
   grow: { flex: 1, minWidth: 0 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  exerciseHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  exerciseHeader: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
 });

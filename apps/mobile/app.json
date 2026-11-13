@@ -5,10 +5,13 @@
     "scheme": "hypertrophyiq",
     "version": "0.1.0",
     "userInterfaceStyle": "automatic",
+    "ios": { "usesAppleSignIn": true },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-apple-authentication",
+      ["expo-secure-store", { "configureAndroidBackup": true }]
     ]
   }
 }

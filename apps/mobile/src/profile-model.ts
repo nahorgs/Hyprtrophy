@@ -42,8 +42,13 @@ export function validateProfile(input: unknown): UserProfile {
 export function parseProfile(raw: string | null) {
   return raw === null ? { ...defaultProfile } : validateProfile(JSON.parse(raw));
 }
+export function greetingPeriod(hour: number): 'morning' | 'afternoon' | 'evening' {
+  const current = Number.isFinite(hour) && hour >= 0 && hour < 24 ? hour : 12;
+  return current >= 5 && current < 12 ? 'morning' : current >= 12 && current < 17 ? 'afternoon' : 'evening';
+}
+
 export function profileGreeting(name: string, hour = new Date().getHours()) {
-  return 'Good ' + (hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening') + ', ' + name + '!';
+  return 'Good ' + greetingPeriod(hour) + ', ' + name + '!';
 }
 
 export function displayBirthDate(iso: string) { return iso ? iso.split('-').reverse().join('-') : 'DD-MM-YYYY'; }

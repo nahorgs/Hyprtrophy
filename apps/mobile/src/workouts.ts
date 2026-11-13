@@ -3,6 +3,8 @@ import { cleanExerciseName, isPastOrToday, localDay, type ExerciseLog, type SetL
 import type { DailyGoals, MacroTotals } from './health-model';
 import { validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
 import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry } from './workout-model';
+import { routineRevision } from './routine-edit-model';
+import { MAX_PROGRESS_SETS, progressRange, summarizeExerciseProgress, type ProgressDays, type ProgressSet } from './exercise-progress-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const schema = `
@@ -182,6 +184,17 @@ export function deleteRoutine(id: string) {
   database().runSync('DELETE FROM workout_routines WHERE id = ?', id);
 }
 
+export function updateRoutine(id: string, expectedVersion: number, input: unknown): Routine {
+  const db = database();
+  let saved: Routine;
+  db.withTransactionSync(() => {
+    const current = readRoutines().find(routine => routine.id === id);
+    saved = routineRevision(current, expectedVersion, input);
+    if (saved !== current) db.runSync('UPDATE workout_routines SET payload = ? WHERE id = ?', JSON.stringify(saved), id);
+  });
+  return saved!;
+}
+
 export function previousExercise(workoutId: string, name: string): PreviousExercise | null {
   const db = database();
   const row = db.getFirstSync<{ day: string; exerciseId: string }>(
@@ -223,6 +236,18 @@ export function exerciseHistory(name: string): ExerciseHistoryEntry[] {
     for (const set of sets) validateSet(set);
     return { ...row, sets };
   });
+}
+
+export function exerciseProgress(name: string, endDay = localDay(), days: ProgressDays = 28) {
+  const cleaned = cleanExerciseName(name);
+  const range = progressRange(endDay, days);
+  const rows = database().getAllSync<ProgressSet>(
+    `SELECT w.id AS workoutId, w.day, s.position, s.reps, s.load_grams AS loadGrams
+     FROM workout_sessions w JOIN session_exercises e ON e.workout_id = w.id
+     JOIN set_logs s ON s.exercise_id = e.id
+     WHERE w.completed_at IS NOT NULL AND e.name = ? AND w.day >= ? AND w.day <= ?
+     ORDER BY w.day, w.id, e.position, s.position LIMIT ?`, cleaned, range.startDay, range.endDay, MAX_PROGRESS_SETS + 1);
+  return summarizeExerciseProgress(cleaned, endDay, days, rows);
 }
 
 export function addExercise(workoutId: string, name: string): ExerciseLog {

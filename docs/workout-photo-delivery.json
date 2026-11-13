@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-13T17:28:54.781221+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "url": "http://127.0.0.1:8099/assets/?unstable_path=.%2Fassets%2Fimages/workout-background.png",
+      "status": 200,
+      "bytes": 1824605,
+      "sha256": "8d63c0f3b9c60e0d8d04e884df50e009bf2d0523b6bc4fe8637126d61f6d64aa"
+    },
+    {
+      "url": "http://127.0.0.1:8114/assets/assets/images/workout-background.19f357cff18fda16b178d22019f758aa.png",
+      "status": 200,
+      "bytes": 1824605,
+      "sha256": "8d63c0f3b9c60e0d8d04e884df50e009bf2d0523b6bc4fe8637126d61f6d64aa"
+    }
+  ],
+  "rendered_image_verified": false,
+  "note": "Original photo bytes served by both current previews. Browser rendering remains unverified."
+}

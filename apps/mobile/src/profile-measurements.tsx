@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView } from './safe-area';
 import { Button, Copy, Heading, usePalette } from './ui';
 import { useReducedMotion } from './motion';
 import { ProfileWheel } from './profile-wheel';
@@ -16,7 +16,7 @@ function PickerSheet({ title, children, onCancel, onClear, onDone, error }: {
     <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: '#00000088' }}>
       <SafeAreaView edges={['bottom']} style={{ maxHeight: '90%', backgroundColor: colors.background, borderTopWidth: 1, borderColor: colors.edge, width: '100%', maxWidth: 520, alignSelf: 'center' }}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }} accessibilityViewIsModal>
-          <View style={styles.between}><Heading>{title}</Heading><Button label="Cancel" quiet onPress={onCancel} /></View>
+          <View style={{ alignItems: 'center', gap: 8 }}><Heading>{title}</Heading><Button label="Cancel" quiet onPress={onCancel} /></View>
           {children}
           {error ? <Copy alert>{error}</Copy> : null}
           <View style={styles.between}><Button label="Clear" quiet onPress={onClear} /><Button label="Done" primary onPress={onDone} /></View>
@@ -31,7 +31,7 @@ export function BirthDateField({ value, onChange }: { value: string; onChange: (
   const [draft, setDraft] = useState('');
   const colors = usePalette();
   return <View style={styles.field}>
-    <Text style={[styles.label, { color: colors.text }]}>Birth date (DD-MM-YYYY)</Text>
+    <Text style={[styles.label, { color: colors.text }]}>Birth Date (DD-MM-YYYY)</Text>
     <Button icon="calendar" label={displayBirthDate(value)} accessibilityLabel={'Birth date, ' + (value ? displayBirthDate(value) : 'not set')}
       onPress={() => { const now = new Date(); setDraft(value || [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-')); setOpen(true); }} />
     {open && <PickerSheet title="Birth date" onCancel={() => setOpen(false)} onClear={() => { onChange(''); setOpen(false); }} onDone={() => { onChange(draft); setOpen(false); }}>
@@ -64,7 +64,7 @@ export function MeasurementField({ kind, value, unit, onChange, onUnitChange }: 
     onChange(canonical); setOpen(false);
   }
   return <View style={styles.field}>
-    <Text style={[styles.label, { color: colors.text }]}>{kind === 'height' ? 'Height' : 'Body weight'}</Text>
+    <Text style={[styles.label, { color: colors.text }]}>{kind === 'height' ? 'Height' : 'Body Weight'}</Text>
     <View style={styles.units}>{(kind === 'height' ? ['cm', 'ft-in'] : ['kg', 'lb']).map(option =>
       <Button key={option} label={option === 'ft-in' ? 'ft / in' : option} selected={unit === option} quiet onPress={() => onUnitChange(option)} />)}</View>
     <Button label={displayMeasurement(value, unit)} accessibilityLabel={(kind === 'height' ? 'Height' : 'Body weight') + ', ' + displayMeasurement(value, unit)} onPress={show} />
@@ -77,4 +77,4 @@ export function MeasurementField({ kind, value, unit, onChange, onUnitChange }: 
     </PickerSheet>}
   </View>;
 }
-const styles = StyleSheet.create({ field: { gap: 4 }, label: { fontFamily: 'ManropeSemiBold', fontSize: 14 }, between: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }, units: { flexDirection: 'row' }, wheels: { flexDirection: 'row', gap: 12 } });
+const styles = StyleSheet.create({ field: { gap: 4 }, label: { fontFamily: 'DMSansSemiBold', fontSize: 14 }, between: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }, units: { flexDirection: 'row' }, wheels: { flexDirection: 'row', gap: 12 } });

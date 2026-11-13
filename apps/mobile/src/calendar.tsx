@@ -1,31 +1,48 @@
-import { useState } from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useEffect, useRef, useState } from 'react';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { SafeAreaView } from './safe-area';
 import { Button, Title, maroon, usePalette } from './ui';
 import { dayDate, displayDay, localDay } from './workout-model';
 import { useReducedMotion } from './motion';
+import { GlassSheen, useGlass } from './glass';
+import { Icon } from './icon';
 
 const monthName = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export function WeekStrip({ day, onSelect }: { day: string; onSelect: (day: string) => void }) {
   const colors = usePalette();
+  const glass = useGlass();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const selectedFrame = useRef({ x: 0, width: 0 });
+  const [viewport, setViewport] = useState(0);
   const start = dayDate(day);
-  start.setDate(start.getDate() - start.getDay());
+  start.setDate(start.getDate() - 3);
+  if (start.getFullYear() < 1) start.setTime(dayDate('0001-01-01').getTime());
   const today = localDay();
-  return <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.weekStrip}>
-    {weekdays.map((label, index) => {
+  const [focusedDay, setFocusedDay] = useState<string>();
+  function centerSelected() {
+    scroll.current?.scrollTo({ x: Math.max(0, selectedFrame.current.x + selectedFrame.current.width / 2 - viewport / 2), animated: false });
+  }
+  useEffect(centerSelected, [day, viewport]);
+  return <ScrollView ref={scroll} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.weekStrip}
+    onLayout={event => setViewport(event.nativeEvent.layout.width)} onContentSizeChange={centerSelected}>
+    {Array.from({ length: 7 }, (_, index) => {
       const date = new Date(start);
       date.setDate(date.getDate() + index);
+      const label = weekdays[date.getDay()];
       const value = localDay(date);
       const selected = value === day;
       return <Pressable key={label} accessibilityRole="button" accessibilityLabel={displayDay(value, 'full')}
+        onLayout={selected ? event => { selectedFrame.current = event.nativeEvent.layout; centerSelected(); } : undefined}
         accessibilityState={{ selected, disabled: value > today }} disabled={value > today} onPress={() => onSelect(value)}
+        onFocus={() => setFocusedDay(value)} onBlur={() => setFocusedDay(undefined)}
         {...(Platform.OS === 'web' ? { 'aria-pressed': selected } : {})}
-        style={({ pressed }) => [styles.weekDay, {
-          backgroundColor: selected ? maroon : pressed ? colors.soft : 'transparent',
-          borderColor: 'transparent', opacity: value > today ? 0.45 : 1,
-        }]}>
+        style={({ pressed }) => [styles.weekDay, glass, {
+          backgroundColor: selected ? maroon : pressed ? colors.soft : glass.backgroundColor,
+          borderColor: selected ? maroon : glass.borderColor, opacity: value > today ? 0.45 : 1,
+        }, focusedDay === value && { outlineColor: colors.accent, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 2 }]}>
+        <GlassSheen radius={16} />
         <Text style={[styles.weekLabel, { color: selected ? '#FFFFFF' : colors.muted }]}>{label}</Text>
         <Text style={[styles.weekNumber, { color: selected ? '#FFFFFF' : colors.text }]}>{date.getDate()}</Text>
         {value === today && !selected && <View style={[styles.todayDot, { backgroundColor: colors.accent }]} />}
@@ -34,10 +51,12 @@ export function WeekStrip({ day, onSelect }: { day: string; onSelect: (day: stri
   </ScrollView>;
 }
 
-export function CalendarControl({ day, onSelect, title = 'Tracking date', centered = true }: {
-  day: string; onSelect: (day: string) => void; title?: string; centered?: boolean;
+export function CalendarControl({ day, onSelect, title = 'Tracking date', centered = false, quiet = true }: {
+  day: string; onSelect: (day: string) => void; title?: string; centered?: boolean; quiet?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [triggerFocused, setTriggerFocused] = useState(false);
+  const [triggerHovered, setTriggerHovered] = useState(false);
   const [month, setMonth] = useState(day.slice(0, 7) + '-01');
   const [focusedDay, setFocusedDay] = useState<string>();
   const colors = usePalette();
@@ -64,11 +83,20 @@ export function CalendarControl({ day, onSelect, title = 'Tracking date', center
   }
   return (
     <>
-      <View style={[styles.trigger, centered && { width: '100%', marginLeft: 0, alignItems: 'center' }]}>
-        <Button quiet icon="calendar" labelSize={16} label={displayDay(day, 'full') + '  ▾'} accessibilityLabel={title + ', ' + displayDay(day, 'full')} onPress={() => {
+      <View style={[styles.trigger, centered && { width: '100%', alignItems: 'center' }]}>
+        {quiet ? <Pressable accessibilityRole="button" accessibilityLabel={title + ', ' + displayDay(day, 'full')} accessibilityState={{ expanded: open }}
+          onFocus={() => setTriggerFocused(true)} onBlur={() => setTriggerFocused(false)}
+          onHoverIn={() => setTriggerHovered(true)} onHoverOut={() => setTriggerHovered(false)}
+          onPress={() => { setMonth(day.slice(0, 7) + '-01'); setOpen(true); }}
+          style={({ pressed }) => [styles.dateButton,
+            (pressed || triggerHovered) && { backgroundColor: colors.soft },
+            triggerFocused && { outlineColor: colors.accent, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 3 }]}>
+          <Text style={[styles.dateLabel, { color: colors.accent }]}>{displayDay(day, 'medium')}</Text>
+          <View pointerEvents="none" style={{ transform: [{ rotate: '90deg' }] }}><Icon name="next" size={16} color={colors.accent} /></View>
+        </Pressable> : <Button primary compact minWidth={184} icon="calendar" labelSize={14} label={displayDay(day, 'full') + '  ▾'} accessibilityLabel={title + ', ' + displayDay(day, 'full')} onPress={() => {
           setMonth(day.slice(0, 7) + '-01');
           setOpen(true);
-        }} />
+        }} />}
       </View>
       <Modal visible={open} transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={() => setOpen(false)}>
         <SafeAreaView style={styles.overlay}>
@@ -99,12 +127,12 @@ export function CalendarControl({ day, onSelect, title = 'Tracking date', center
                         {...(Platform.OS === 'web' ? { 'aria-pressed': selected } : {})}
                         onFocus={() => setFocusedDay(value)} onBlur={() => setFocusedDay(undefined)}
                         style={({ pressed }) => [styles.cell, {
-                          backgroundColor: selected || pressed ? colors.soft : 'transparent',
+                          backgroundColor: selected ? maroon : pressed ? colors.soft : 'transparent',
                           borderColor: selected || focusedDay === value ? colors.accent : 'transparent',
                           borderWidth: focusedDay === value ? 2 : 1,
                           opacity: disabled ? 0.45 : 1,
                         }]}>
-                        <Text style={[styles.day, { color: selected ? colors.accent : colors.text }]}>{number}</Text>
+                        <Text style={[styles.day, { color: selected ? '#FFFFFF' : colors.text }]}>{number}</Text>
                       </Pressable>
                     );
                   })}
@@ -127,7 +155,9 @@ export function CalendarControl({ day, onSelect, title = 'Tracking date', center
 }
 
 const styles = StyleSheet.create({
-  trigger: { alignSelf: 'flex-start', maxWidth: '100%', marginLeft: -12 },
+  trigger: { alignSelf: 'flex-start', maxWidth: '100%' },
+  dateButton: { minWidth: 220, maxWidth: '100%', minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderRadius: 10 },
+  dateLabel: { flexShrink: 1, fontFamily: 'DMSansSemiBold', fontSize: 20, lineHeight: 28 },
   overlay: { flex: 1, backgroundColor: 'rgba(29, 12, 23, 0.55)' },
   center: { flexGrow: 1, justifyContent: 'center', padding: 8 },
   compactCenter: { paddingHorizontal: 0 },
@@ -135,15 +165,15 @@ const styles = StyleSheet.create({
   compactDialog: { paddingHorizontal: 5 },
   toolbar: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 3 },
   monthHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 2 },
-  month: { flex: 1, textAlign: 'center', fontSize: 18, fontFamily: 'ManropeBold' },
+  month: { flex: 1, textAlign: 'center', fontSize: 18, fontFamily: 'DMSansBold' },
   week: { flexDirection: 'row' },
-  weekday: { flex: 1, textAlign: 'center', fontSize: 11, fontFamily: 'ManropeBold' },
+  weekday: { flex: 1, textAlign: 'center', fontSize: 11, fontFamily: 'DMSansBold' },
   cell: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1 },
   blank: { flex: 1 },
-  day: { fontSize: 15, fontFamily: 'ManropeBold' },
-  weekStrip: { flexGrow: 1, gap: 4, paddingBottom: 2 },
-  weekDay: { flex: 1, minWidth: 32, minHeight: 50, alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 4, borderWidth: 1 },
-  weekLabel: { fontSize: 11, fontFamily: 'Manrope' },
-  weekNumber: { fontSize: 16, fontFamily: 'ManropeBold', fontVariant: ['tabular-nums'] },
+  day: { fontSize: 15, fontFamily: 'DMSansBold' },
+  weekStrip: { flexGrow: 1, gap: 6, paddingVertical: 10, paddingHorizontal: 2 },
+  weekDay: { flex: 1, minWidth: Platform.OS === 'android' ? 48 : 44, minHeight: 58, alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 16, borderCurve: 'continuous', borderWidth: 1 },
+  weekLabel: { fontSize: 11, fontFamily: 'DMSans' },
+  weekNumber: { fontSize: 16, fontFamily: 'DMSansBold', fontVariant: ['tabular-nums'] },
   todayDot: { width: 4, height: 4, borderRadius: 2, position: 'absolute', bottom: 2 },
 });
