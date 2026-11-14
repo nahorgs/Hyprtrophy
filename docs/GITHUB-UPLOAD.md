@@ -1,5 +1,7 @@
 # GitHub connection and upload
 
+Hosted branch checkpoint, November 14: branch `milestone/account-policy-2026-11-14` pointed to `502ec93`; `main` remained `52a0662`. [Run 43654986070](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43654986070) passed both jobs at that revision. The worktree was clean and all 225 manifest entries matched their copied bytes. Later branch commits need their own checks.
+
 Hosted branch checkpoint, November 14: `fff2f58` was pushed to `milestone/account-policy-2026-11-14` and [hosted run 43654137042](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43654137042) passed both jobs at that revision. Later branch commits require their own CI result. `main` was not merged or moved at this checkpoint.
 
 November 14 push status: after the user explicitly authorized the exact private destination and branch, reviewed commit `02bc008` was pushed to `nahorgs/HypertrophyIQ` on `milestone/account-policy-2026-11-14`. The worktree was clean and `main` remained at `52a0662`. [Hosted run 43653525991](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43653525991) passed both jobs, including migration application and 8/8 pgTAP assertions in an isolated local database. No merge, deployment or signing occurred.
