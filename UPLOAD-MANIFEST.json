@@ -166,8 +166,8 @@
   },
   {
     "file": "docs/DEVELOPMENT-CONTINUITY.md",
-    "sha256": "e9f4d9593177651dcf0ba77365a21f2feca14f57a86e8b32356901ceae64056f",
-    "bytes": 11921
+    "sha256": "e61f2b67aa716ccf70ae342e8637288511e56f9779dd5320e8c105ca3886ecbe",
+    "bytes": 11862
   },
   {
     "file": "docs/DISTANCE-UNITS.md",
@@ -206,8 +206,8 @@
   },
   {
     "file": "docs/GITHUB-UPLOAD.md",
-    "sha256": "a1833c057d0bb6b333b2e7470778e073b7d7e3cf0f2d7ee3a1d8485b2d8b219b",
-    "bytes": 4603
+    "sha256": "fdbb1cfe2c270d7865b8b22b92fcac2e80810b8ca5b8a68b30ed0652d25afff4",
+    "bytes": 4626
   },
   {
     "file": "docs/GLASS-REFERENCE-BRIEF.md",
@@ -266,8 +266,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "fcba52ebf647f88c341415a3725cf288fae54908efc849152d18e555a7f4850f",
-    "bytes": 36781
+    "sha256": "632cac575bad3ef211e2602fd7dd6a596739a458bc933513c3d4b55a4939542f",
+    "bytes": 36697
   },
   {
     "file": "docs/plans/ios.md",
