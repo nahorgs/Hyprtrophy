@@ -1,5 +1,7 @@
 # GitHub connection and upload
 
+Final branch check, November 14: `fff2f58` was pushed to `milestone/account-policy-2026-11-14` and [hosted run 43654137042](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43654137042) passed both jobs at that head. This local status note is newer than the pushed commit. `main` was not merged or moved.
+
 November 14 push status: after the user explicitly authorized the exact private destination and branch, reviewed commit `02bc008` was pushed to `nahorgs/HypertrophyIQ` on `milestone/account-policy-2026-11-14`. The worktree was clean and `main` remained at `52a0662`. [Hosted run 43653525991](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43653525991) passed both jobs, including migration application and 8/8 pgTAP assertions in an isolated local database. No merge, deployment or signing occurred.
 
 November 14 review preparation: `github-upload/HypertrophyIQ-2026-11-14-final-review` contains the app source, active workout JPEG, Expo release config, Supabase migration/policy test and local database config. Its manifest covers 224 staged files; original text and patch line endings were retained. The full Windows pipeline passed 28/28 checks with zero dependency advisories, locked install and isolated web/iOS/Android exports at 18:44:42 UTC. The snapshot was copied into an isolated worktree and became commit `02bc008`. The November 13 upload details below are historical.
