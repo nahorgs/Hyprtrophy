@@ -1,6 +1,8 @@
 # HypertrophyIQ mobile
 
-The dashboard labels active energy as Energy Burned and macro-derived intake as Calories Consumed. Set Target/Edit Target opens daily goals, where an optional calorie target is saved locally. Progress distinguishes unknown, zero and above-target values; preview targets remain disclosed as illustrative. Main-page sections/cards use a bounded scroll-linked cascade that reverses with scroll and disables with Reduce Motion. See [dashboard scope, tests and limited dark-phone observation](../../docs/DASHBOARD-CASCADE-2026-11-13.md).
+The dashboard labels active energy as Energy Burned and macro-derived intake as Calories Consumed. Set Target/Edit Target opens daily goals, where an optional calorie target is saved locally. Progress distinguishes unknown, zero and above-target values. Daily readings and goals appear only when saved; empty and failed dates do not receive sample values. Main-page sections/cards use a bounded scroll-linked cascade that reverses with scroll and disables with Reduce Motion. See [dashboard scope, tests and limited dark-phone observation](../../docs/DASHBOARD-CASCADE-2026-11-13.md).
+
+See the [technology and delivery plan](../../docs/TECH-STACK.html) for the current stack, roadmap, release gates, and detailed Apple App Store approval guide.
 
 Custom app typography uses DM Sans Regular, SemiBold and Bold from the pinned Expo Google Fonts package, bundled for offline delivery. Current page/section headings are centered, the macro section emphasizes Total calories, and the journal summary is compact. See [typography and layout evidence](../../docs/TYPOGRAPHY-2026-11-13.md) for verified results and remaining rendered/native acceptance.
 
@@ -32,7 +34,7 @@ The current milestone and required device evidence are tracked in `../../docs/PI
 3. Finish the workout. Open it from **Workouts**, edit the set, and confirm there’s one updated entry.
 4. Repeat with larger text and VoiceOver. Verify the workout loop in airplane mode on an installed build.
 
-Today summarizes the selected day. Activity contains health breakdowns and editable goals, Nutrition contains macro totals and editing, and Workouts contains editable history and four-week frequency. Select a past date to record workouts or macros for that day. Only today's page displays sample health and nutrition imports. Entering your own macro totals replaces that day's sample macros. Live imports are not connected in this build.
+Today summarizes the selected day. Activity contains health breakdowns and editable goals, Nutrition contains macro totals and editing, and Workouts contains editable history and four-week frequency. Select a past date to record workouts or macros for that day. Activity and Nutrition display saved values and manual entries only. Provider imports are not connected in this build.
 
 ## Latest development increment
 

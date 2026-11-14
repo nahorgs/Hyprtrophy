@@ -2,7 +2,7 @@
 
 This is a source inspection for deployment task S04, not a public-release approval or a rendered/native acceptance result. The locally configured app exports web/iOS/Android bundles. The route and navigation facts below come from the current Expo source; external links and on-device behavior still need actual acceptance tests.
 
-November 14 follow-up: the user selected required version-one accounts and real/manual-only readings. The runtime sample fallback is removed, production first-run name is blank while saved names remain, and the final release config blocks missing account/app identity. See [decision and validation record](FIRST-RELEASE-DATA-2026-11-14.md). The account migration is not deployed or tested on a real database.
+November 14 follow-up: the user selected required version-one accounts and real/manual-only readings. The runtime sample fallback is removed, production first-run name is blank while saved names remain, and the final release config blocks missing account/app identity. See [decision and validation record](FIRST-RELEASE-DATA-2026-11-14.md). The account migration passed 8 policy assertions on an isolated Supabase Postgres in [hosted CI](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43653525991), but has not been deployed to a real account project or tested with Apple sign-in. Four empty-day web screens were rendered; native release acceptance is open.
 
 | Surface | Current behavior | Release decision or remaining test |
 | --- | --- | --- |
