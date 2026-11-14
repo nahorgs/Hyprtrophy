@@ -7,9 +7,9 @@ const { randomUUID } = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 const ts = require('typescript');
 
-function loadAdapter(platform, databasePath = ':memory:') {
+function loadAdapter(platform, databasePath = ':memory:', options = {}) {
   const cache = new Map();
-  const store = new Map();
+  const store = options.store ?? new Map();
   const db = new DatabaseSync(databasePath);
   const sqlite = {
     execSync: sql => db.exec(sql),
@@ -31,8 +31,9 @@ function loadAdapter(platform, databasePath = ':memory:') {
     }).outputText;
     vm.runInNewContext(code, {
       module, exports: module.exports, Date, console, URL,
-      window: { crypto: { randomUUID }, localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) } },
-      require: name => name === 'expo-sqlite' ? { openDatabaseSync: () => sqlite } : load(path.resolve(path.dirname(file), name + '.ts')),
+      window: { crypto: { randomUUID }, localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value), removeItem: key => store.delete(key) } },
+      require: name => name === 'expo-sqlite' ? { openDatabaseSync: () => sqlite } :
+        name === './browser-write-access' && options.writeAccess ? options.writeAccess : load(path.resolve(path.dirname(file), name + '.ts')),
     }, { filename: file });
     return module.exports;
   }
@@ -72,6 +73,27 @@ if (require.main === module) for (const platform of ['web', 'native-sqlite']) {
   w.saveMacros('2026-10-15', { proteinGrams: 120, carbGrams: 180, fatGrams: 55 });
   assert.equal(w.readMacros('2026-10-15').proteinGrams, 120);
   assert.equal(w.readMacros('2026-10-16'), undefined);
+  assert.equal(w.readActivity('2026-10-15'), undefined);
+  w.saveActivity('2026-10-15', { steps: 0, distanceMeters: 1609.344, activeCalories: 270, workoutMinutes: 40 });
+  assert.equal(w.readActivity('2026-10-15').distanceMeters, 1609.344);
+  assert.equal(w.readActivity('2026-10-16'), undefined, 'Activity is scoped to its day');
+  const savedActivity = JSON.stringify(w.readActivity('2026-10-15'));
+  for (const bad of [{}, { steps: -1 }, { steps: 1.5 }, { steps: Infinity }, { steps: '4000' }, { source: 'Apple Health' }]) {
+    assert.throws(() => w.saveActivity('2026-10-15', bad));
+    assert.equal(JSON.stringify(w.readActivity('2026-10-15')), savedActivity, 'Invalid activity cannot overwrite saved readings');
+  }
+  assert.throws(() => w.saveActivity('2026-02-30', { steps: 5 }));
+  assert.throws(() => w.deleteActivity('9999-01-01'));
+  assert.equal(JSON.stringify(w.readActivity('2026-10-15')), savedActivity);
+  w.deleteActivity('2026-10-15');
+  assert.equal(w.readActivity('2026-10-15'), undefined);
+  if (platform === 'web') {
+    const key = 'hypertrophyiq.preview.activity.2026-10-15';
+    store.set(key, '{bad-json');
+    assert.throws(() => w.readActivity('2026-10-15'));
+    assert.equal(store.get(key), '{bad-json', 'Corrupt activity is left untouched');
+    store.delete(key);
+  }
   w.saveGoals({ steps: 9000, activeCalories: 600 });
   assert.equal(w.readGoals().steps, 9000);
   assert.equal(w.readGoals().workoutMinutes, undefined, 'Older goals do not acquire an invented training target');
@@ -183,11 +205,13 @@ if (require.main === module) for (const platform of ['web', 'native-sqlite']) {
   const draft = w.startWorkout('2026-10-16');
   assert.equal(w.exportWorkouts().sessions.length, 2, 'Exports include the draft');
   assert.ok(draft);
+  w.saveActivity('2026-10-15', { steps: 4321, activeCalories: 100 });
   w.deleteAllWorkouts();
   assert.equal(w.activeWorkout(), null);
   assert.equal(w.completedWorkouts().length, 0);
   assert.equal(w.exportWorkouts().sessions.length, 0);
   assert.equal(w.readMacros('2026-10-15').proteinGrams, 120);
+  assert.equal(w.readActivity('2026-10-15').steps, 4321, 'Workout-only deletion preserves manual activity');
   assert.equal(w.readGoals().steps, 9000);
   assert.equal(w.readWeightUnit(), 'kg');
   close();

@@ -1,4 +1,4 @@
-import type { DailyGoals, MacroTotals } from './health-model';
+import type { DailyGoals, MacroTotals, ManualActivity } from './health-model';
 import { cleanExerciseName, dayDate, localDay, type SetLog, type Workout, type TemplateSnapshot, type Routine } from './workout-model';
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -61,6 +61,20 @@ function validateMetrics(value: unknown, goals: boolean): DailyGoals {
     result[key] = amount;
   }
   return result;
+}
+
+export function validateActivity(value: unknown): ManualActivity {
+  if (!record(value) || Object.keys(value).length === 0 ||
+      Object.keys(value).some(key => !['steps', 'distanceMeters', 'activeCalories', 'workoutMinutes'].includes(key))) {
+    throw new Error('Invalid activity data');
+  }
+  for (const [key, amount] of Object.entries(value)) {
+    if (typeof amount !== 'number' || !Number.isFinite(amount) || amount < 0 ||
+        amount > Number.MAX_SAFE_INTEGER || (key === 'steps' && !Number.isSafeInteger(amount))) {
+      throw new Error('Invalid activity data');
+    }
+  }
+  return value as ManualActivity;
 }
 
 export function validateMacros(value: unknown): MacroTotals { return validateMetrics(value, false); }

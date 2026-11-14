@@ -1,10 +1,11 @@
 import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 import { cleanExerciseName, isPastOrToday, localDay, type ExerciseLog, type SetLog, type Workout, type WorkoutSummary } from './workout-model';
-import type { DailyGoals, MacroTotals } from './health-model';
-import { validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
+import type { DailyGoals, MacroTotals, ManualActivity } from './health-model';
+import { validateActivity, validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
 import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry } from './workout-model';
 import { routineRevision } from './routine-edit-model';
 import { MAX_PROGRESS_SETS, progressRange, summarizeExerciseProgress, type ProgressDays, type ProgressSet } from './exercise-progress-model';
+import { historyWeeks, validateHistoryPage, type HistoryPage, type TrainingStats } from './history-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const schema = `
@@ -48,7 +49,7 @@ function database() {
           CREATE TABLE daily_goals (id INTEGER PRIMARY KEY CHECK (id = 1), targets TEXT NOT NULL);
           PRAGMA user_version = 2;
         `);
-      } else if (version !== 2 && version !== 3 && version !== 4) throw new Error('Unsupported workout database version');
+      } else if (version !== 2 && version !== 3 && version !== 4 && version !== 5) throw new Error('Unsupported workout database version');
       if (version === 0 || version === 1 || version === 2) {
         db.execSync(`
           ALTER TABLE set_logs ADD COLUMN set_id TEXT;
@@ -61,11 +62,17 @@ function database() {
           PRAGMA user_version = 3;
         `);
       }
-      if (version !== 4) {
+      if (version !== 4 && version !== 5) {
         db.execSync(`
           ALTER TABLE workout_sessions ADD COLUMN template_snapshot TEXT;
           CREATE TABLE workout_routines (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL);
           PRAGMA user_version = 4;
+        `);
+      }
+      if (version !== 5) {
+        db.execSync(`
+          CREATE TABLE daily_activity (day TEXT PRIMARY KEY NOT NULL, readings TEXT NOT NULL);
+          PRAGMA user_version = 5;
         `);
       }
     });
@@ -101,7 +108,8 @@ export function startWorkout(day = localDay()) {
   return id;
 }
 
-export function completedWorkouts(day?: string) {
+export function completedWorkouts(day?: string, page?: HistoryPage) {
+  validateHistoryPage(page);
   return database().getAllSync<WorkoutSummary>(
     `SELECT w.id, w.day, w.completed_at AS completedAt,
             count(DISTINCT s.exercise_id) AS exerciseCount, count(s.position) AS setCount
@@ -110,9 +118,21 @@ export function completedWorkouts(day?: string) {
      LEFT JOIN set_logs s ON s.exercise_id = e.id
      WHERE w.completed_at IS NOT NULL ${day === undefined ? '' : 'AND w.day = ?'}
      GROUP BY w.id
-     ORDER BY w.day DESC, w.completed_at DESC`,
-    ...(day === undefined ? [] : [day])
+     ORDER BY w.day DESC, w.completed_at DESC ${page ? 'LIMIT ? OFFSET ?' : ''}`,
+    ...(day === undefined ? [] : [day]), ...(page ? [page.limit, page.offset] : [])
   );
+}
+
+export function completedWorkoutCount(day?: string) {
+  return database().getFirstSync<{ count: number }>('SELECT count(*) AS count FROM workout_sessions WHERE completed_at IS NOT NULL' + (day ? ' AND day = ?' : ''), ...(day ? [day] : []))!.count;
+}
+export function trainingStats(endDay: string): TrainingStats {
+  const weeks = historyWeeks(endDay);
+  const db = database();
+  const totals = db.getFirstSync<{ sets: number }>(`SELECT count(*) AS sets FROM set_logs s JOIN session_exercises e ON e.id = s.exercise_id JOIN workout_sessions w ON w.id = e.workout_id WHERE w.completed_at IS NOT NULL`)!;
+  const rows = db.getAllSync<{ day: string; count: number; sets: number }>(`SELECT w.day, count(DISTINCT w.id) AS count, count(s.position) AS sets FROM workout_sessions w LEFT JOIN session_exercises e ON e.workout_id = w.id LEFT JOIN set_logs s ON s.exercise_id = e.id WHERE w.completed_at IS NOT NULL AND w.day >= ? AND w.day <= ? GROUP BY w.day`, weeks[0].start, endDay);
+  for (const row of rows) for (const week of weeks) if (row.day >= week.start && row.day <= week.end) { week.count += row.count; week.sets += row.sets; }
+  return { workouts: completedWorkoutCount(), sets: totals.sets, weeks };
 }
 
 export function readWorkout(id: string): Workout | null {
@@ -285,6 +305,25 @@ export function removeEmptyExercise(workoutId: string, exerciseId: string) {
 export function readMacros(day: string): MacroTotals | undefined {
   const row = database().getFirstSync<{ readings: string }>('SELECT readings FROM daily_macros WHERE day = ?', day);
   return row ? validateMacros(JSON.parse(row.readings)) : undefined;
+}
+
+export function readActivity(day: string): ManualActivity | undefined {
+  if (!isPastOrToday(day)) throw new Error('Invalid activity date');
+  const row = database().getFirstSync<{ readings: string }>('SELECT readings FROM daily_activity WHERE day = ?', day);
+  return row ? validateActivity(JSON.parse(row.readings)) : undefined;
+}
+
+export function saveActivity(day: string, readings: ManualActivity) {
+  if (!isPastOrToday(day)) throw new Error('Invalid activity date');
+  database().runSync(
+    'INSERT INTO daily_activity VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET readings = excluded.readings',
+    day, JSON.stringify(validateActivity(readings))
+  );
+}
+
+export function deleteActivity(day: string) {
+  if (!isPastOrToday(day)) throw new Error('Invalid activity date');
+  database().runSync('DELETE FROM daily_activity WHERE day = ?', day);
 }
 
 export function saveMacros(day: string, readings: MacroTotals) {

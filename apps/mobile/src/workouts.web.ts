@@ -1,17 +1,27 @@
 import { cleanExerciseName, isPastOrToday, localDay, type ExerciseLog, type SetLog, type Workout, type WorkoutSummary } from './workout-model';
-import type { DailyGoals, MacroTotals } from './health-model';
-import { validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
+import type { DailyGoals, MacroTotals, ManualActivity } from './health-model';
+import { validateActivity, validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
 import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry } from './workout-model';
 import { routineRevision } from './routine-edit-model';
 import { MAX_PROGRESS_SETS, progressRange, summarizeExerciseProgress, type ProgressDays, type ProgressSet } from './exercise-progress-model';
+import { assertBrowserWriteAccess } from './browser-write-access';
+import { historyWeeks, validateHistoryPage, type HistoryPage, type TrainingStats } from './history-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const storageKey = 'hypertrophyiq.preview.workouts.v1';
 const routinesKey = 'hypertrophyiq.preview.routines.v1';
 
-function read(): Workout[] {
+let snapshot: { raw: string | null; workouts: Workout[]; migrated?: boolean; summaries?: WorkoutSummary[] } | undefined;
+function freeze<T>(value: T): T {
+  if (value && typeof value === 'object') { Object.freeze(value); for (const child of Object.values(value)) freeze(child); }
+  return value;
+}
+function read(mutable = false): Workout[] {
   const stored = window.localStorage.getItem(storageKey);
-  if (stored === null) return [];
+  if (snapshot?.raw === stored) return mutable
+    ? snapshot.migrated ? JSON.parse(JSON.stringify(snapshot.workouts)) : JSON.parse(stored ?? '[]')
+    : snapshot.workouts;
+  if (stored === null) { snapshot = { raw: null, workouts: freeze([] as Workout[]) }; return []; }
   const workouts: unknown = JSON.parse(stored);
   validateWorkouts(workouts);
   let migrated = false;
@@ -28,14 +38,19 @@ function read(): Workout[] {
       }
     }
   }
-  // A failed migration write leaves the original JSON intact and reports a read error.
-  if (migrated) { validateWorkouts(workouts); write(workouts); }
-  return workouts;
+  // Reading legacy data must work even when another tab holds the writer lock.
+  // Keep generated IDs in the private snapshot; the next actual edit commits
+  // them together with that edit, after acquiring the lock.
+  if (migrated) validateWorkouts(workouts);
+  snapshot = { raw: stored, workouts, migrated };
+  return mutable ? JSON.parse(JSON.stringify(workouts)) : workouts;
 }
 
 function write(workouts: Workout[]) {
+  assertBrowserWriteAccess();
   validateWorkouts(workouts);
   window.localStorage.setItem(storageKey, JSON.stringify(workouts));
+  snapshot = undefined;
 }
 
 export function readRoutines(): Routine[] {
@@ -46,6 +61,7 @@ export function readRoutines(): Routine[] {
 }
 
 export function saveRoutineFromWorkout(workoutId: string, name: string, routineId?: string) {
+  assertBrowserWriteAccess();
   const workout = readWorkout(workoutId);
   if (!workout?.completedAt) throw new Error('Choose a finished workout');
   const routines = readRoutines();
@@ -60,8 +76,9 @@ export function saveRoutineFromWorkout(workoutId: string, name: string, routineI
 }
 
 export function startRoutineWorkout(routineId: string, day = localDay()) {
+  assertBrowserWriteAccess();
   if (!isPastOrToday(day)) throw new Error('Invalid workout date');
-  const workouts = read();
+  const workouts = read(true);
   const active = workouts.find(workout => workout.completedAt === null);
   if (active) return active.id;
   const routine = readRoutines().find(item => item.id === routineId);
@@ -75,11 +92,13 @@ export function startRoutineWorkout(routineId: string, day = localDay()) {
 }
 
 export function deleteRoutine(id: string) {
+  assertBrowserWriteAccess();
   const next = readRoutines().filter(routine => routine.id !== id);
   window.localStorage.setItem(routinesKey, JSON.stringify(next));
 }
 
 export function updateRoutine(id: string, expectedVersion: number, input: unknown): Routine {
+  assertBrowserWriteAccess();
   const routines = readRoutines();
   const current = routines.find(routine => routine.id === id);
   const next = routineRevision(current, expectedVersion, input);
@@ -100,7 +119,7 @@ export function previousExercise(workoutId: string, name: string): PreviousExerc
     .sort((left, right) => right.day.localeCompare(left.day) || right.completedAt!.localeCompare(left.completedAt!));
   for (const workout of candidates) {
     const exercise = workout.exercises.find(item => item.name === cleaned && item.sets.length > 0);
-    if (exercise) return { day: workout.day, sets: exercise.sets };
+    if (exercise) return { day: workout.day, sets: exercise.sets.map(set => ({ ...set })) };
   }
   return null;
 }
@@ -118,7 +137,7 @@ export function exerciseHistory(name: string): ExerciseHistoryEntry[] {
       right.completedAt!.localeCompare(left.completedAt!) || right.id.localeCompare(left.id))
     .flatMap(workout => workout.exercises.filter(exercise => exercise.name === cleaned && exercise.sets.length > 0)
       .map(exercise => ({ workoutId: workout.id, exerciseId: exercise.id, day: workout.day,
-        sets: [...exercise.sets].sort((left, right) => left.position - right.position) }))).slice(0, 10);
+        sets: [...exercise.sets].sort((left, right) => left.position - right.position).map(set => ({ ...set })) }))).slice(0, 10);
 }
 
 export function exerciseProgress(name: string, endDay = localDay(), days: ProgressDays = 28) {
@@ -152,8 +171,9 @@ export function activeWorkoutId() {
 }
 
 export function startWorkout(day = localDay()) {
+  assertBrowserWriteAccess();
   if (!isPastOrToday(day)) throw new Error('Invalid workout date');
-  const workouts = read();
+  const workouts = read(true);
   const existing = workouts.find(workout => workout.completedAt === null);
   if (existing) return existing.id;
   const id = window.crypto.randomUUID();
@@ -162,27 +182,45 @@ export function startWorkout(day = localDay()) {
   return id;
 }
 
-export function completedWorkouts(selectedDay?: string): WorkoutSummary[] {
+export function completedWorkouts(selectedDay?: string, page?: HistoryPage): WorkoutSummary[] {
+  validateHistoryPage(page);
+  const workouts = read();
+  if (snapshot?.summaries) {
+    const filtered = selectedDay === undefined ? snapshot.summaries : snapshot.summaries.filter(item => item.day === selectedDay);
+    return page ? filtered.slice(page.offset, page.offset + page.limit) : [...filtered];
+  }
   const completed: WorkoutSummary[] = [];
-  for (const { id, day, completedAt, exercises } of read()) {
-    if (completedAt === null || (selectedDay !== undefined && day !== selectedDay)) continue;
+  for (const { id, day, completedAt, exercises } of workouts) {
+    if (completedAt === null) continue;
     completed.push({
       id, day, completedAt,
       exerciseCount: exercises.filter(exercise => exercise.sets.length > 0).length,
       setCount: exercises.reduce((sum, exercise) => sum + exercise.sets.length, 0),
     });
   }
-  return completed.sort((left, right) =>
+  completed.sort((left, right) =>
     right.day.localeCompare(left.day) || right.completedAt.localeCompare(left.completedAt)
   );
+  if (snapshot) snapshot.summaries = freeze(completed);
+  const filtered = selectedDay === undefined ? completed : completed.filter(item => item.day === selectedDay);
+  return page ? filtered.slice(page.offset, page.offset + page.limit) : [...filtered];
+}
+
+export function completedWorkoutCount(day?: string) { return completedWorkouts(day).length; }
+export function trainingStats(endDay: string): TrainingStats {
+  const all = completedWorkouts();
+  const weeks = historyWeeks(endDay);
+  for (const row of all) for (const week of weeks) if (row.day >= week.start && row.day <= week.end) { week.count++; week.sets += row.setCount; }
+  return { workouts: all.length, sets: all.reduce((sum, row) => sum + row.setCount, 0), weeks };
 }
 
 export function readWorkout(id: string): Workout | null {
-  return findWorkout(read(), id) ?? null;
+  const workout = findWorkout(read(), id);
+  return workout ? JSON.parse(JSON.stringify(workout)) as Workout : null;
 }
 
 export function addExercise(workoutId: string, name: string): ExerciseLog {
-  const workouts = read();
+  const workouts = read(true);
   const workout = findWorkout(workouts, workoutId);
   if (!workout) throw new Error('Workout not found');
   const exercise = { id: window.crypto.randomUUID(), name: cleanExerciseName(name), sets: [] };
@@ -193,7 +231,7 @@ export function addExercise(workoutId: string, name: string): ExerciseLog {
 
 export function changeWorkoutDay(id: string, day: string) {
   if (!isPastOrToday(day)) throw new Error('Invalid workout date');
-  const workouts = read();
+  const workouts = read(true);
   const workout = findWorkout(workouts, id);
   if (!workout) throw new Error('Workout not found');
   workout.day = day;
@@ -201,7 +239,7 @@ export function changeWorkoutDay(id: string, day: string) {
 }
 
 export function renameExercise(workoutId: string, exerciseId: string, name: string) {
-  const workouts = read();
+  const workouts = read(true);
   const exercise = findWorkout(workouts, workoutId)?.exercises.find(item => item.id === exerciseId);
   if (!exercise) throw new Error('Exercise not found');
   exercise.name = cleanExerciseName(name);
@@ -209,7 +247,7 @@ export function renameExercise(workoutId: string, exerciseId: string, name: stri
 }
 
 export function removeEmptyExercise(workoutId: string, exerciseId: string) {
-  const workouts = read();
+  const workouts = read(true);
   const workout = findWorkout(workouts, workoutId);
   const exercise = workout?.exercises.find(item => item.id === exerciseId);
   if (!workout || !exercise || exercise.sets.length > 0) return false;
@@ -223,7 +261,28 @@ export function readMacros(day: string): MacroTotals | undefined {
   return stored === null ? undefined : validateMacros(JSON.parse(stored));
 }
 
+function activityKey(day: string) {
+  if (!isPastOrToday(day)) throw new Error('Invalid activity date');
+  return 'hypertrophyiq.preview.activity.' + day;
+}
+
+export function readActivity(day: string): ManualActivity | undefined {
+  const stored = window.localStorage.getItem(activityKey(day));
+  return stored === null ? undefined : validateActivity(JSON.parse(stored));
+}
+
+export function saveActivity(day: string, readings: ManualActivity) {
+  assertBrowserWriteAccess();
+  window.localStorage.setItem(activityKey(day), JSON.stringify(validateActivity(readings)));
+}
+
+export function deleteActivity(day: string) {
+  assertBrowserWriteAccess();
+  window.localStorage.removeItem(activityKey(day));
+}
+
 export function saveMacros(day: string, readings: MacroTotals) {
+  assertBrowserWriteAccess();
   if (!isPastOrToday(day)) throw new Error('Invalid nutrition date');
   window.localStorage.setItem('hypertrophyiq.preview.macros.' + day, JSON.stringify(validateMacros(readings)));
 }
@@ -234,12 +293,13 @@ export function readGoals(): DailyGoals | undefined {
 }
 
 export function saveGoals(targets: DailyGoals) {
+  assertBrowserWriteAccess();
   window.localStorage.setItem('hypertrophyiq.preview.goals', JSON.stringify(validateGoals(targets)));
 }
 
 export function saveSet(workoutId: string, exerciseId: string, set: SetLog) {
   validateSet(set);
-  const workouts = read();
+  const workouts = read(true);
   const exercise = findWorkout(workouts, workoutId)?.exercises.find(item => item.id === exerciseId);
   if (!exercise) throw new Error('Exercise not found');
   const index = exercise.sets.findIndex(item => item.position === set.position);
@@ -268,15 +328,16 @@ export function readWeightUnit(): WeightUnit {
 }
 
 export function saveWeightUnit(unit: WeightUnit) {
+  assertBrowserWriteAccess();
   window.localStorage.setItem('hypertrophyiq.weight-unit.v1', validateWeightUnit(unit));
 }
 
-export function exportWorkouts() { return workoutExport(read(), readRoutines()); }
+export function exportWorkouts() { return workoutExport(read(true), readRoutines()); }
 
 export function deleteAllWorkouts() { write([]); }
 
 export function deleteSet(workoutId: string, exerciseId: string, position: number) {
-  const workouts = read();
+  const workouts = read(true);
   const workout = findWorkout(workouts, workoutId);
   const exercise = workout?.exercises.find(item => item.id === exerciseId);
   const index = exercise?.sets.findIndex(set => set.position === position) ?? -1;
@@ -289,7 +350,7 @@ export function deleteSet(workoutId: string, exerciseId: string, position: numbe
 }
 
 export function finishWorkout(id: string) {
-  const workouts = read();
+  const workouts = read(true);
   const workout = findWorkout(workouts, id);
   if (!workout) return false;
   if (workout.completedAt) return true;

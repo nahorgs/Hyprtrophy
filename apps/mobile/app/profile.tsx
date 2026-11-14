@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { AccessibilityInfo, findNodeHandle, Platform, StyleSheet, View, type TextInputInstance, type ViewInstance } from 'react-native';
 import { useJournalDay } from '../src/journal';
 import { readProfile, saveProfile } from '../src/profile';
-import { experienceLevels, trainingGoals, validateProfile, type UserProfile } from '../src/profile-model';
+import { experienceLevels, trainingGoals, validateProfile, ProfileValidationFailure, type UserProfile } from '../src/profile-model';
+import { useUnsavedChanges } from '../src/unsaved-changes';
 import { Button, Copy, Field, Heading, Page, Title, useLocalData } from '../src/ui';
 import { BirthDateField, MeasurementField } from '../src/profile-measurements';
 
@@ -18,21 +19,38 @@ export default function Profile() {
 
 function ProfileForm({ initial }: { initial: UserProfile }) {
   const [draft, setDraft] = useState(initial);
+  const [baseline, setBaseline] = useState(initial);
+  const [invalid, setInvalid] = useState<keyof UserProfile>();
+  const nameInput = useRef<TextInputInstance>(null);
+  const daysInput = useRef<TextInputInstance>(null);
+  const errors = useRef<ViewInstance>(null);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
+  useUnsavedChanges(JSON.stringify(draft) !== JSON.stringify(baseline), () => setDraft(baseline));
   function change(key: keyof UserProfile, value: string) {
-    setDraft(current => ({ ...current, [key]: value })); setError(''); setSaved(false);
+    setDraft(current => ({ ...current, [key]: value })); setError(''); setInvalid(undefined); setSaved(false);
   }
   function save() {
     let validated: UserProfile;
     try { validated = validateProfile(draft); }
-    catch (failure) { setSaved(false); setError(failure instanceof Error ? failure.message : 'Check your profile fields.'); return; }
-    try { saveProfile(validated); setError(''); setSaved(true); }
+    catch (failure) {
+      setSaved(false);
+      const field = failure instanceof ProfileValidationFailure ? failure.field : undefined;
+      setInvalid(field); setError(failure instanceof Error ? failure.message : 'Check your profile fields.');
+      if (field === 'name') nameInput.current?.focus();
+      else if (field === 'daysPerWeek') daysInput.current?.focus();
+      else requestAnimationFrame(() => {
+        if (Platform.OS === 'web') errors.current?.focus();
+        else { const tag = findNodeHandle(errors.current); if (tag) AccessibilityInfo.setAccessibilityFocus(tag); }
+      });
+      return;
+    }
+    try { saveProfile(validated); setDraft(validated); setBaseline(validated); setError(''); setInvalid(undefined); setSaved(true); }
     catch { setSaved(false); setError('Could not save your profile. Your entries are ready to retry.'); }
   }
   return <>
-    <Copy>Rohan is the starter profile. Other details are optional; add only what you want stored on this device.</Copy>
-    <Field label="Name" value={draft.name} maxLength={60} autoComplete="given-name" onChangeText={v => change('name', v)} />
+    <Copy>Add a name to personalize this space. Other details are optional; add only what you want stored on this device.</Copy>
+    <Field label="Name" inputRef={nameInput} value={draft.name} errorText={invalid === 'name' ? error : undefined} maxLength={60} autoComplete="name" onChangeText={v => change('name', v)} />
     <View style={styles.section}>
       <Heading>Personal details</Heading>
       <BirthDateField value={draft.birthDate} onChange={v => change('birthDate', v)} />
@@ -46,12 +64,12 @@ function ProfileForm({ initial }: { initial: UserProfile }) {
       <Heading>Training focus</Heading>
       <Copy>Your Goal</Copy><View style={styles.choices}>{trainingGoals.map(goal => <Button key={goal} label={goal} selected={draft.goal === goal} onPress={() => change('goal', draft.goal === goal ? '' : goal)} />)}</View>
       <Copy>Experience</Copy><View style={styles.choices}>{experienceLevels.map(level => <Button key={level} label={level} selected={draft.experience === level} onPress={() => change('experience', draft.experience === level ? '' : level)} />)}</View>
-      <Field label="Training days per week (1–7)" value={draft.daysPerWeek} maxLength={1} keyboardType="number-pad" onChangeText={v => change('daysPerWeek', v)} />
-      <Field label="Available equipment" placeholder="For example, dumbbells and a bench" value={draft.equipment} maxLength={300} onChangeText={v => change('equipment', v)} />
-      <Field label="Training preferences or limitations (optional)" value={draft.considerations} maxLength={500} onChangeText={v => change('considerations', v)} />
+      <Field label="Training days per week (1–7)" inputRef={daysInput} value={draft.daysPerWeek} errorText={invalid === 'daysPerWeek' ? error : undefined} maxLength={1} keyboardType="number-pad" onChangeText={v => change('daysPerWeek', v)} />
+      <Field label="Available equipment" errorText={invalid === 'equipment' ? error : undefined} placeholder="For example, dumbbells and a bench" value={draft.equipment} maxLength={300} onChangeText={v => change('equipment', v)} />
+      <Field label="Training preferences or limitations (optional)" errorText={invalid === 'considerations' ? error : undefined} value={draft.considerations} maxLength={500} onChangeText={v => change('considerations', v)} />
     </View>
     <Copy>This is a local profile, not an online account. No profile data is uploaded. Browser storage is not encrypted; avoid sensitive medical details. These preferences do not generate a training or medical recommendation.</Copy>
-    {error ? <Copy alert>{error}</Copy> : null}
+    {error ? <View ref={errors} accessible accessibilityLabel={error} tabIndex={-1}><Copy alert>{error}</Copy></View> : null}
     {saved ? <Copy status>Profile saved on this device.</Copy> : null}
     <Button label="Save profile" icon="check" primary onPress={save} />
   </>;

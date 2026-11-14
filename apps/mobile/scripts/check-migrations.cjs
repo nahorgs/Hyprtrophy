@@ -49,7 +49,7 @@ try {
   assert.equal(adapter.api.readWorkout('draft').exercises[0].sets.length, 2);
   adapter.close();
   const upgraded = new DatabaseSync(file);
-  assert.equal(upgraded.prepare('PRAGMA user_version').get().user_version, 4);
+  assert.equal(upgraded.prepare('PRAGMA user_version').get().user_version, 5);
   upgraded.close();
 
   // Frozen v2 shape is obtained from the independent v1 fixture plus the prior v2 migration.
@@ -85,7 +85,8 @@ try {
     CREATE TABLE workout_preferences(existing TEXT); PRAGMA user_version=2;`);
   const v2before = JSON.stringify(v3broken.prepare('SELECT * FROM sqlite_master ORDER BY name').all());
   v3broken.close();
-  assert.throws(() => loadAdapter('native-sqlite', v3brokenFile).api.activeWorkout());
+  const v3failed = loadAdapter('native-sqlite', v3brokenFile);
+  assert.throws(() => v3failed.api.activeWorkout());
   const v2recovered = new DatabaseSync(v3brokenFile);
   assert.equal(v2recovered.prepare('PRAGMA user_version').get().user_version, 2);
   assert.equal(JSON.stringify(v2recovered.prepare('SELECT * FROM sqlite_master ORDER BY name').all()), v2before);
@@ -109,7 +110,8 @@ try {
     PRAGMA user_version=3;`);
   const v3before = JSON.stringify(v3fixture.prepare('SELECT * FROM sqlite_master ORDER BY name').all());
   v3fixture.close();
-  assert.throws(() => loadAdapter('native-sqlite', v3file).api.activeWorkout());
+  const v4failed = loadAdapter('native-sqlite', v3file);
+  assert.throws(() => v4failed.api.activeWorkout());
   const v3recovered = new DatabaseSync(v3file);
   assert.equal(v3recovered.prepare('PRAGMA user_version').get().user_version, 3);
   assert.equal(JSON.stringify(v3recovered.prepare('SELECT * FROM sqlite_master ORDER BY name').all()), v3before);
@@ -122,6 +124,48 @@ try {
   assert.equal(v4adapter.api.readWorkout('draft').template, null);
   assert.equal(v4adapter.api.readRoutines().length, 0);
   v4adapter.close();
+
+  // Start from an upgraded database with only the new table removed to exercise v4 -> v5.
+  const v4file = join(folder, 'v4-to-v5.db');
+  const v4fixture = new DatabaseSync(v4file);
+  v4fixture.exec(v1 + `CREATE TABLE daily_macros(day TEXT PRIMARY KEY NOT NULL, readings TEXT NOT NULL);
+    CREATE TABLE daily_goals(id INTEGER PRIMARY KEY CHECK(id=1), targets TEXT NOT NULL);
+    ALTER TABLE set_logs ADD COLUMN set_id TEXT;
+    ALTER TABLE set_logs ADD COLUMN rir INTEGER CHECK(rir >= 0);
+    ALTER TABLE set_logs ADD COLUMN logged_at TEXT;
+    ALTER TABLE set_logs ADD COLUMN updated_at TEXT;
+    UPDATE set_logs SET set_id = 'stable-' || exercise_id;
+    CREATE UNIQUE INDEX stable_set_id ON set_logs(set_id);
+    CREATE TABLE workout_preferences(id INTEGER PRIMARY KEY CHECK(id=1), weight_unit TEXT NOT NULL CHECK(weight_unit IN ('lb','kg')));
+    ALTER TABLE workout_sessions ADD COLUMN template_snapshot TEXT;
+    CREATE TABLE workout_routines(id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL);
+    PRAGMA user_version=4;`);
+  v4fixture.exec('CREATE TABLE daily_activity(existing TEXT)');
+  const v4before = JSON.stringify(v4fixture.prepare('SELECT * FROM sqlite_master ORDER BY name').all());
+  v4fixture.close();
+  const v5failed = loadAdapter('native-sqlite', v4file);
+  assert.throws(() => v5failed.api.activeWorkout());
+  const v4retained = new DatabaseSync(v4file);
+  assert.equal(v4retained.prepare('PRAGMA user_version').get().user_version, 4);
+  assert.equal(JSON.stringify(v4retained.prepare('SELECT * FROM sqlite_master ORDER BY name').all()), v4before);
+  assert.equal(v4retained.prepare('SELECT count(*) AS count FROM set_logs').get().count, 2);
+  v4retained.exec('DROP TABLE daily_activity');
+  v4retained.close();
+  const v5adapter = loadAdapter('native-sqlite', v4file);
+  v5adapter.api.saveActivity('2026-10-10', { steps: 5000 });
+  assert.equal(v5adapter.api.readActivity('2026-10-10').steps, 5000);
+  const v5fault = new DatabaseSync(v4file);
+  v5fault.exec("CREATE TRIGGER simulate_activity_failure BEFORE UPDATE ON daily_activity BEGIN SELECT RAISE(ABORT,'test activity write failure'); END;");
+  assert.throws(() => v5adapter.api.saveActivity('2026-10-10', { steps: 5500 }));
+  assert.equal(v5adapter.api.readActivity('2026-10-10').steps, 5000, 'Failed activity update preserves prior reading');
+  v5fault.exec('DROP TRIGGER simulate_activity_failure');
+  v5fault.close();
+  v5adapter.api.saveActivity('2026-10-10', { steps: 5500 });
+  v5adapter.close();
+  const v5reopened = loadAdapter('native-sqlite', v4file);
+  assert.equal(v5reopened.api.readActivity('2026-10-10').steps, 5500);
+  assert.equal(v5reopened.api.readWorkout('done').exercises[0].sets[0].reps, 10);
+  v5reopened.close();
 
   const brokenFile = join(folder, 'rollback.db');
   const broken = new DatabaseSync(brokenFile);

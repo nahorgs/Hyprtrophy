@@ -15,6 +15,7 @@ parser.add_argument('--node', default='node')
 parser.add_argument('--bundles', action='store_true', help='Also compile web/iOS/Android bundles')
 parser.add_argument('--security', action='store_true', help='Also query live npm advisories; blocks for high/critical findings')
 parser.add_argument('--clean-install', action='store_true', help='Verify the lockfile in a disposable folder; lifecycle scripts disabled')
+parser.add_argument('--isolated-bundles', action='store_true', help='Build a hash-verified locked copy outside the synchronized workspace')
 args = parser.parse_args()
 checks = [
     ('TypeScript', [args.node, 'node_modules/typescript/bin/tsc', '--noEmit'], mobile),
@@ -28,6 +29,7 @@ checks = [
     ('Exercise progress calculations and read-only boundaries', [args.node, 'scripts/check-exercise-progress.cjs'], mobile),
     ('Exercise progress range, unit and recovery states', [args.node, 'scripts/check-exercise-progress-ui.cjs'], mobile),
     ('Profile adapters and validation', [args.node, 'scripts/check-profile.cjs'], mobile),
+    ('Application audit regressions', [args.node, 'scripts/check-audit-fixes.cjs'], mobile),
     ('Distance units and preference preservation', [args.node, 'scripts/check-distance.cjs'], mobile),
     ('Dashboard calorie targets and scroll cascade', [args.node, 'scripts/check-dashboard-refinement.cjs'], mobile),
     ('Apple account lifecycle and native adapter', [args.node, 'scripts/check-account.cjs'], mobile),
@@ -36,7 +38,9 @@ checks = [
     ('External navigation input guards', [args.node, 'scripts/check-navigation.cjs'], mobile),
     ('Routing and fingerprint dependency compatibility', [args.node, 'scripts/check-dependency-compatibility.cjs'], mobile),
     ('SDK dependency alignment and safe-area compatibility', [args.node, 'scripts/check-sdk-compatibility.cjs'], mobile),
+    ('Store release configuration guard', [args.node, 'scripts/check-release-config.cjs'], mobile),
     ('Source credential-pattern guard', [sys.executable, '-B', 'scripts/check-source-secrets.py'], root),
+    ('Pending content review and app isolation', [sys.executable, '-B', 'scripts/check-content-review.py'], root),
     ('Evidence integrity tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'research/tests', '-v'], root),
     ('Synthetic RAG smoke evaluation', [sys.executable, '-B', '-m', 'research.evaluate', '--demo'], root),
 ]
@@ -44,7 +48,9 @@ if args.security:
     checks.append(('Dependency advisories', [shutil.which('npm.cmd') or shutil.which('npm') or 'npm', 'audit', '--audit-level=high'], mobile))
 if args.clean_install:
     checks.append(('Isolated locked dependency install', [sys.executable, '-B', 'scripts/check-clean-install.py', '--node', args.node], root))
-if args.bundles:
+if args.isolated_bundles:
+    checks.append(('Platform bundles (isolated source copy)', [sys.executable, '-B', 'scripts/check-isolated-bundles.py', '--node', args.node], root))
+elif args.bundles:
     checks.append(('Platform bundles', [args.node, 'node_modules/expo/bin/cli', 'export', '--platform', 'all', '--output-dir', '.expo/pipeline-build'], mobile))
 results = []
 check_env = os.environ.copy()

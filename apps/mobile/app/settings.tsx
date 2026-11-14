@@ -86,12 +86,12 @@ export default function Settings() {
   function eraseWorkouts() {
     try {
       deleteAllWorkouts(); setConfirmDelete(false); setDataError('');
-      setDataStatus('All saved workouts and the active draft were deleted. Routines, macros, goals and preferences are unchanged.');
+      setDataStatus('All saved workouts and the active draft were deleted. Manual activity, routines, macros, goals, your profile and preferences remain on this device.');
     } catch { setDataError('Couldn’t delete workouts. Try again.'); }
   }
   return <Page tab="settings" day={day}>
     <Title title="Settings" />
-    <Button label={account.phase === 'signed-in' ? 'Account · Signed in with Apple' : 'Account · Sign in with Apple'} onPress={() => router.navigate('/account')} />
+    {account.phase !== 'unavailable' && <Button label={account.phase === 'signed-in' ? 'Account · Signed in with Apple' : 'Account · Sign in with Apple'} onPress={() => router.navigate('/account')} />}
     <Button label="Your profile" icon="system" onPress={() => router.navigate('/profile')} />
     <Card>
       <View style={styles.cardHeading}><Icon name="sun" color={colors.accent} size={22} /><Heading>Appearance</Heading></View>
@@ -129,7 +129,7 @@ export default function Settings() {
     </Card>
     <Card>
       <Heading>Your workout data</Heading>
-      <Copy>Workouts are saved on this device. Export includes your routines, active draft and completed sessions as versioned JSON; sample health metrics are excluded.</Copy>
+      <Copy>Workouts are saved on this device. Export includes your routines, active draft and completed sessions as versioned JSON. Manual activity, macros, goals and your profile are not included.</Copy>
       <Copy>Export is a separate copy, not automatic backup. Reinstalling the app or losing this device may lose local history. Import is not available yet.</Copy>
       <Button label={exporting ? 'Opening export…' : 'Export workouts'} disabled={exporting || confirmDelete} onPress={() => { void exportData(); }} />
       {confirmDelete ? <>
@@ -145,7 +145,7 @@ export default function Settings() {
     </Card>
     <Card>
       <Heading>Privacy and connections</Heading>
-      <Copy>Account access is managed separately from your local profile. No live health connection is configured; Apple Health and MyFitnessPal readings are illustrative. Workout exports contain personal training records; choose where you save or share them.</Copy>
+      <Copy>Account access is managed separately from your local profile. Health and nutrition services are not connected; daily readings appear only when you enter them. Workout exports contain personal training records; choose where you save or share them.</Copy>
     </Card>
   </Page>;
 }

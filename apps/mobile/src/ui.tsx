@@ -1,6 +1,8 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { AppModal as Modal } from './app-modal';
+import { setDocumentTitle } from './document-title';
 import { SafeAreaView } from './safe-area';
 import type { TextInputInstance, TextInputProps, ViewStyle } from 'react-native';
 import { Icon, type IconName } from './icon';
@@ -65,6 +67,12 @@ export function useLocalData<T>(read: () => T) {
     }
   }, [read]);
   useFocusEffect(refresh);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    window.addEventListener('storage', refresh);
+    window.addEventListener('hypertrophyiq-data-changed', refresh);
+    return () => { window.removeEventListener('storage', refresh); window.removeEventListener('hypertrophyiq-data-changed', refresh); };
+  }, [refresh]);
   return { data, failed, refresh };
 }
 
@@ -149,6 +157,7 @@ export function Page({ children, tab, action, day, onToday }: {
   children: ReactNode; tab?: Destination; action?: PageAction; day?: string; onToday?: () => void;
 }) {
   const colors = usePalette();
+  useFocusEffect(useCallback(() => { if (tab === 'today') setDocumentTitle('Overview'); }, [tab]));
   const router = useRouter();
   const { width, fontScale } = useWindowDimensions();
   const desktop = useDesktopLayout() && Boolean(tab);
@@ -210,7 +219,7 @@ export function Page({ children, tab, action, day, onToday }: {
         )}
       </View>
       </View>
-      <Modal visible={quickEntry} transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={() => setQuickEntry(false)}>
+      <Modal label="Add an entry" visible={quickEntry} transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={() => setQuickEntry(false)}>
         <View style={styles.sheetOverlay}>
           <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="Close add entry" accessibilityRole="button" onPress={() => setQuickEntry(false)} />
           <SafeAreaView edges={['bottom']} style={[styles.sheet, { backgroundColor: colors.card }]}>
@@ -233,8 +242,9 @@ export function Page({ children, tab, action, day, onToday }: {
   );
 }
 
-export function Title({ title, subtitle, eyebrow }: { title: string; subtitle?: string; eyebrow?: string }) {
+export function Title({ title, subtitle, eyebrow, pageTitle = true }: { title: string; subtitle?: string; eyebrow?: string; pageTitle?: boolean }) {
   const colors = usePalette();
+  useFocusEffect(useCallback(() => { if (pageTitle) setDocumentTitle(labelCase(title)); }, [title, pageTitle]));
   return (
     <View style={styles.heading}>
       {eyebrow ? <Text style={[styles.eyebrow, { color: colors.accent }]}>{eyebrow}</Text> : null}

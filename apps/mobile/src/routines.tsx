@@ -7,6 +7,8 @@ import { deleteRoutine, readRoutines, startRoutineWorkout } from './workouts';
 export function Routines({ day, active, unavailable }: { day: string; active: boolean; unavailable: boolean }) {
   const router = useRouter();
   const { data, failed, refresh } = useLocalData(readRoutines);
+  const [page, setPage] = useState(0);
+  const currentPage = Math.min(page, Math.max(0, Math.ceil((data?.length ?? 0) / 12) - 1));
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');
   function start(id: string) {
@@ -33,7 +35,7 @@ export function Routines({ day, active, unavailable }: { day: string; active: bo
     {failed ? <><Copy alert>Your routines couldn’t open. Saved data has been kept.</Copy><Button label="Retry routines" onPress={refresh} /></> :
       !data ? <Copy>Opening routines…</Copy> : data.length === 0 ?
         <Copy>Open a finished workout and choose Save as routine to keep its exercises here.</Copy> :
-        data.map(routine => <Card key={routine.id}>
+        data.slice(currentPage * 12, currentPage * 12 + 12).map(routine => <Card key={routine.id}>
           <Heading preserveCase>{routine.name}</Heading>
           <Copy>{routine.exercises.join(' · ')}</Copy>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -44,5 +46,12 @@ export function Routines({ day, active, unavailable }: { day: string; active: bo
             <Button label="Remove" quiet accessibilityLabel={'Remove routine, ' + routine.name} onPress={() => remove(routine.id)} />
           </View>
         </Card>)}
+    {data && data.length > 12 ? <>
+      <Copy status>Page {currentPage + 1} of {Math.ceil(data.length / 12)}</Copy>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <Button label="Previous routines" disabled={currentPage === 0} onPress={() => setPage(currentPage - 1)} />
+        <Button label="Next routines" disabled={(currentPage + 1) * 12 >= data.length} onPress={() => setPage(currentPage + 1)} />
+      </View>
+    </> : null}
   </View>;
 }

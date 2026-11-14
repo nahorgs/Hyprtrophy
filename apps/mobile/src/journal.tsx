@@ -2,11 +2,10 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { CalendarControl } from './calendar';
-import { sampleGoals, sampleImports } from './imported-metrics';
 import { Title, useLocalData } from './ui';
 import { isPastOrToday } from './workout-model';
 import {
-  activeWorkout, completedWorkouts, localDay, readGoals, readMacros, startWorkout,
+  activeWorkout, completedWorkouts, localDay, readActivity, readGoals, readMacros, startWorkout,
 } from './workouts';
 
 export function useJournalDay() {
@@ -20,18 +19,20 @@ export function useJournalDay() {
 export function useDailyJournal(day: string, includeTraining = false) {
   const read = useCallback(() => ({
     day, active: activeWorkout(), history: includeTraining ? completedWorkouts(day) : [],
-    macros: readMacros(day), goals: readGoals(),
+    macros: readMacros(day), activity: readActivity(day), goals: readGoals(),
   }), [day, includeTraining]);
   const result = useLocalData(read);
-  const stored = result.data;
+  // A failed read is not an absent record. Never substitute examples or relabel
+  // a retained snapshot as fresh data after storage failed.
+  const stored = !result.failed && result.data?.day === day ? result.data : undefined;
   const manual = stored?.day === day ? stored.macros : undefined;
-  const demo = day === localDay() ? sampleImports : undefined;
+  const manualActivity = stored?.activity;
   return {
     ...result,
-    activity: demo?.activity,
-    nutrition: manual ? { ...manual, source: 'Manual entry' } : demo?.nutrition,
-    goals: stored?.goals ?? (demo ? sampleGoals : undefined),
-    exampleGoals: Boolean(demo && stored?.goals === undefined),
+    activity: manualActivity ? { ...manualActivity, source: 'Manual entry' } : undefined,
+    manualActivity,
+    nutrition: manual ? { ...manual, source: 'Manual entry' } : undefined,
+    goals: stored?.goals,
   };
 }
 

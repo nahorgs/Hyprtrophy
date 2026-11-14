@@ -1,0 +1,2 @@
+# Isolated local database used for migration and policy tests. No hosted project is linked.
+project_id = "hypertrophyiq_account_tests"

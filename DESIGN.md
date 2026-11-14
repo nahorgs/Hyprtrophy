@@ -190,6 +190,10 @@ components:
 
 # Design System: HypertrophyIQ
 
+## November 14 release data decision
+
+Only real or manually recorded daily readings and saved targets appear in version one. An empty date shows unknown values and a clear entry path; it never receives the former Apple Health/MyFitnessPal examples or example goals. The sample-provenance instructions preserved in historical sections below are superseded. Accounts are required for version one, but local workout and profile records stay on device unless a separate, tested sync flow is approved. The account row itself must be persisted and read back under owner-only database access. These decisions change data truth and release scope, not the glass composition or maroon identity.
+
 ## Overview
 
 This reference glass system, recorded November 13, 2026, takes precedence over the complete earlier system and historical notes preserved below. The user chose to merge the new design and preserve earlier notes. Their explicit request to follow `glassmorphism layout.jpg` and `home page setting.jpg` supersedes the earlier pure white/black canvas and centered Home composition. See [the direction contract](docs/GLASS-REFERENCE-BRIEF.md).

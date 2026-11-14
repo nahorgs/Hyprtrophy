@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AppModal as Modal } from './app-modal';
 import { SafeAreaView } from './safe-area';
 import { Button, Copy, Heading, usePalette } from './ui';
 import { useReducedMotion } from './motion';
@@ -12,7 +13,7 @@ function PickerSheet({ title, children, onCancel, onClear, onDone, error }: {
 }) {
   const colors = usePalette();
   const reduced = useReducedMotion();
-  return <Modal visible transparent animationType={reduced ? 'none' : 'slide'} onRequestClose={onCancel}>
+  return <Modal label={title} visible transparent animationType={reduced ? 'none' : 'slide'} onRequestClose={onCancel}>
     <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: '#00000088' }}>
       <SafeAreaView edges={['bottom']} style={{ maxHeight: '90%', backgroundColor: colors.background, borderTopWidth: 1, borderColor: colors.edge, width: '100%', maxWidth: 520, alignSelf: 'center' }}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12 }} accessibilityViewIsModal>

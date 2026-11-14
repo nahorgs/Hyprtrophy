@@ -7,8 +7,11 @@ export type UserProfile = {
   heightUnit: 'cm' | 'ft-in'; bodyWeightUnit: 'kg' | 'lb';
 };
 export const defaultProfile: UserProfile = {
-  version: 1, name: 'Rohan', birthDate: '', heightCm: '', weightKg: '', goal: '', experience: '', daysPerWeek: '', equipment: '', considerations: '', heightUnit: 'cm', bodyWeightUnit: 'kg',
+  version: 1, name: typeof __DEV__ !== 'undefined' && __DEV__ ? 'Rohan' : '', birthDate: '', heightCm: '', weightKg: '', goal: '', experience: '', daysPerWeek: '', equipment: '', considerations: '', heightUnit: 'cm', bodyWeightUnit: 'kg',
 };
+export class ProfileValidationFailure extends Error {
+  constructor(message: string, public readonly field?: keyof UserProfile) { super(message); }
+}
 export function validateProfile(input: unknown): UserProfile {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Invalid profile.');
   const p = input as Record<string, unknown>;
@@ -21,22 +24,25 @@ export function validateProfile(input: unknown): UserProfile {
   result.bodyWeightUnit = (p.bodyWeightUnit ?? 'kg') as UserProfile['bodyWeightUnit'];
   for (const [key, limit] of Object.entries(limits)) {
     const value = p[key];
-    if (typeof value !== 'string' || value.length > limit || /[\u0000-\u001f\u007f]/.test(value)) throw new Error('Invalid ' + key + '.');
+    if (typeof value !== 'string' || value.length > limit || /[\u0000-\u001f\u007f]/.test(value)) throw new ProfileValidationFailure('Invalid ' + key + '.', key as keyof UserProfile);
     (result as unknown as Record<string, unknown>)[key] = value.trim();
   }
-  if (!result.name) throw new Error('Enter your name.');
+  if (!result.name) throw new ProfileValidationFailure('Enter your name.', 'name');
   if (result.birthDate) {
-    const date = new Date(result.birthDate + 'T12:00:00');
+    // Birth dates are calendar values, independent of the device's UTC offset.
+    const date = new Date(result.birthDate + 'T12:00:00Z');
+    const now = new Date();
+    const today = [String(now.getFullYear()).padStart(4, '0'), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(result.birthDate) || !Number.isFinite(date.getTime()) ||
-      date.toISOString().slice(0, 10) !== result.birthDate || date > new Date() || result.birthDate < '1900-01-01') throw new Error('Use a valid birth date in YYYY-MM-DD format.');
+      date.toISOString().slice(0, 10) !== result.birthDate || result.birthDate > today || result.birthDate < '1900-01-01') throw new ProfileValidationFailure('Use a valid birth date in YYYY-MM-DD format.', 'birthDate');
   }
   for (const [key, max] of [['heightCm', 300], ['weightKg', 600]] as const) {
     const value = result[key];
-    if (value && (!/^\d+(?:\.\d{1,2})?$/.test(value) || Number(value) <= 0 || Number(value) > max)) throw new Error(key === 'heightCm' ? 'Enter a height above 0 and up to 300 cm.' : 'Enter a weight above 0 and up to 600 kg.');
+    if (value && (!/^\d+(?:\.\d{1,2})?$/.test(value) || Number(value) <= 0 || Number(value) > max)) throw new ProfileValidationFailure(key === 'heightCm' ? 'Enter a height above 0 and up to 300 cm.' : 'Enter a weight above 0 and up to 600 kg.', key);
   }
   if (result.goal && !(trainingGoals as readonly string[]).includes(result.goal)) throw new Error('Choose a listed training goal.');
   if (result.experience && !(experienceLevels as readonly string[]).includes(result.experience)) throw new Error('Choose a listed experience level.');
-  if (result.daysPerWeek && !/^[1-7]$/.test(result.daysPerWeek)) throw new Error('Choose between 1 and 7 training days.');
+  if (result.daysPerWeek && !/^[1-7]$/.test(result.daysPerWeek)) throw new ProfileValidationFailure('Choose between 1 and 7 training days.', 'daysPerWeek');
   return result;
 }
 export function parseProfile(raw: string | null) {
@@ -48,7 +54,7 @@ export function greetingPeriod(hour: number): 'morning' | 'afternoon' | 'evening
 }
 
 export function profileGreeting(name: string, hour = new Date().getHours()) {
-  return 'Good ' + greetingPeriod(hour) + ', ' + name + '!';
+  return 'Good ' + greetingPeriod(hour) + (name.trim() ? ', ' + name.trim() : '') + '!';
 }
 
 export function displayBirthDate(iso: string) { return iso ? iso.split('-').reverse().join('-') : 'DD-MM-YYYY'; }

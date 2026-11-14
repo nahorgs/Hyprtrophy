@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-11-13T22:03:36.237Z",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32"
+  },
+  "probes": {
+    "failedJournalRead": {
+      "failed": true,
+      "nutrition": {
+        "proteinGrams": 118,
+        "carbGrams": 172,
+        "fatGrams": 54,
+        "source": "MyFitnessPal sample"
+      },
+      "goals": {
+        "caloriesConsumed": 2000
+      },
+      "observation": "A failed read still returns example nutrition and goals."
+    },
+    "staleJournalRead": {
+      "failed": true,
+      "nutrition": {
+        "proteinGrams": 50,
+        "source": "Manual entry"
+      },
+      "observation": "A failed refresh retains previous data without marking returned nutrition stale."
+    },
+    "birthDateUTCPlus14": {
+      "accepted": false,
+      "error": "Use a valid birth date in YYYY-MM-DD format.",
+      "localNoonUTC": "1999-12-31T22:00:00.000Z",
+      "timeZone": "Pacific/Kiritimati"
+    },
+    "webHistoryRead": {
+      "workouts": 1000,
+      "sets": 24000,
+      "bytes": 3643591,
+      "combinedActiveAndDailyHistoryReadMs": [
+        321.14,
+        236.93,
+        234.64,
+        262.55,
+        243.81
+      ],
+      "caveat": "Node VM and Map-backed storage; not browser INP or device performance."
+    }
+  }
+}

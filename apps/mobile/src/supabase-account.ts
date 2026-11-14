@@ -5,12 +5,13 @@ import type { AccountPorts } from './account-service';
 function failure(error: unknown): AccountFailure {
   const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
   const name = error && typeof error === 'object' && 'name' in error ? error.name : undefined;
+  if (code === '42501') return new AccountFailure('invalid');
   return new AccountFailure(name === 'AuthSessionMissingError' || (typeof code === 'string' && [
     'refresh_token_not_found', 'refresh_token_already_used', 'session_not_found', 'user_not_found', 'user_banned', 'bad_jwt',
   ].includes(code)) ? 'expired' : 'network');
 }
 
-/** Supabase Auth verifies Apple JWTs. No app database or health-data API is exposed here. */
+/** Supabase Auth verifies Apple JWTs; RLS confines the account row to that identity. */
 export function createSupabaseBackend(config: AccountConfig): AccountPorts['backend'] {
   let client: SupabaseClient | undefined;
   const getClient = () => client ??= createClient(config.url, config.publishableKey, {
@@ -35,6 +36,15 @@ export function createSupabaseBackend(config: AccountConfig): AccountPorts['back
     const user = data.user;
     const subject: unknown = user?.identities?.find(identity => identity.provider === 'apple')?.identity_data?.sub;
     if (!user || user.id !== session.user.id || typeof subject !== 'string') throw new AccountFailure('invalid');
+    // The account is not ready until its own database row can be read back.
+    // Ignoring a duplicate makes retries safe without granting client update access.
+    const { error: insertError } = await getClient().from('account_profiles')
+      .upsert({ user_id: user.id }, { onConflict: 'user_id', ignoreDuplicates: true });
+    if (insertError) throw failure(insertError);
+    const { data: profile, error: readError } = await getClient().from('account_profiles')
+      .select('user_id').eq('user_id', user.id).single();
+    if (readError) throw failure(readError);
+    if (!profile || profile.user_id !== user.id) throw new AccountFailure('invalid');
     return { user: { id: user.id, email: typeof user.email === 'string' ? user.email : undefined }, appleUserId: subject,
       refreshToken: session.refresh_token, expiresAt: session.expires_at ?? 0 };
   }

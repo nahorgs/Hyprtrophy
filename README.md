@@ -16,6 +16,6 @@ Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In anoth
 
 ## Status
 
-This is a development snapshot, not a release. Health imports are illustrative; the research corpus is synthetic. Native-device, signing, accessibility and independent review gates remain open. See docs/PIPELINE-STATUS.md and timestamped validation reports for current results and pending checks; an earlier passing report does not validate later edits. Installed dependencies and generated bundles are excluded, while the lockfile and audit evidence are retained.
+This is a development snapshot, not a release. Daily readings come from manual records; live health and nutrition imports are not connected. Version-one accounts are required but remain disabled until the real backend, deletion and device gates pass. The research corpus is synthetic. Native-device, signing, accessibility and independent review gates remain open. See docs/PIPELINE-STATUS.md and timestamped validation reports for current results and pending checks; an earlier passing report does not validate later edits. Installed dependencies and generated bundles are excluded, while the lockfile and audit evidence are retained.
 
 No live account credentials or personal workout/profile records belong in Git. See UPLOAD-REVIEW.md for exclusions.

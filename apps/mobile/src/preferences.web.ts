@@ -1,4 +1,5 @@
 import { appearanceKey, parseAppearance, type AppearancePreference } from './appearance-model';
+import { assertBrowserWriteAccess } from './browser-write-access';
 import { distanceUnitKey, parseDistanceUnit, validateDistanceUnit, type DistanceUnit } from './distance-model';
 
 export function readAppearance() {
@@ -6,6 +7,7 @@ export function readAppearance() {
 }
 
 export function saveAppearance(value: AppearancePreference) {
+  assertBrowserWriteAccess();
   window.localStorage.setItem(appearanceKey, value);
 }
 
@@ -14,5 +16,6 @@ export function readDistanceUnit(): DistanceUnit {
 }
 
 export function saveDistanceUnit(value: DistanceUnit) {
+  assertBrowserWriteAccess();
   window.localStorage.setItem(distanceUnitKey, validateDistanceUnit(value));
 }

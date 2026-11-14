@@ -1,16 +1,30 @@
 # Starter kit review packet
 
-Status: template awaiting candidate material and a separate reviewer. No scientific or exercise content is approved by this document.
+Status: [starter kit candidate v0.1](content/STARTER-KIT-CANDIDATE-v0.1.md) is prepared for review; the separate reviewer, source-support decisions and exact approved artifact remain pending. No scientific or exercise content is approved by this document, and the candidate is not bundled into the app.
+
+The [source-access notes](content/SOURCE-CHECK-v0.1.md) record the preparer’s abstract/full-text checks and the exact remaining scientific tasks. They do not satisfy the separate reviewer gate.
 
 ## Packet identity
 
-- Candidate version / source revision:
-- Preparer and preparation date:
-- Intended adult audience and equipment setting:
-- Exclusions and scope:
-- Separate reviewer's identity, relevant qualifications and review date:
-- Decision: pending / changes requested / approved / rejected
-- Approved artifact digest and exact version, after review:
+- Candidate version / source revision: `starter-v0.1`; [exact candidate file](content/STARTER-KIT-CANDIDATE-v0.1.md), SHA-256 `80b06ef9bbf5b5b48c13c2f67ccb48533390f5d3670f948367d37db756afd8f4` (UTF-8 file bytes). This is a **candidate digest, not an approval signature**. If the file changes, assign a new candidate version and digest before review.
+- Preparer and preparation date: Codex drafting agent, November 13, 2026. No human content review is implied.
+- Intended adult audience and equipment setting: adults beginning or returning to resistance training in a staffed commercial gym with the listed dumbbells, bench, cable and leg machines.
+- Exclusions and scope: no youth, pregnancy, injury/rehabilitation or individualized medical guidance; no media, auto-generated plan or personal load selection.
+- Separate reviewer's identity, relevant qualifications and review date: **pending**.
+- Decision: **pending**, with no item admitted to the app.
+- Approved artifact digest and exact version, after review: **pending**; must be distinct from the candidate digest above and pinned in the release process.
+
+## Review queue for this exact candidate
+
+The reviewer records a decision and correction for each row, then signs the final version. A blank decision is not approval. The candidate's prose and proposed set/repetition guidance are all within review scope.
+
+| Candidate IDs | Required review | Decision / correction |
+| --- | --- | --- |
+| `gym-v1-goblet-squat`, `gym-v1-leg-press`, `gym-v1-db-rdl`, `gym-v1-ham-curl` | Setup, movement cues, scope and substitution limits | Pending |
+| `gym-v1-calf-raise`, `gym-v1-db-bench`, `gym-v1-db-shoulder-press`, `gym-v1-cable-row` | Setup, movement cues, scope and substitution limits | Pending |
+| `gym-v1-lat-pulldown`, `gym-v1-cable-lateral-raise`, `gym-v1-pushdown`, `gym-v1-db-curl` | Setup, movement cues, scope and substitution limits | Pending |
+| `starter-a-v1`, `starter-b-v1` | Exercise order, equipment, sets/reps/effort, time-band assumptions and substitutions | Pending |
+| `E01`, `E02` | Original full-text claim support, populations/outcomes, contrasting sources, locators, correction status and rights | Pending |
 
 ## Exercise record, repeat for each entry
 

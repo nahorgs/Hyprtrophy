@@ -4,7 +4,7 @@ import { distanceReading } from './distance-model';
 
 export function useDistanceReading(meters?: number) {
   const { data: unit, failed, refresh } = useLocalData(readDistanceUnit);
-  return { ...(failed ? { text: 'Distance unit unavailable', spoken: 'Distance unit unavailable' } : distanceReading(meters, unit)), failed, refresh };
+  return { ...(failed ? { text: 'Distance unit unavailable', spoken: 'Distance unit unavailable' } : distanceReading(meters, unit)), unit, failed, refresh };
 }
 
 export function DistancePreferenceError({ failed, refresh }: { failed: boolean; refresh: () => void }) {

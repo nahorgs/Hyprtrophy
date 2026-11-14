@@ -1,0 +1,33 @@
+{
+  "sourceBytes": 1824605,
+  "deliveryBytes": 156720,
+  "width": 2172,
+  "height": 724,
+  "contrastMethod": "Decoded JPEG RGB pixels; composite 70% image over each action background, then 40% black; compute sRGB relative luminance and minimum white-text contrast over all pixels.",
+  "imageOpacity": 0.7,
+  "blackShadeOpacity": 0.4,
+  "meanAbsoluteChannelError": 0.9850007970181347,
+  "states": [
+    {
+      "base": [
+        128,
+        0,
+        0
+      ],
+      "whiteTextMinimumContrast": 4.957,
+      "requiredForLargeBoldText": 3,
+      "requiredForSmallText": 4.5
+    },
+    {
+      "base": [
+        104,
+        31,
+        48
+      ],
+      "whiteTextMinimumContrast": 4.723,
+      "requiredForLargeBoldText": 3,
+      "requiredForSmallText": 4.5
+    }
+  ],
+  "limitations": "Computed full-image bound for white text at the current 40% black overlay. This covers the small supporting caption and large bold action label under the assumed image opacity and background colors. Rendered contrast and native accessibility remain unverified."
+}

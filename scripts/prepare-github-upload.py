@@ -31,7 +31,9 @@ def write(relative, data):
         raise ValueError('Unsafe archive path')
     if p.suffix.lower() == '.png' and not data.startswith(b'\x89PNG\r\n\x1a\n'):
         raise ValueError('Invalid PNG asset: ' + str(relative))
-    if p.suffix.lower() not in {'.ttf', '.png'}:
+    if p.suffix.lower() in {'.jpg', '.jpeg'} and not data.startswith(b'\xff\xd8\xff'):
+        raise ValueError('Invalid JPEG asset: ' + str(relative))
+    if p.suffix.lower() not in {'.ttf', '.png', '.jpg', '.jpeg'}:
         text = data.decode('utf-8-sig')
         # Redact workstation paths, while retaining technical content and filenames.
         for home in ['<local-user-home>', r'<local-user-home>']:
@@ -58,14 +60,14 @@ if (root / design_tokens).is_file():
 workflow = Path('.github/workflows/validate.yml')
 if (root / workflow).is_file():
     write(workflow, (root / workflow).read_bytes())
-for folder, suffixes in [('docs', {'.md', '.json', '.patch'}), ('scripts', {'.py', '.ps1'}), ('research', {'.py', '.md', '.json', '.sha256'})]:
+for folder, suffixes in [('docs', {'.md', '.json', '.patch'}), ('scripts', {'.py', '.ps1'}), ('research', {'.py', '.md', '.json', '.sha256'}), ('supabase', {'.sql', '.toml'})]:
     for p in sorted((root / folder).rglob('*')):
         if p.is_file() and p.suffix in suffixes and '__pycache__' not in p.parts:
             write(p.relative_to(root), p.read_bytes())
 mobile = root / 'apps/mobile'
 for name in ['package.json', 'package-lock.json', 'app.json', 'eas.json', 'tsconfig.json', 'README.md', '.gitignore', '.env.example']:
     write(Path('apps/mobile') / name, (mobile / name).read_bytes())
-for name in ['metro.config.js', 'metro.config.cjs', 'babel.config.js', 'babel.config.cjs']:
+for name in ['app.config.js', 'metro.config.js', 'metro.config.cjs', 'babel.config.js', 'babel.config.cjs']:
     if (mobile / name).is_file():
         write(Path('apps/mobile') / name, (mobile / name).read_bytes())
 for folder in ['app', 'src', 'scripts']:
@@ -76,6 +78,8 @@ for p in sorted((mobile / 'assets/fonts').iterdir()):
     if p.is_file() and p.suffix in {'.ttf', '.txt'}:
         write(p.relative_to(root), p.read_bytes())
 for p in sorted((mobile / 'assets/images').glob('*.png')):
+    write(p.relative_to(root), p.read_bytes())
+for p in sorted((mobile / 'assets/images').glob('*.jpg')):
     write(p.relative_to(root), p.read_bytes())
 for p in sorted((mobile / 'docs').glob('*.md')):
     write(p.relative_to(root), p.read_bytes())
@@ -135,7 +139,7 @@ Use Node 24. From `apps/mobile`, run `npm ci`, then `npm run live:app`. In anoth
 
 ## Status
 
-This is a development snapshot, not a release. Health imports are illustrative; the research corpus is synthetic. Native-device, signing, accessibility and independent review gates remain open. See docs/PIPELINE-STATUS.md and timestamped validation reports for current results and pending checks; an earlier passing report does not validate later edits. Installed dependencies and generated bundles are excluded, while the lockfile and audit evidence are retained.
+This is a development snapshot, not a release. Daily readings come from manual records; live health and nutrition imports are not connected. Version-one accounts are required but remain disabled until the real backend, deletion and device gates pass. The research corpus is synthetic. Native-device, signing, accessibility and independent review gates remain open. See docs/PIPELINE-STATUS.md and timestamped validation reports for current results and pending checks; an earlier passing report does not validate later edits. Installed dependencies and generated bundles are excluded, while the lockfile and audit evidence are retained.
 
 No live account credentials or personal workout/profile records belong in Git. See UPLOAD-REVIEW.md for exclusions.
 ''')
@@ -143,11 +147,11 @@ write(Path('UPLOAD-REVIEW.md'), b'''# Upload review
 
 Prepared as a separate copy; original working files and user data remain untouched.
 
-Included: app and research source, tests, package lockfile, public font assets/licenses, architecture/security/design/execution documentation, redacted validation reports, and complete Markdown planning documents recovered from the documentation archive.
+Included: app and research source, Supabase migration/policy tests, release config, tests, package lockfile, active generated workout JPEG and retained source PNG, public font assets/licenses, architecture/security/design/execution documentation, redacted validation reports, and complete Markdown planning documents recovered from the documentation archive.
 
-Excluded: node_modules, generated builds, caches, local databases/exports, agent/plugin configuration, screenshot captures, raw prompt history, original Office containers and ZIP, hosting configuration, and the archived legacy website runtime/vendor scripts pending separate review. Markdown planning content is retained. Workstation home paths in included text are redacted. The intentionally named Rohan starter profile and synthetic test fixtures remain; browser/native profile values are not copied.
+Excluded: node_modules, generated builds, caches, local databases/exports, agent/plugin configuration, screenshot captures, raw prompt history, original Office containers and ZIP, hosting configuration, and the archived legacy website runtime/vendor scripts pending separate review. Markdown planning content is retained. Workstation home paths in included text are redacted. Development's named starter profile and synthetic test fixtures remain in source; production first run has a blank name, and browser/native profile values are not copied.
 
-Checks: credential-pattern and personal-email scans of candidate text, path containment for archive entries, staged file manifest, and review of app source/configuration. These limited checks do not prove the absence of every secret or vulnerability. Known dependency advisories are retained as release blockers rather than hidden.
+Checks: credential-pattern and personal-email scans of candidate text, path containment for archive entries, staged file manifest, and review of app source/configuration. These limited checks do not prove the absence of every secret or vulnerability. Use the timestamped live dependency audit for current advisory status.
 
 Target: private nahorgs/HypertrophyIQ; repository creation and push require verified access to that account. No deployment or signing is requested.
 ''')

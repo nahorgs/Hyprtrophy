@@ -4,7 +4,7 @@ import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
-roots = [root / 'apps/mobile/app', root / 'apps/mobile/src', root / 'apps/mobile/scripts', root / 'research', root / 'scripts', root / '.github']
+roots = [root / 'apps/mobile/app', root / 'apps/mobile/src', root / 'apps/mobile/scripts', root / 'research', root / 'scripts', root / '.github', root / 'supabase']
 patterns = [
     re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'),
     re.compile(r'\bAKIA[A-Z0-9]{16}\b'),
@@ -15,8 +15,8 @@ patterns = [
 ]
 findings = []
 files = [p for directory in roots for p in directory.rglob('*')
-         if p.is_file() and p.suffix in {'.ts', '.tsx', '.cjs', '.js', '.py', '.ps1', '.cmd', '.json', '.yml', '.yaml'} and '__pycache__' not in p.parts]
-files += [root / 'apps/mobile' / name for name in ['app.json', 'eas.json', 'package.json']]
+         if p.is_file() and p.suffix in {'.ts', '.tsx', '.cjs', '.js', '.py', '.ps1', '.cmd', '.json', '.yml', '.yaml', '.sql'} and '__pycache__' not in p.parts]
+files += [root / 'apps/mobile' / name for name in ['app.json', 'app.config.js', 'eas.json', 'package.json']]
 launcher = root / 'Launch HypertrophyIQ.cmd'
 if launcher.is_file():
     files.append(launcher)

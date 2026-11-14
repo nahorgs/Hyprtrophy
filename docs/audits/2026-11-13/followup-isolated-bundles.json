@@ -1,0 +1,500 @@
+{
+  "checked_at": "2026-11-14T04:39:30.760453+00:00",
+  "passed": true,
+  "live_dependencies_modified": false,
+  "release_approved": false,
+  "checks": [
+    {
+      "name": "Exact source copy",
+      "passed": true
+    },
+    {
+      "name": "Isolated locked install",
+      "passed": true,
+      "output": "\nadded 588 packages in 2m\n"
+    },
+    {
+      "name": "Isolated web/iOS/Android exports",
+      "passed": true,
+      "output": "Starting Metro Bundler\n\n| (node:43004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:43004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\nWeb Bundled 4687ms node_modules\\expo-router\\entry.js (901 modules)\nAndroid Bundled 14235ms node_modules\\expo-router\\entry.js (1036 modules)\niOS Bundled 26906ms node_modules\\expo-router\\entry.js (1621 modules)\n\n\u203a Assets (60):\nassets\\images\\workout-background.6d30477b064edbca9bfc8e0db8024abc.jpg (157KB)\nassets\\images\\workout-background.jpg (157KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.74f9bb7405caec741a24db735b2c5733.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.b68921520b1d885dd7f854427cde3e82.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.7a6c1a2c6196d4d0e617b57adb997b3b.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\material-symbols\\400Regular\\MaterialSymbols_400Regular.ttf (974KB)\nnode_modules\\expo-router\\assets\\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_down.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_right.xml (307B)\nnode_modules\\expo-router\\assets\\checkmark.xml (312B)\nnode_modules\\expo-router\\assets\\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)\nnode_modules\\expo-router\\assets\\error.png (469B)\nnode_modules\\expo-router\\assets\\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)\nnode_modules\\expo-router\\assets\\file.png (138B)\nnode_modules\\expo-router\\assets\\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)\nnode_modules\\expo-router\\assets\\forward.png (188B)\nnode_modules\\expo-router\\assets\\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)\nnode_modules\\expo-router\\assets\\pkg.png (364B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.png (8 variations | 359B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.png (7 variations | 592B)\nnode_modules\\expo-router\\assets\\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)\nnode_modules\\expo-router\\assets\\sitemap.png (465B)\nnode_modules\\expo-router\\assets\\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)\nnode_modules\\expo-router\\assets\\unmatched.png (4.8KB)\n\n\u203a web bundles (13):\n_expo/static/js/web/__common-0b1eab48e20897b600dd45346a27b60b.js (173KB)\n_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js (9.9KB)\n_expo/static/js/web/_layout-5dda0431b897eccb69de1c2e789f1695.js (29KB)\n_expo/static/js/web/account-d564d5db165d34952edaae3754912c02.js (3.1KB)\n_expo/static/js/web/activity-8f91654b77f265b23ab53950be48ccd7.js (1.1KB)\n_expo/static/js/web/entry-0f7ae465ab91e994afd3cfdbd7154520.js (1.1MB)\n_expo/static/js/web/history-a6a0331b2861762f0693ed8301ee0bee.js (17KB)\n_expo/static/js/web/index-6ed183866ce139c4da65375399c0e8d4.js (16KB)\n_expo/static/js/web/nutrition-132b14cc0bb5c3ac7a94b11981402cef.js (1.5KB)\n_expo/static/js/web/profile-ad0a10b3940085d838ec43799bcbc731.js (11KB)\n_expo/static/js/web/routine-70ea32c274f0632bf4a7acfd15072ea7.js (6.6KB)\n_expo/static/js/web/settings-346f83076d8603f58ce460d474bea4e3.js (8KB)\n_expo/static/js/web/workout-24f01ccbb42d98bbc5c94044eeecfef8.js (13KB)\n\n\u203a android bundles (1):\n_expo/static/js/android/entry-b0e99838207c2808048854ecb2f209a8.hbc (3.5MB)\n\n\u203a ios bundles (1):\n_expo/static/js/ios/entry-e7b1e6bdd9dfa36c55f23fb77e35eed1.hbc (4.2MB)\n\n\u203a Files (2):\nindex.html (1.4KB)\nmetadata.json (4KB)\n\nExported: dist\n"
+    },
+    {
+      "name": "Live source unchanged during build",
+      "passed": true
+    }
+  ],
+  "source_files": [
+    {
+      "path": "app/+native-intent.tsx",
+      "sha256": "5ac3bef92b0ede196e3e65547e2d01f348c66c9a84256c9180dd860e19c178be"
+    },
+    {
+      "path": "app/account.tsx",
+      "sha256": "60e1f6e00d89958f9b1f4da010fb4eb88d34bd251e404d81647ca730da8079ac"
+    },
+    {
+      "path": "app/activity.tsx",
+      "sha256": "0bb28ee76a09b92ee48e3174b7b5c4236bd925582c555ed94c71d0bea9ddac2f"
+    },
+    {
+      "path": "app/history.tsx",
+      "sha256": "ef943c05d3a5c1aef4579c118074729d0ca9400d17fd4bc4267816a3783f5937"
+    },
+    {
+      "path": "app/index.tsx",
+      "sha256": "b169801b79cb8c38ce0cd41160051a5819e507c7e286682258b641cb42fd0cb5"
+    },
+    {
+      "path": "app/nutrition.tsx",
+      "sha256": "19ea92e14ac9c039be9bd0d13cafcb9aba7e412c826c66ddfde47a883ed1c068"
+    },
+    {
+      "path": "app/profile.tsx",
+      "sha256": "68226d73a94591ebcd3cc95d04e246ddae9a512be8ca702b96c0f1962e969ad5"
+    },
+    {
+      "path": "app/routine.tsx",
+      "sha256": "50c5a65e823cad93d830e9a43c56d8ff12938d3115c83ea9de1627f5edb3c7b6"
+    },
+    {
+      "path": "app/settings.tsx",
+      "sha256": "c178a92771039210fc9ca6e8d3f5531dd7b7d939c0872ec327f08c510e248f2f"
+    },
+    {
+      "path": "app/workout.tsx",
+      "sha256": "136a1472a12e8cdd48e33a67e9a70174b237f638cd1c4cc384bf6a0e3bcfbf96"
+    },
+    {
+      "path": "app/_layout.tsx",
+      "sha256": "fa52fa05a5f849265a11ca5c6ca4a4184562662accc06fd59a969f5ab5864456"
+    },
+    {
+      "path": "src/account-model.ts",
+      "sha256": "9fdacca28352fd631f6f41058b2cb0a3698fa71a84d534d283bb1aa343062ecc"
+    },
+    {
+      "path": "src/account-platform.ios.ts",
+      "sha256": "f0480c55df4f041c182b5e3bbf8b73baf100901112d48f2d9928899dbe6ef89e"
+    },
+    {
+      "path": "src/account-platform.ts",
+      "sha256": "e577a37ac7a25b82c06a5dec480c8955f6d8ea746fbc5d5aeb03a1e388569720"
+    },
+    {
+      "path": "src/account-provider.tsx",
+      "sha256": "c1992a06731d046c2f4ab0755638024becf07d0a3ca179de238e3e31ed6172b7"
+    },
+    {
+      "path": "src/account-service.ts",
+      "sha256": "a8bc5e473316bb6825c57c0427d922765f5d79a4a54f55b35413a9459e4daa55"
+    },
+    {
+      "path": "src/ambient-surface.tsx",
+      "sha256": "363b9001c9f0ad741ac2ff7320ecfe69a7458b2a6bd825f25f8bf3b7ca3f2bbe"
+    },
+    {
+      "path": "src/app-modal.tsx",
+      "sha256": "cdb82fa47c8fb9c947b0825e2ef8b9e2258894c1b88c529ba5f28b62e5be3d45"
+    },
+    {
+      "path": "src/app-modal.web.tsx",
+      "sha256": "458a7ff89ff4e41b5b6c306830799c0d8026ff63487dd6162e436663f9192b33"
+    },
+    {
+      "path": "src/appearance-model.ts",
+      "sha256": "f0e72b09bb5b755dfe33d4072266f4885f1a7dbe26995dacde1db2d9a56feeba"
+    },
+    {
+      "path": "src/apple-account-button.ios.tsx",
+      "sha256": "14180097f2056958907f8297856c78982434735e8f4092dba30a6fe254f25b27"
+    },
+    {
+      "path": "src/apple-account-button.tsx",
+      "sha256": "5a68c85d5d94052f315e9581681ca8cd5d79cc4ec40e2f812546b82dc6a85b1e"
+    },
+    {
+      "path": "src/browser-write-access.ts",
+      "sha256": "bd5a85821835b0aadaf19a28c301e510762a9cfbd3dd11b542267eb9cac6a858"
+    },
+    {
+      "path": "src/browser-write-access.web.ts",
+      "sha256": "113ce35f627cace645133be9107392314541512e96fcce2e7138301f2b859778"
+    },
+    {
+      "path": "src/calendar.tsx",
+      "sha256": "9fc91ea96cd3f54fdb7afdff544ec4cb25222f10fd6b64481fc29e7562b19df4"
+    },
+    {
+      "path": "src/daily-overview.tsx",
+      "sha256": "d456fe7df6810e5c26bb42e42e2fe033097b4cd2b639cba653db4e7a15da822f"
+    },
+    {
+      "path": "src/data-validation.ts",
+      "sha256": "92c520d2f58c46faf272d5c0afbf15466b4ffd29dcc0a6cbbe0a577a20fc928f"
+    },
+    {
+      "path": "src/distance-model.ts",
+      "sha256": "49009f104d4f1ffaf4cab8c5adc4ea9351559b9664a1ecc5ce9dc93ee9f4b183"
+    },
+    {
+      "path": "src/distance.tsx",
+      "sha256": "62069eb99b6ec72fcaff2ddd8776b235b047c9fa1958db0f5681cb48d562d8c6"
+    },
+    {
+      "path": "src/document-title.ts",
+      "sha256": "bb95040a3bdb958a4f223abade11b8acbc09b4b8defa9bc95eacb4817060d08e"
+    },
+    {
+      "path": "src/document-title.web.ts",
+      "sha256": "d6a2c9a4241f3821ce5f737c87a85fa46ec91487a368d7f1c958449f013153f8"
+    },
+    {
+      "path": "src/exercise-history.tsx",
+      "sha256": "b7451a1f2449231b8b9b063cb55c2e49d3d3eeff8d4744599df69f824e2ac79f"
+    },
+    {
+      "path": "src/exercise-progress-model.ts",
+      "sha256": "3a9afeb4cf2c56ea1957d083e3c93cc3b902377257e86f132c0a55ef9d71f8dd"
+    },
+    {
+      "path": "src/exercise-progress.tsx",
+      "sha256": "911d966c7a825acd8fde1b913bdf52802add2679408ec2f2192ffaeaec42521d"
+    },
+    {
+      "path": "src/glass.tsx",
+      "sha256": "179b3911618da7546fd5a26eb67ac82b1e647bca9be9e3135f63aaabd7e3bc20"
+    },
+    {
+      "path": "src/goal-progress.tsx",
+      "sha256": "a118138db2e30a4688e22608200d78d8f8f870c4e8fd547719680033be283bd1"
+    },
+    {
+      "path": "src/greeting-symbol.tsx",
+      "sha256": "7373272ac35b53c01c02608afe8f83859d0a923b189354a062ec322469bd3ed3"
+    },
+    {
+      "path": "src/health-model.ts",
+      "sha256": "a4ba823c92620c17b769bcc73a0be00722887d44453513ad7abed3911a3bb503"
+    },
+    {
+      "path": "src/history-model.ts",
+      "sha256": "c025318d0e2fe1361f9d35d093bfb6ff572f1df394ee11203f122303c2ed66b4"
+    },
+    {
+      "path": "src/icon.tsx",
+      "sha256": "d1bf29720cd3533ae49c28e04e533d09a375eda06d36617d38a0fed07f202190"
+    },
+    {
+      "path": "src/icon.web.tsx",
+      "sha256": "50b5f178be8b12751cfe4fa6e93d8ef87ad8d1fadb4f8fdecd8b53770661020b"
+    },
+    {
+      "path": "src/imported-metrics.tsx",
+      "sha256": "c3a306c785332b62e29793e5ea4eb3f9b991598a052f6f09eb02ec15c8fb2612"
+    },
+    {
+      "path": "src/journal.tsx",
+      "sha256": "e45214d08091cb672c07d90569f3832d827f39fdb2487733d7c18ca587045433"
+    },
+    {
+      "path": "src/label-case.ts",
+      "sha256": "7e2d672f4d07e66665806269487c12c054c82eb15364ccd15003d5d01f60dd7d"
+    },
+    {
+      "path": "src/metric-visuals.tsx",
+      "sha256": "29c6ad4deb78a6c356092849b179f5a038dc1d4c2815a3a8ec6776db831696bf"
+    },
+    {
+      "path": "src/motion.tsx",
+      "sha256": "7246640bd68ad449235bef33d05b507d41b53e52f345e8b364658ea5c127431b"
+    },
+    {
+      "path": "src/navigation-input.ts",
+      "sha256": "a1160f068db4f63cb9cef10fd726cdc2fd0e9b74f69429504c845f2d5daec25f"
+    },
+    {
+      "path": "src/nutrient-icons.ts",
+      "sha256": "12acf865d41883176da17e828ebf4e7b01261e47b55a55a46eedab600bead8b4"
+    },
+    {
+      "path": "src/preferences.ts",
+      "sha256": "b4dfdafb360c8692e1776f2f18539427662fc0d4253255626746422395c23b87"
+    },
+    {
+      "path": "src/preferences.web.ts",
+      "sha256": "c12e27f2f0c4c43e478f9cb2a86a76d0ad65a190bb28685678e1112e3c5ca963"
+    },
+    {
+      "path": "src/previous-exercise.tsx",
+      "sha256": "26e85b1ea98cc3b36534350a9bab6128049543fcb9a52c7d8bc682561b6fdbac"
+    },
+    {
+      "path": "src/profile-date-wheel.ios.tsx",
+      "sha256": "9c2496c077ad9b823f2a8a98d8226b011667b24e08524f0cea9c667becc7c375"
+    },
+    {
+      "path": "src/profile-date-wheel.tsx",
+      "sha256": "b0cf634b91e23d8bb9bf88c8627aa978d6b936b9c1ab4af9f2ac76587c18a8fe"
+    },
+    {
+      "path": "src/profile-measurements.tsx",
+      "sha256": "14b520043dca4d21363a0145ee8f85667353cabe8ce55d437e73d8e4b19a8309"
+    },
+    {
+      "path": "src/profile-model.ts",
+      "sha256": "d410abadbeef9b2d1c065797a1185ee9dd4ff3f576c0d0e2490a6fd0670878d8"
+    },
+    {
+      "path": "src/profile-wheel.ios.tsx",
+      "sha256": "934d1ff9cb0bc1a68e736c79cb9cebbb89ce9f6d5fe336b7c9b0f12b5a4fb80c"
+    },
+    {
+      "path": "src/profile-wheel.tsx",
+      "sha256": "a5297868bded234e9f3b2bac375a91a95f437488eaa65bc6bb0fecc2aadab72c"
+    },
+    {
+      "path": "src/profile-wheel.web.tsx",
+      "sha256": "4174f517d511a03dd71328dbdcb46a669a8701e99b42a5e02934f3314ffa669b"
+    },
+    {
+      "path": "src/profile.ts",
+      "sha256": "93e42eb745b43798eb71bc107299b2224b6048027166b9f38e20309ada630dde"
+    },
+    {
+      "path": "src/profile.web.ts",
+      "sha256": "4a64245fe903cf32c984536c3bbd07a8822295f3d972801b982394abc66dc31d"
+    },
+    {
+      "path": "src/routine-edit-model.ts",
+      "sha256": "ca47a7ecd108d3e90e9640a70ee21e6f2d764ae629116ca79b412baa7f9b9808"
+    },
+    {
+      "path": "src/routine-editor.tsx",
+      "sha256": "7976a8b33944fc3e5a59a5f529cac13c16570764c345e113dc067b30f067eade"
+    },
+    {
+      "path": "src/routines.tsx",
+      "sha256": "4d00fa3051a7a7068246a2dcceb021c0ddfcacf0ce75d6036bca9fd26602a1d2"
+    },
+    {
+      "path": "src/safe-area-model.ts",
+      "sha256": "6b8d6be3a5958a99d43d4eaeb8611836e3c4a1df21761e71eb85f6a761e0b289"
+    },
+    {
+      "path": "src/safe-area.ts",
+      "sha256": "f1a4e451f9a63b5eb87b4e5ad7eb15f22ead79d068df192f7efa1a585dd51716"
+    },
+    {
+      "path": "src/safe-area.web.tsx",
+      "sha256": "e8334fb01eba8e1f6ac6019af23641f32e819f3ef8b524f06e761012a0bc6ba1"
+    },
+    {
+      "path": "src/scroll-cascade-model.ts",
+      "sha256": "93c160e5720c58ca91a7b543c9904fcb6d0b854912bc0899726665fa56af0aa3"
+    },
+    {
+      "path": "src/scroll-cascade.tsx",
+      "sha256": "2cab1332a397735176343ee8c52292f374b172e0323cb8f3b603ebdd62f45e75"
+    },
+    {
+      "path": "src/supabase-account.ts",
+      "sha256": "dd5a0ab3a84a7d3272b7a1d435642df2f67ec8fdcd97a3fa1ffe272d98b7fe8a"
+    },
+    {
+      "path": "src/theme.tsx",
+      "sha256": "f528c5fbbd4e1efbba2f7f90222c42565ca3a1c311ae68ea83d2a7189452d55d"
+    },
+    {
+      "path": "src/ui.tsx",
+      "sha256": "ccad5f44789f21d15c6145d6ecb2fbe37d386877ee286f2c94da68262760051b"
+    },
+    {
+      "path": "src/unsaved-changes.ts",
+      "sha256": "04f36b208b5693c32d9ba7166904e65d7a76ddb2b3f80df0180c3c3e9d1bbc6f"
+    },
+    {
+      "path": "src/workout-model.ts",
+      "sha256": "dafbf1f54736bc0563e85d8243fc8d1a1748aa901f2bf42fec212664991eb3b4"
+    },
+    {
+      "path": "src/workout-sharing.ts",
+      "sha256": "662db5ad824ebd7d3d9dbc3c348be3091e844e95eaf08174e5f14a9af0e8c6a9"
+    },
+    {
+      "path": "src/workout-sharing.web.ts",
+      "sha256": "cd8d4c307d0591f903d143f9ff588f4f9def6ae5ade68081be2194885f135823"
+    },
+    {
+      "path": "src/workouts.ts",
+      "sha256": "b143feb9ceafb5bfde3fcdacbc945a84025a65ed1f6ebef26ee8e75e64fdd357"
+    },
+    {
+      "path": "src/workouts.web.ts",
+      "sha256": "f5e4227f93061d76ce44dfa9ddfeae8192eae53880eb9bd198996d36e5db6022"
+    },
+    {
+      "path": "assets/fonts/Fraunces-LICENSE.txt",
+      "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+    },
+    {
+      "path": "assets/fonts/Fraunces.ttf",
+      "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb"
+    },
+    {
+      "path": "assets/fonts/FrauncesDisplay.ttf",
+      "sha256": "603ee240267ace0577239861297f84f627e5d87525e2ea1f52d52e824868949a"
+    },
+    {
+      "path": "assets/fonts/Inter-LICENSE.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "assets/fonts/InterBold.ttf",
+      "sha256": "aee9848c7f98159786e3dd5349b8afc17847e27e2578ae96766998e3a87cf898"
+    },
+    {
+      "path": "assets/fonts/InterRegular.ttf",
+      "sha256": "4ec86ac27573916c88f70db4e5eeaf19f45ed1fef8e41d9e2f2cd6239ea4a97c"
+    },
+    {
+      "path": "assets/fonts/InterSemiBold.ttf",
+      "sha256": "f7b1218495f51816ba1beb65a6fa98faf7f72fd67183b4f9e3915d362f35bdbf"
+    },
+    {
+      "path": "assets/fonts/Manrope-LICENSE.txt",
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "assets/fonts/Manrope.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    {
+      "path": "assets/fonts/ManropeBold.ttf",
+      "sha256": "8de1feb73165b95e5824166e8aa267f8f2d6298eabdf2ca541253b4a1b6e2985"
+    },
+    {
+      "path": "assets/fonts/ManropeRegular.ttf",
+      "sha256": "a443d8f9817da844fc9d718b91e79ee0a2032a81a42abdfb705442547c918b4e"
+    },
+    {
+      "path": "assets/fonts/ManropeSemiBold.ttf",
+      "sha256": "f4203750f06a20c46eff8c38bb5f8be51e75b4ade988687696054076c84dcb4d"
+    },
+    {
+      "path": "assets/images/workout-background.jpg",
+      "sha256": "bd3577a07b393f8efb72336ea5e1c2549d45aeef8f225ffaa79acf55645b36f2"
+    },
+    {
+      "path": "assets/images/workout-background.png",
+      "sha256": "8d63c0f3b9c60e0d8d04e884df50e009bf2d0523b6bc4fe8637126d61f6d64aa"
+    },
+    {
+      "path": "scripts/check-account-backend.cjs",
+      "sha256": "939fb528849a472f49705e1128d842bd16f58bd63e6b11fdef83a5f78f100024"
+    },
+    {
+      "path": "scripts/check-account.cjs",
+      "sha256": "6705a20fb6689ab2aaf23c0b1d0c57f72780ae78d636c3473087b2b654471e06"
+    },
+    {
+      "path": "scripts/check-audit-fixes.cjs",
+      "sha256": "47f1d6c05776e310d7ebd5737097937aca5346c09a77ea14a8391652cbf775cf"
+    },
+    {
+      "path": "scripts/check-dashboard-refinement.cjs",
+      "sha256": "9acff2a69bb5a4f042b61fc3777c39cdea3be17b3a433fccd823b3bebd5b2ab0"
+    },
+    {
+      "path": "scripts/check-data.cjs",
+      "sha256": "c36062fc7d48aa5b4b1d67111a0ba5fe70fb21ffd086dbfb4c28370ee7a72a67"
+    },
+    {
+      "path": "scripts/check-dependency-compatibility.cjs",
+      "sha256": "d707f5e001efccb1c6aed4b4d08c3c044d94dbe0f8f3a32bd0252a8f782ec75e"
+    },
+    {
+      "path": "scripts/check-distance.cjs",
+      "sha256": "5005853180a50cd3d5a162cdcb9b5692a5a813e6a07433ac28faee560db28aa5"
+    },
+    {
+      "path": "scripts/check-exercise-history.cjs",
+      "sha256": "0febfbfcf236aee8919b828b02cc51fad4fd2d9e299eef058f18a11a23a23e0c"
+    },
+    {
+      "path": "scripts/check-exercise-progress-ui.cjs",
+      "sha256": "16be00351119f707f5aeb6113cf78f78cb402fc3d80279d796cc1dc08d54114e"
+    },
+    {
+      "path": "scripts/check-exercise-progress.cjs",
+      "sha256": "b8b20e7d5bb52523c302c36da5e001fca3d19c196a89cea454b2eaa5164b83c4"
+    },
+    {
+      "path": "scripts/check-migrations.cjs",
+      "sha256": "be010f8a31edaf19b853fd808b83be2f28c25caf4741ed0d5782404756826598"
+    },
+    {
+      "path": "scripts/check-navigation.cjs",
+      "sha256": "0d15ea58ddcebd757f6e3347851f72ed8a2e6c0e9385779554eeaf4c8c5bd5a0"
+    },
+    {
+      "path": "scripts/check-profile.cjs",
+      "sha256": "c7aa83efd9dbca9e6043dd713feae3b8fe9d12b5cc713ca6df0567e24d77107f"
+    },
+    {
+      "path": "scripts/check-routine-editing.cjs",
+      "sha256": "d32c94f95e1e10e30cd0aa0bbbf6fa480c2c8249e2ff4f7ff2406d1481eb6d2b"
+    },
+    {
+      "path": "scripts/check-routine-editor.cjs",
+      "sha256": "9c9c6927cece95972da17aa6f5344344e61a7da78b343213ce699250cd124e53"
+    },
+    {
+      "path": "scripts/check-routines.cjs",
+      "sha256": "1911208e56a3f14e924839a9745e87a014b05b0b5bea85e1ecfaab8653222ea3"
+    },
+    {
+      "path": "scripts/check-sdk-compatibility.cjs",
+      "sha256": "911b5c01e97ea1934417a99defada0aaf25be1f428212d0437855cbdadae9138"
+    },
+    {
+      "path": "scripts/check-workout-editor.cjs",
+      "sha256": "5b6e464a1601a965a12d62a52e11822ccf2aa6d3977b1919c405cc11c67f3fb9"
+    },
+    {
+      "path": "scripts/check-workout-sharing.cjs",
+      "sha256": "0bae239961aa9dbe5dea7129d7ad85e9a158f19a9f61c0870d06b5bae5d198fd"
+    },
+    {
+      "path": "scripts/mobile-viewer.cjs",
+      "sha256": "aaa5b4a05d01790d9e4f3a58787d06aa8754110e0f20ae1c754e50caad9929b7"
+    },
+    {
+      "path": "scripts/navigation-harness.cjs",
+      "sha256": "3a6183c47b9fbb9bf8900480a30186816fa5bbed005ffb15911247988a16a8d8"
+    },
+    {
+      "path": "scripts/preview.cjs",
+      "sha256": "8340b404e8a377c4024d0c9daffa8ae0da1e400335ddee2995647056bd82442d"
+    },
+    {
+      "path": "package.json",
+      "sha256": "0c809ef337268444d76310639bd0b0fdcf32729ccc796e128dd9a7aef2650126"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "7a1a55c0db7bc77da0775f28796bac9915f96ad9221faf9c110dc8e8d8352bc6"
+    },
+    {
+      "path": "app.json",
+      "sha256": "74b76288c7f668840972eb8403baaf0a682e6352c74343f2583dfc5bd1608739"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "2867bd877564d0fe0d01b9905f8b19b670c90b6bc66d9b4c4540d41293fccfb7"
+    },
+    {
+      "path": "metro.config.js",
+      "sha256": "7940f225ca36da17a055925d7629bc9cf2bd2927454a2632eec30dfea46f7854"
+    }
+  ]
+}

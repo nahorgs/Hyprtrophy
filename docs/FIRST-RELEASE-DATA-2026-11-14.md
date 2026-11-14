@@ -1,0 +1,10 @@
+# First-release data policy — November 14, 2026
+
+The product owner selected **accounts in version one** and **real or manually recorded daily readings only**. This document records the resulting code path and acceptance boundary.
+
+- `useDailyJournal` now returns only saved manual activity, saved manual macros and saved goals. Unsaved dates, including today, do not gain example Apple Health/MyFitnessPal values or targets. Failed reads remain failures rather than empty or sample-filled states. Existing local records are unchanged.
+- Overview, Activity and Nutrition use the same journal result. The manual activity editor and Settings no longer describe an illustrative replacement. Source details identify a saved manual entry or explain an empty date. Real provider imports are still absent and must pass their own consent/security gates before any measured-source claim.
+- Development keeps the requested `Rohan` starter name. A production first run has a blank name and generic greeting; saved profile names are parsed unchanged. The production profile form asks for a name before saving. A byte scan of the current exported web/iOS/Android script files found no `Rohan`, `Apple Health sample`, `MyFitnessPal sample` or former `6842` step example. This is a narrow artifact check, not a rendered or installed-device test.
+- The [account-row preparation](ACCOUNT-ROW-PIPELINE-2026-11-14.md) adds an owner-scoped database migration and requires write/read before the client reports sign-in. It is not deployed or enabled. The final `release` configuration guard rejects a build without account setup and real app identity; internal `testflight` builds remain available for earlier milestones.
+
+The full Windows pipeline passed **27/27 checks** at **2026-11-14 18:29:00 UTC**, with zero dependency advisories and exact hashes for 77 isolated export files. [Machine report](local-validation.json) retains `release_approved: false`. Native empty/manual/failure and production first-run acceptance, real database policy tests, account deletion and Apple revocation remain open.

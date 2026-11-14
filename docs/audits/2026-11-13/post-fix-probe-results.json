@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-14T02:02:25.272Z",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32"
+  },
+  "probes": {
+    "failedJournalRead": {
+      "failed": true,
+      "observation": "Post-fix observation: failed reads return no nutrition or goals."
+    },
+    "staleJournalRead": {
+      "failed": true,
+      "observation": "Post-fix observation: retained snapshots are suppressed after a failed refresh."
+    },
+    "birthDateUTCPlus14": {
+      "accepted": true
+    },
+    "webHistoryRead": {
+      "workouts": 1000,
+      "sets": 24000,
+      "bytes": 3643591,
+      "combinedActiveAndDailyHistoryReadMs": [
+        166.53,
+        0.35,
+        0.21,
+        0.16,
+        0.12
+      ],
+      "caveat": "Node VM and Map-backed storage; not browser INP or device performance."
+    }
+  }
+}

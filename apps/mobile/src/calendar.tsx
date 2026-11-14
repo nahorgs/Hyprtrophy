@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
+import { AppModal as Modal } from './app-modal';
 import { SafeAreaView } from './safe-area';
 import { Button, Title, maroon, usePalette } from './ui';
 import { dayDate, displayDay, localDay } from './workout-model';
@@ -98,12 +99,12 @@ export function CalendarControl({ day, onSelect, title = 'Tracking date', center
           setOpen(true);
         }} />}
       </View>
-      <Modal visible={open} transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={() => setOpen(false)}>
+      <Modal label="Choose a date" visible={open} transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={() => setOpen(false)}>
         <SafeAreaView style={styles.overlay}>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.center, compact && styles.compactCenter]}>
             <View accessibilityViewIsModal style={[styles.dialog, compact && styles.compactDialog,
               { backgroundColor: colors.card, borderColor: colors.line }]}>
-              <Title title="Choose a date" subtitle="Log or review today and past days." />
+              <Title title="Choose a date" pageTitle={false} subtitle="Log or review today and past days." />
               <View style={styles.monthHeader}>
                 <Button label="‹" accessibilityLabel="Previous month" quiet onPress={() => move(-1)} />
                 <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={[styles.month, { color: colors.text }]}>

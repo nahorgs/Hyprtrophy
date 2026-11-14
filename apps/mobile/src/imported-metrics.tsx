@@ -1,13 +1,15 @@
 import { createRef, useEffect, useRef, useState, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type TextInputInstance } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type TextInputInstance } from 'react-native';
+import { AppModal as Modal } from './app-modal';
 import { GlassSheen, useGlass } from './glass';
-import type { DailyGoals, MacroTotals } from './health-model';
+import type { DailyGoals, MacroTotals, ManualActivity } from './health-model';
 import { calorieGoalProgress, caloriesFromMacros } from './health-model';
 import { Icon, type IconName } from './icon';
 import { Button, Card, Copy, Field, Heading, IconBadge, usePalette, type Tone } from './ui';
 import { useReducedMotion } from './motion';
 import { GoalProgress } from './goal-progress';
 import { DistancePreferenceError, useDistanceReading } from './distance';
+import { metersPerMile, type DistanceUnit } from './distance-model';
 import { labelCase } from './label-case';
 import { Cascade } from './scroll-cascade';
 import { GoalRing } from './metric-visuals';
@@ -21,20 +23,7 @@ export type ImportedDailyMetrics = {
   nutrition?: MacroTotals & { source?: string };
 };
 
-export const sampleImports: ImportedDailyMetrics = {
-  activity: {
-    steps: 6842, distanceMeters: 4930, activeCalories: 318, workoutMinutes: 65, source: 'Apple Health sample',
-    stepsByInterval: [90, 20, 30, 240, 725, 880, 640, 810, 1040, 920, 952, 495],
-    caloriesByInterval: [4, 1, 2, 12, 27, 35, 20, 28, 54, 48, 59, 28],
-    sessions: [{ name: 'Outdoor walk', minutes: 28 }, { name: 'Strength training', minutes: 37 }],
-  },
-  nutrition: { proteinGrams: 118, carbGrams: 172, fatGrams: 54, source: 'MyFitnessPal sample' },
-};
-export const sampleGoals: DailyGoals = {
-  steps: 8000, activeCalories: 500, workoutMinutes: 90, caloriesConsumed: 2000, proteinGrams: 140, carbGrams: 210, fatGrams: 65,
-};
-
-export function SourceDetails({ source, exampleGoals = false }: { source?: string; exampleGoals?: boolean }) {
+export function SourceDetails({ source }: { source?: string }) {
   const [open, setOpen] = useState(false);
   const [focused, setFocused] = useState(false);
   const colors = usePalette();
@@ -47,8 +36,7 @@ export function SourceDetails({ source, exampleGoals = false }: { source?: strin
       <Icon name="system" color={colors.accent} size={15} /><Text style={{ fontFamily: 'DMSans', fontSize: 12, color: colors.accent }}>About These Readings</Text>
       <Icon name={open ? 'close' : 'next'} color={colors.accent} size={12} />
     </Pressable>
-    {open && <Copy>{source ?? 'No readings for this date.'}{source?.includes('sample') ? ' — Illustrative preview data. No live connection is active; targets may also be examples.' : ''}
-      {exampleGoals ? ' Targets are illustrative until you save your own goals.' : ''}</Copy>}
+    {open && <Copy>{source ?? 'No readings for this date. Add a manual entry to see your data here.'}</Copy>}
   </View>;
 }
 
@@ -176,7 +164,7 @@ function MetricsEditor({ kind, values, onSave, onCancel }: {
     }
   }
   return (
-    <Modal visible transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={onCancel}>
+    <Modal label={title} visible transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={onCancel}>
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.editorOverlay}>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.editorScroll}>
     <View accessibilityViewIsModal style={[styles.editor, { backgroundColor: colors.card }]}>
@@ -199,6 +187,86 @@ function MetricsEditor({ kind, values, onSave, onCancel }: {
       </View>
     </View></ScrollView></KeyboardAvoidingView></Modal>
   );
+}
+
+const activityFields = [
+  { key: 'steps', label: 'Steps' },
+  { key: 'distanceMeters', label: 'Distance' },
+  { key: 'activeCalories', label: 'Energy Burned (kcal)' },
+  { key: 'workoutMinutes', label: 'Training time (min)' },
+] as const;
+
+function ActivityEditor({ values, unit, onSave, onDelete, onCancel }: {
+  values?: ManualActivity; unit: DistanceUnit;
+  onSave: (values: ManualActivity) => void; onDelete: () => void; onCancel: () => void;
+}) {
+  const initialDistance = values?.distanceMeters === undefined ? '' : String(Number(
+    (values.distanceMeters / (unit === 'mi' ? metersPerMile : 1000)).toFixed(3)));
+  const [draft, setDraft] = useState(() => Object.fromEntries(activityFields.map(({ key }) => [key,
+    values?.[key] === undefined ? '' : key === 'distanceMeters' ? initialDistance : String(values[key]),
+  ])));
+  const [error, setError] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const inputs = useRef<Record<string, { current: TextInputInstance | null }>>({});
+  activityFields.forEach(({ key }) => { inputs.current[key] ??= createRef<TextInputInstance>(); });
+  const invalidField = activityFields.find(({ key, label }) => error.startsWith((key === 'distanceMeters' ? label + ' (' + unit + ')' : label) + ' needs '))?.key;
+  const colors = usePalette();
+  const reduced = useReducedMotion();
+  function save() {
+    const next: ManualActivity = {};
+    for (const { key, label } of activityFields) {
+      const input = draft[key].trim().replace(',', '.');
+      if (!input) continue;
+      const amount = Number(input);
+      const name = key === 'distanceMeters' ? label + ' (' + unit + ')' : label;
+      if (!/^(?:\d+\.?\d*|\.\d+)$/.test(input) || !Number.isFinite(amount) || amount > Number.MAX_SAFE_INTEGER ||
+          (key === 'steps' && !Number.isSafeInteger(amount))) {
+        setError(name + ' needs a nonnegative' + (key === 'steps' ? ' whole' : '') + ' number.');
+        inputs.current[key]?.current?.focus();
+        return;
+      }
+      const stored = key === 'distanceMeters' ? input === initialDistance && values?.distanceMeters !== undefined ?
+        values.distanceMeters : amount * (unit === 'mi' ? metersPerMile : 1000) : amount;
+      if (!Number.isFinite(stored) || stored > Number.MAX_SAFE_INTEGER) {
+        setError(name + ' needs a smaller number.');
+        inputs.current[key]?.current?.focus();
+        return;
+      }
+      next[key] = stored;
+    }
+    if (Object.keys(next).length === 0) {
+      setError('Enter at least one reading, or cancel.');
+      inputs.current.steps?.current?.focus();
+      return;
+    }
+    try { onSave(next); } catch { setError('Couldn’t save activity. Your entries are ready to retry.'); }
+  }
+  function remove() {
+    try { onDelete(); } catch { setError('Couldn’t remove activity. Your saved entry is still here. Retry.'); }
+  }
+  return <Modal label="Manual activity" visible transparent animationType={reduced ? 'none' : 'fade'} onRequestClose={onCancel}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.editorOverlay}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.editorScroll}>
+        <View accessibilityViewIsModal style={[styles.editor, { backgroundColor: colors.card }]}>
+          <View style={styles.sectionHeader}><IconBadge name="steps" tone="teal" /><Heading>Manual activity</Heading></View>
+           <Copy>Record readings for this date. Leave a field blank if you did not track it.</Copy>
+          <View style={styles.inputs}>{activityFields.map(({ key, label }) => {
+            const name = key === 'distanceMeters' ? label + ' (' + unit + ')' : label;
+            return <View key={key} style={styles.inputCell}><Field label={name} value={draft[key]}
+              inputRef={inputs.current[key]} errorText={invalidField === key ? error : undefined}
+              keyboardType={key === 'steps' ? 'number-pad' : 'decimal-pad'}
+              onChangeText={text => { setDraft(current => ({ ...current, [key]: text })); setError(''); }} /></View>;
+          })}</View>
+          {error && !invalidField ? <Copy alert>{error}</Copy> : null}
+          <View style={styles.actions}><View style={styles.grow}><Button label="Save activity" icon="check" primary onPress={save} /></View>
+            <Button label="Cancel" quiet onPress={onCancel} /></View>
+          {values && (confirmDelete ? <View style={styles.actions}><Copy alert>Remove this date’s manual activity?</Copy>
+            <Button label="Remove activity" onPress={remove} /><Button label="Keep entry" quiet onPress={() => setConfirmDelete(false)} /></View> :
+            <Button label="Remove manual entry" quiet onPress={() => setConfirmDelete(true)} />)}
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  </Modal>;
 }
 
 function ActivityBreakdown({ values, unit }: { values: number[]; unit: 'steps' | 'kcal' }) {
@@ -227,9 +295,9 @@ function ActivityBreakdown({ values, unit }: { values: number[]; unit: 'steps' |
 export type ActivityDetail = 'steps' | 'calories' | 'time';
 export type ActivitySection = ActivityDetail | 'goals';
 
-export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, initialDetail, goalsUnavailable = false }: {
-  activity?: ImportedDailyMetrics['activity']; goals?: DailyGoals; exampleGoals?: boolean;
-  onSaveGoals: (goals: DailyGoals) => void; initialDetail?: ActivitySection;
+export function ActivityPanel({ activity, manualActivity, goals, onSaveGoals, onSaveActivity, onDeleteActivity, initialDetail, goalsUnavailable = false }: {
+  activity?: ImportedDailyMetrics['activity']; manualActivity?: ManualActivity; goals?: DailyGoals;
+  onSaveGoals: (goals: DailyGoals) => void; onSaveActivity: (readings: ManualActivity) => void; onDeleteActivity: () => void; initialDetail?: ActivitySection;
   goalsUnavailable?: boolean;
 }) {
   const colors = usePalette();
@@ -238,6 +306,7 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
   const stacked = width < 350 || fontScale > 1.3;
   const [expanded, setExpanded] = useState<ActivitySection | undefined>(initialDetail);
   const [message, setMessage] = useState('');
+  const [editingActivity, setEditingActivity] = useState(false);
   const intervals = expanded === 'steps' ? activity?.stepsByInterval : activity?.caloriesByInterval;
 
   function toggle(panel: NonNullable<typeof expanded>) {
@@ -248,8 +317,12 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
   return (
     <View style={styles.activityPanel}>
       <View style={styles.utilityRow}>
+        <Button label={manualActivity ? 'Edit activity' : 'Log activity'} disabled={goalsUnavailable || distance.failed || !distance.unit} quiet onPress={() => setEditingActivity(true)} />
         <Button label={expanded === 'goals' ? 'Close goals' : 'Edit goals'} disabled={goalsUnavailable} quiet onPress={() => toggle('goals')} />
       </View>
+      {editingActivity && distance.unit && <ActivityEditor values={manualActivity} unit={distance.unit} onCancel={() => setEditingActivity(false)}
+        onSave={values => { onSaveActivity(values); setEditingActivity(false); setMessage('Manual activity saved for this date.'); }}
+        onDelete={() => { onDeleteActivity(); setEditingActivity(false); setMessage('Manual activity removed for this date.'); }} />}
       <View style={[styles.row, stacked && styles.stacked]}>
         <Reading label="Steps" value={activity?.steps} goal={goals?.steps} unit="steps" tone="teal" icon="steps" semanticColor={colors.movement} surfaceColor={colors.movementSoft}
           detail={distance.text} spokenDetail={distance.spoken}
@@ -262,7 +335,7 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
         <Card>
           <Heading>{expanded === 'steps' ? 'Step Count' : 'Energy Burned'}</Heading>
           {expanded === 'steps' ? <><Copy>{distance.text}</Copy><Copy>Walking and running distance. Choose miles or kilometers in Settings.</Copy></> : null}
-          <Copy>{activity?.source ? 'Source: ' + activity.source : 'Readings from a connected health app will appear here.'}</Copy>
+          <Copy>{activity?.source ? 'Source: ' + activity.source : 'No readings for this date. Use Log activity to enter them.'}</Copy>
           {intervals && <ActivityBreakdown key={expanded} values={intervals} unit={expanded === 'steps' ? 'steps' : 'kcal'} />}
         </Card>
       )}
@@ -275,13 +348,13 @@ export function ActivityPanel({ activity, goals, exampleGoals, onSaveGoals, init
           tone="blue" icon="clock" semanticColor={colors.training} surfaceColor={colors.trainingSoft} expanded={expanded === 'time'} onPress={() => toggle('time')} />
       </View>
       {expanded === 'time' && <Card>
-        <Heading>Imported sessions</Heading>
+        <Heading>{activity?.source === 'Manual entry' ? 'Training time' : 'Imported sessions'}</Heading>
         {activity?.sessions?.length ? <>
           {activity.sessions.map((session, index) => <View key={index} style={styles.axis}>
             <Copy>{session.name}</Copy><Copy>{session.minutes} min</Copy>
           </View>)}
           {activity.source && <Copy>{activity.source}</Copy>}
-        </> : <Copy>{activity?.source ?? 'Workout summaries from your health app will appear here.'}</Copy>}
+        </> : <Copy>{activity?.source ?? 'No training time recorded for this date.'}</Copy>}
       </Card>}
       {message ? <Copy status>{message}</Copy> : null}
       <SourceDetails source={activity?.source} />
@@ -302,12 +375,11 @@ function CalorieSummary({ children, onOpen, label }: { children: ReactNode; onOp
       focused && { outlineColor: colors.accent, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 3 }]}>{children}</Pressable>;
 }
 
-export function NutritionPanel({ nutrition, goals, exampleGoals = false, onSaveMacros, onOpen, onOpenGoals, initialEditing = false, onCloseEditor }: {
+export function NutritionPanel({ nutrition, goals, onSaveMacros, onOpen, onOpenGoals, initialEditing = false, onCloseEditor }: {
   nutrition?: ImportedDailyMetrics['nutrition']; goals?: DailyGoals;
   onSaveMacros?: (values: MacroTotals) => void; onOpen?: () => void;
   initialEditing?: boolean; onCloseEditor?: () => void;
   onOpenGoals?: () => void;
-  exampleGoals?: boolean;
 }) {
   const [editing, setEditing] = useState(initialEditing);
   const glass = useGlass();
@@ -379,7 +451,7 @@ export function NutritionPanel({ nutrition, goals, exampleGoals = false, onSaveM
         </View>
         <Copy status>{selectedName}: {hasValue(selectedValue) && hasValue(selectedGoal) && selectedGoal > 0 ?
           selectedValue < selectedGoal ? number.format(selectedGoal - selectedValue) + ' g remaining' : selectedValue > selectedGoal ? number.format(selectedValue - selectedGoal) + ' g above target' : 'Target reached' : 'No reading or target for this date.'}</Copy>
-        <View style={styles.sourceFooter}><SourceDetails source={nutrition?.source} exampleGoals={exampleGoals} /></View>
+        <View style={styles.sourceFooter}><SourceDetails source={nutrition?.source} /></View>
       </View>
       {editing && onSaveMacros && (
         <MetricsEditor kind="macros" values={nutrition ?? {}} onCancel={() => { setEditing(false); onCloseEditor?.(); }}

@@ -20,6 +20,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   });
   const [preference, updatePreference] = useState<AppearancePreference>(initial.preference);
   const [error, setError] = useState(initial.error);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const sync = (event: StorageEvent) => {
+      if (event.storageArea !== window.localStorage) return;
+      try { updatePreference(readAppearance()); setError(''); }
+      catch { setError('The appearance saved in another tab couldn’t load. Choose a theme to recover.'); }
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
   const scheme = preference === 'system' ? systemScheme === 'dark' ? 'dark' : 'light' : preference;
   useEffect(() => {
     const background = scheme === 'dark' ? '#252329' : '#EBECF0';

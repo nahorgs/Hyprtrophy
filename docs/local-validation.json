@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-13T21:36:51.833255+00:00",
+  "checked_at": "2026-11-14T18:44:42.485575+00:00",
   "checks": [
     {
       "name": "TypeScript",
@@ -68,6 +68,12 @@
       "output": "Profile: both adapters preserve saved data through invalid writes and storage failures; reload, corruption and greeting boundaries passed.\n"
     },
     {
+      "name": "Application audit regressions",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Audit regressions: failed/stale reads, date-only validation in five zones, bounded history and selected-date stats in both adapters, cache failure/corruption preservation, profile field focus and guarded navigation/save retry passed (synthetic UI).\nBrowser lock: competing writes fail, lock handoff preserves edits, and read-only legacy reads defer migration until an authorized edit.\n"
+    },
+    {
       "name": "Distance units and preference preservation",
       "passed": true,
       "exit_code": 0,
@@ -89,7 +95,7 @@
       "name": "Supabase SDK authentication boundary",
       "passed": true,
       "exit_code": 0,
-      "output": "Supabase adapter + real SDK: id-token/nonce exchange, server getUser verification, refresh, sign-out, missing email, identity mismatch and HTTP failure handling passed (synthetic HTTP only).\n"
+      "output": "Supabase adapter + real SDK: verified Apple auth, idempotent account-row create/read, restore, identity mismatch and profile failure handling passed (synthetic HTTP only).\n"
     },
     {
       "name": "SQLite migration and rollback",
@@ -116,22 +122,34 @@
       "output": "SDK 58 alignment: supported Node, installed native dependency ranges, additive CSS safe-area padding and isolated Metro trees passed.\n"
     },
     {
+      "name": "Store release configuration guard",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Release config guard: disabled accounts, missing identity/icon and invalid project URLs fail; internal TestFlight remains available for device testing.\n"
+    },
+    {
       "name": "Source credential-pattern guard",
       "passed": true,
       "exit_code": 0,
-      "output": "Source credential-pattern guard: 105 files checked; no matching patterns. This is a limited check.\n"
+      "output": "Source credential-pattern guard: 120 files checked; no matching patterns. This is a limited check.\n"
+    },
+    {
+      "name": "Pending content review and app isolation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Pending candidate: digest pinned, 12 unique exercises, 2 valid routines, 2 topics and 3 source records; draft absent from app sources.\n"
     },
     {
       "name": "Evidence integrity tests",
       "passed": true,
       "exit_code": 0,
-      "output": "test_abstention_never_echoes_query_or_citations (test_evidence.EvidenceTests.test_abstention_never_echoes_query_or_citations) ... ok\ntest_body_is_immutable_and_preserves_scope_and_contrast (test_evidence.EvidenceTests.test_body_is_immutable_and_preserves_scope_and_contrast) ... ok\ntest_citations_are_allowlisted_https_without_credentials (test_evidence.EvidenceTests.test_citations_are_allowlisted_https_without_credentials) ... ok\ntest_cross_topic_candidate_is_rejected (test_evidence.EvidenceTests.test_cross_topic_candidate_is_rejected) ... ok\ntest_demo_bundle_is_rejected_by_default (test_evidence.EvidenceTests.test_demo_bundle_is_rejected_by_default) ... ok\ntest_duplicate_bibliographic_id_is_rejected (test_evidence.EvidenceTests.test_duplicate_bibliographic_id_is_rejected) ... ok\ntest_duplicate_json_fields_are_rejected (test_evidence.EvidenceTests.test_duplicate_json_fields_are_rejected) ... ok\ntest_invalid_claim_is_rejected_even_with_pinned_digest (test_evidence.EvidenceTests.test_invalid_claim_is_rejected_even_with_pinned_digest) ... ok\ntest_modified_bytes_fail_before_parsing (test_evidence.EvidenceTests.test_modified_bytes_fail_before_parsing) ... ok\ntest_normalized_alias_collision_is_rejected (test_evidence.EvidenceTests.test_normalized_alias_collision_is_rejected) ... ok\ntest_same_paper_can_have_distinct_locator_ids (test_evidence.EvidenceTests.test_same_paper_can_have_distinct_locator_ids) ... ok\ntest_synthetic_eval_reports_miss_and_boundary_separately (test_evidence.EvidenceTests.test_synthetic_eval_reports_miss_and_boundary_separately) ... ok\ntest_withdrawn_source_cannot_be_restored_by_older_digest (test_evidence.EvidenceTests.test_withdrawn_source_cannot_be_restored_by_older_digest) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.056s\n\nOK\n"
+      "output": "test_abstention_never_echoes_query_or_citations (test_evidence.EvidenceTests.test_abstention_never_echoes_query_or_citations) ... ok\ntest_body_is_immutable_and_preserves_scope_and_contrast (test_evidence.EvidenceTests.test_body_is_immutable_and_preserves_scope_and_contrast) ... ok\ntest_citations_are_allowlisted_https_without_credentials (test_evidence.EvidenceTests.test_citations_are_allowlisted_https_without_credentials) ... ok\ntest_cross_topic_candidate_is_rejected (test_evidence.EvidenceTests.test_cross_topic_candidate_is_rejected) ... ok\ntest_demo_bundle_is_rejected_by_default (test_evidence.EvidenceTests.test_demo_bundle_is_rejected_by_default) ... ok\ntest_duplicate_bibliographic_id_is_rejected (test_evidence.EvidenceTests.test_duplicate_bibliographic_id_is_rejected) ... ok\ntest_duplicate_json_fields_are_rejected (test_evidence.EvidenceTests.test_duplicate_json_fields_are_rejected) ... ok\ntest_invalid_claim_is_rejected_even_with_pinned_digest (test_evidence.EvidenceTests.test_invalid_claim_is_rejected_even_with_pinned_digest) ... ok\ntest_modified_bytes_fail_before_parsing (test_evidence.EvidenceTests.test_modified_bytes_fail_before_parsing) ... ok\ntest_normalized_alias_collision_is_rejected (test_evidence.EvidenceTests.test_normalized_alias_collision_is_rejected) ... ok\ntest_same_paper_can_have_distinct_locator_ids (test_evidence.EvidenceTests.test_same_paper_can_have_distinct_locator_ids) ... ok\ntest_synthetic_eval_reports_miss_and_boundary_separately (test_evidence.EvidenceTests.test_synthetic_eval_reports_miss_and_boundary_separately) ... ok\ntest_withdrawn_source_cannot_be_restored_by_older_digest (test_evidence.EvidenceTests.test_withdrawn_source_cannot_be_restored_by_older_digest) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.058s\n\nOK\n"
     },
     {
       "name": "Synthetic RAG smoke evaluation",
       "passed": true,
       "exit_code": 0,
-      "output": "{\n  \"data_class\": \"synthetic\",\n  \"corpus_version\": \"synthetic-001\",\n  \"cases\": 12,\n  \"recall_at_3\": 1.0,\n  \"precision_at_3\": 1.0,\n  \"mrr_at_3\": 1.0,\n  \"expected_answer_matches\": \"3/3\",\n  \"boundary_checks\": \"9/9\",\n  \"local_lookup_p95_microseconds\": 15.5,\n  \"failed_case_ids\": []\n}\n"
+      "output": "{\n  \"data_class\": \"synthetic\",\n  \"corpus_version\": \"synthetic-001\",\n  \"cases\": 12,\n  \"recall_at_3\": 1.0,\n  \"precision_at_3\": 1.0,\n  \"mrr_at_3\": 1.0,\n  \"expected_answer_matches\": \"3/3\",\n  \"boundary_checks\": \"9/9\",\n  \"local_lookup_p95_microseconds\": 20.3,\n  \"failed_case_ids\": []\n}\n"
     },
     {
       "name": "Dependency advisories",
@@ -140,10 +158,16 @@
       "output": "found 0 vulnerabilities\n"
     },
     {
-      "name": "Platform bundles",
+      "name": "Isolated locked dependency install",
       "passed": true,
       "exit_code": 0,
-      "output": "Starting Metro Bundler\n\n| (node:38852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:38852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:38852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:38852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:38852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:38852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:38852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\nWeb Bundled 19925ms node_modules\\expo-router\\entry.js (896 modules)\nAndroid Bundled 27554ms node_modules\\expo-router\\entry.js (1473 modules)\niOS Bundled 39606ms node_modules\\expo-router\\entry.js (1616 modules)\n\n\u203a Assets (60):\nassets\\images\\workout-background.19f357cff18fda16b178d22019f758aa.png (1.8MB)\nassets\\images\\workout-background.png (1.8MB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.74f9bb7405caec741a24db735b2c5733.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.b68921520b1d885dd7f854427cde3e82.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.7a6c1a2c6196d4d0e617b57adb997b3b.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\material-symbols\\400Regular\\MaterialSymbols_400Regular.ttf (974KB)\nnode_modules\\expo-router\\assets\\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_down.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_right.xml (307B)\nnode_modules\\expo-router\\assets\\checkmark.xml (312B)\nnode_modules\\expo-router\\assets\\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)\nnode_modules\\expo-router\\assets\\error.png (469B)\nnode_modules\\expo-router\\assets\\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)\nnode_modules\\expo-router\\assets\\file.png (138B)\nnode_modules\\expo-router\\assets\\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)\nnode_modules\\expo-router\\assets\\forward.png (188B)\nnode_modules\\expo-router\\assets\\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)\nnode_modules\\expo-router\\assets\\pkg.png (364B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.png (8 variations | 359B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.png (7 variations | 592B)\nnode_modules\\expo-router\\assets\\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)\nnode_modules\\expo-router\\assets\\sitemap.png (465B)\nnode_modules\\expo-router\\assets\\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)\nnode_modules\\expo-router\\assets\\unmatched.png (4.8KB)\n\n\u203a web bundles (13):\n_expo/static/js/web/__common-d9d4f0183c160efc64a6285cd34df637.js (167KB)\n_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js (9.9KB)\n_expo/static/js/web/_layout-d086b78d56707b7a4456053553db02a5.js (29KB)\n_expo/static/js/web/account-ab3558823dd0a97b4ba1e5dfb88953f2.js (3.1KB)\n_expo/static/js/web/activity-0938e19f4cb73ff78e18a88fc9e93278.js (1.1KB)\n_expo/static/js/web/entry-356f62e69001405bd729c9154587018c.js (1.1MB)\n_expo/static/js/web/history-da854badaddcb26e67c4a5a0ffc2300f.js (16KB)\n_expo/static/js/web/index-69dd83dc5a3ce0e86c10277b6d5d5c69.js (16KB)\n_expo/static/js/web/nutrition-c0dce6e99e8e4201e45a829cdad92028.js (1.5KB)\n_expo/static/js/web/profile-14a2f913435159e692b30599befafec2.js (9.7KB)\n_expo/static/js/web/routine-f19d87f76d86108e385870d3091ce6ac.js (6.6KB)\n_expo/static/js/web/settings-f74ebbb85feedd9386d9fa7ecd67029c.js (8KB)\n_expo/static/js/web/workout-6cafa279fbffded46ccf578c7ab96e59.js (13KB)\n\n\u203a android bundles (1):\n_expo/static/js/android/entry-4400221908fdaf35ca5861ad3518ed5d.hbc (3.5MB)\n\n\u203a ios bundles (1):\n_expo/static/js/ios/entry-1ffb5e740162ad0647a15d04708f0d70.hbc (4.2MB)\n\n\u203a Files (2):\nindex.html (1.4KB)\nmetadata.json (4KB)\n\nExported: .expo/pipeline-build\n"
+      "output": "Checking Isolated locked install (lifecycle scripts disabled)...\nChecking Installed dependency tree...\nIsolated locked install: PASS. Report: <local-user-home>\\OneDrive\\Documents\\ChatGPT\\Fitness App\\docs\\clean-install-validation.json\n"
+    },
+    {
+      "name": "Platform bundles (isolated source copy)",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Checking Isolated locked install...\nIsolated locked install: PASS\nChecking Isolated web/iOS/Android exports...\nIsolated web/iOS/Android exports: PASS\nReport: <local-user-home>\\OneDrive\\Documents\\ChatGPT\\Fitness App\\docs\\isolated-bundle-validation.json\n"
     }
   ],
   "local_checks_passed": true,

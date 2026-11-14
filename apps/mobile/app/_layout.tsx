@@ -1,6 +1,8 @@
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Platform, Text, View } from 'react-native';
+import { beginBrowserWriteAccess } from '../src/browser-write-access';
 import { StatusBar } from 'expo-status-bar';
 import { usePalette } from '../src/ui';
 import { MotionProvider, useReducedMotion } from '../src/motion';
@@ -22,9 +24,12 @@ function Navigation() {
   const palette = usePalette();
   const reduced = useReducedMotion();
   const { scheme } = useTheme();
+  const [writeNotice, setWriteNotice] = useState('');
+  useEffect(() => beginBrowserWriteAccess(setWriteNotice), []);
   return (
     <>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      {Platform.OS === 'web' && writeNotice ? <View style={{ backgroundColor: palette.card, padding: 12 }}><Text role="status" style={{ color: palette.text }}>{writeNotice}</Text></View> : null}
       <Stack screenOptions={{ headerShown: false, animation: reduced ? 'none' : 'fade', contentStyle: { backgroundColor: palette.background } }}>
         <Stack.Screen name="index" options={{ animation: 'none' }} />
         <Stack.Screen name="activity" options={{ animation: 'none' }} />

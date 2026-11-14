@@ -25,7 +25,7 @@ export default function Today() {
   const [actionHovered, setActionHovered] = useState(false);
   const desktop = useDesktopLayout();
   const { day, today, selectDay } = useJournalDay();
-  const { data, failed, refresh, activity, nutrition, goals, exampleGoals } = useDailyJournal(day, true);
+  const { data, failed, refresh, activity, nutrition, goals } = useDailyJournal(day, true);
   const { action, error } = useWorkoutAction(day, Boolean(data?.active), Boolean(data) && !failed);
   const entries = data?.day === day ? data.history : [];
   const sets = entries.reduce((sum, workout) => sum + workout.setCount, 0);
@@ -43,6 +43,7 @@ export default function Today() {
         <Text accessibilityRole="header" style={[styles.sessionTitle, compact && styles.compactTitle, { color: colors.text }]}>{profile ? profileGreeting(profile.name, hour) : 'Welcome back'}</Text>
         <GreetingSymbol hour={hour} />
       </View>
+      {failed ? <><Copy alert>Your daily readings couldn’t open. Saved records have been kept.</Copy><Button label="Retry daily readings" onPress={refresh} /></> : null}
       <WeekStrip day={day} onSelect={selectDay} />
       </View>
       {error ? <Copy alert>Couldn’t open a workout. Try again.</Copy> : null}
@@ -55,9 +56,9 @@ export default function Today() {
             { backgroundColor: pressed || actionHovered ? plum : maroon, opacity: action.disabled ? 0.6 : 1 },
             actionFocused && { outlineWidth: 2, outlineColor: colors.accent, outlineOffset: 3, outlineStyle: 'solid' }]}>
           <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.sessionPhoto}>
-            <Image source={require('../assets/images/workout-background.png')} resizeMode="cover" fadeDuration={0}
+            <Image source={require('../assets/images/workout-background.jpg')} resizeMode="cover" fadeDuration={0}
               accessible={false} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: 0.7 }]} />
-            <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.25)' }]} />
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.4)' }]} />
           </View>
           <View style={styles.sessionCopy}><Text style={[styles.sessionActionLabel, compact && { fontSize: 20, lineHeight: 26 }]}>{labelCase(action.label)}</Text>
             <Text style={styles.sessionDetail}>Exercises, sets & reps</Text>
@@ -70,14 +71,14 @@ export default function Today() {
           <DailyOverview activity={activity} goals={goals} onOpen={openActivity} />
         </View>
         <View style={[styles.dashboard, desktop && styles.column]}>
-          <NutritionPanel key={day} nutrition={nutrition} goals={goals} exampleGoals={exampleGoals}
+          <NutritionPanel key={day} nutrition={nutrition} goals={goals}
             onOpen={() => router.navigate({ pathname: '/nutrition', params: { day } })} />
         </View>
       </View>
           <View style={[styles.log, { borderColor: colors.line }]}>
             <View style={styles.panelHeading}>
               <Heading>Training log</Heading>
-              <Button label="View all" icon="next" accessibilityLabel="View workouts" quiet
+              <Button label="View all" icon="next" accessibilityLabel="View All Workouts" quiet
                 onPress={() => router.navigate({ pathname: '/history', params: { day } })} />
             </View>
             {failed ? <><Copy alert>Your workout data couldn’t open.</Copy><Button label="Retry" onPress={refresh} /></> :

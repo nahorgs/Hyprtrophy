@@ -1,0 +1,170 @@
+{
+  "checked_at": "2026-11-14T02:09:19.942930+00:00",
+  "checks": [
+    {
+      "name": "TypeScript",
+      "passed": true,
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "Workout adapters",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: persistence, editing, date, invalid-write and corruption checks passed\nnative-sqlite: persistence, editing, date, invalid-write and corruption checks passed\n"
+    },
+    {
+      "name": "Workout editor navigation and failure recovery",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: cancelled navigation, unchanged-action replay, save/finish/discard failures and input preservation passed (synthetic UI).\nios: cancelled navigation, unchanged-action replay, save/finish/discard failures and input preservation passed (synthetic UI).\nandroid: cancelled navigation, unchanged-action replay, save/finish/discard failures and input preservation passed (synthetic UI).\n"
+    },
+    {
+      "name": "Routine snapshots and atomic start",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: routine snapshots, versions, repeat starts, failure rollback, export and preservation passed\nnative-sqlite: routine snapshots, versions, repeat starts, failure rollback, export and preservation passed\n"
+    },
+    {
+      "name": "Routine editing, conflicts and snapshot preservation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: versioned routine edits, invalid writes, failed-write retry, stale/deleted rejection, snapshots and reopen passed\nnative-sqlite: versioned routine edits, invalid writes, failed-write retry, stale/deleted rejection, snapshots and reopen passed\n"
+    },
+    {
+      "name": "Routine editor recovery and accessible action paths",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: routine editor reorder/add/remove, focus targets, save retries, duplicate taps, cancel, conflict and reload passed (synthetic UI)\nios: routine editor reorder/add/remove, focus targets, save retries, duplicate taps, cancel, conflict and reload passed (synthetic UI)\nandroid: routine editor reorder/add/remove, focus targets, save retries, duplicate taps, cancel, conflict and reload passed (synthetic UI)\n"
+    },
+    {
+      "name": "Workout export fidelity and sharing recovery",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: exact export bytes, draft/snapshot preservation and failed-share recovery passed\nnative-sqlite: exact export bytes, draft/snapshot preservation and failed-share recovery passed\nSharing adapters: constructor/storage/share/DOM failures, retries, duplicate guard and scoped cleanup passed (synthetic ports).\n"
+    },
+    {
+      "name": "Exercise history and record preservation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: exercise history, exact-name identity, missing values, bounds, edits, and preservation passed\nnative-sqlite: exercise history, exact-name identity, missing values, bounds, edits, and preservation passed\n"
+    },
+    {
+      "name": "Exercise progress calculations and read-only boundaries",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: progress ranges, exact names, all entries, missing/zero coverage, volume, overflow, corrections and read-only preservation passed\nnative-sqlite: progress ranges, exact names, all entries, missing/zero coverage, volume, overflow, corrections and read-only preservation passed\nProgress model: DST/timezone/leap-day windows, malformed rows and bounded reads passed.\n"
+    },
+    {
+      "name": "Exercise progress range, unit and recovery states",
+      "passed": true,
+      "exit_code": 0,
+      "output": "web: summary range/date freshness, units, empty/missing/zero states, error retry and read-only UI passed (synthetic hooks)\nnative-sqlite: summary range/date freshness, units, empty/missing/zero states, error retry and read-only UI passed (synthetic hooks)\n"
+    },
+    {
+      "name": "Profile adapters and validation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Profile: both adapters preserve saved data through invalid writes and storage failures; reload, corruption and greeting boundaries passed.\n"
+    },
+    {
+      "name": "Application audit regressions",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Audit regressions: failed/stale reads, date-only validation in five zones, bounded history and selected-date stats in both adapters, cache failure/corruption preservation, profile field focus and guarded navigation/save retry passed (synthetic UI).\nBrowser lock: two actual web repositories share one disposable store; competing writes fail without changing bytes, lock handoff preserves both sequential edits.\n"
+    },
+    {
+      "name": "Distance units and preference preservation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Distance: conversion, zero/missing readings, both preference adapters, reopen, corruption, and failed-write preservation passed.\n"
+    },
+    {
+      "name": "Dashboard calorie targets and scroll cascade",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Dashboard refinement: calorie target validation/preservation in both adapters, unknown/zero/above-goal progress, label units and reversible/reduced-motion cascade bounds passed.\nCalorie target persisted SQLite reopen and goal-editor invalid/write-failure/retry paths passed.\nGreeting periods/symbol colors and Home-versus-Nutrition action placement passed.\n"
+    },
+    {
+      "name": "Apple account lifecycle and native adapter",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Accounts: disabled setup, nonce/state binding, server identity matching, secure credential lifecycle, retry, revocation, races and native adapter mechanics passed (synthetic only).\n"
+    },
+    {
+      "name": "Supabase SDK authentication boundary",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Supabase adapter + real SDK: id-token/nonce exchange, server getUser verification, refresh, sign-out, missing email, identity mismatch and HTTP failure handling passed (synthetic HTTP only).\n"
+    },
+    {
+      "name": "SQLite migration and rollback",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Migration: draft/history preserved, disk reopen passed, write failure recovered without duplicate sets, failed upgrade rolled back without losing data.\n"
+    },
+    {
+      "name": "External navigation input guards",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Navigation: supported links retained; malformed, oversized, external and action-like inputs rejected.\n"
+    },
+    {
+      "name": "Routing and fingerprint dependency compatibility",
+      "passed": true,
+      "exit_code": 0,
+      "output": "SDK 58 compatibility: actual Router query round-trips/malformed values, removed decoder chain, Fingerprint ignore/negation and included/ignored file hashes passed.\n"
+    },
+    {
+      "name": "SDK dependency alignment and safe-area compatibility",
+      "passed": true,
+      "exit_code": 0,
+      "output": "SDK 58 alignment: supported Node, installed native dependency ranges, additive CSS safe-area padding and isolated Metro trees passed.\n"
+    },
+    {
+      "name": "Source credential-pattern guard",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Source credential-pattern guard: 115 files checked; no matching patterns. This is a limited check.\n"
+    },
+    {
+      "name": "Evidence integrity tests",
+      "passed": true,
+      "exit_code": 0,
+      "output": "test_abstention_never_echoes_query_or_citations (test_evidence.EvidenceTests.test_abstention_never_echoes_query_or_citations) ... ok\ntest_body_is_immutable_and_preserves_scope_and_contrast (test_evidence.EvidenceTests.test_body_is_immutable_and_preserves_scope_and_contrast) ... ok\ntest_citations_are_allowlisted_https_without_credentials (test_evidence.EvidenceTests.test_citations_are_allowlisted_https_without_credentials) ... ok\ntest_cross_topic_candidate_is_rejected (test_evidence.EvidenceTests.test_cross_topic_candidate_is_rejected) ... ok\ntest_demo_bundle_is_rejected_by_default (test_evidence.EvidenceTests.test_demo_bundle_is_rejected_by_default) ... ok\ntest_duplicate_bibliographic_id_is_rejected (test_evidence.EvidenceTests.test_duplicate_bibliographic_id_is_rejected) ... ok\ntest_duplicate_json_fields_are_rejected (test_evidence.EvidenceTests.test_duplicate_json_fields_are_rejected) ... ok\ntest_invalid_claim_is_rejected_even_with_pinned_digest (test_evidence.EvidenceTests.test_invalid_claim_is_rejected_even_with_pinned_digest) ... ok\ntest_modified_bytes_fail_before_parsing (test_evidence.EvidenceTests.test_modified_bytes_fail_before_parsing) ... ok\ntest_normalized_alias_collision_is_rejected (test_evidence.EvidenceTests.test_normalized_alias_collision_is_rejected) ... ok\ntest_same_paper_can_have_distinct_locator_ids (test_evidence.EvidenceTests.test_same_paper_can_have_distinct_locator_ids) ... ok\ntest_synthetic_eval_reports_miss_and_boundary_separately (test_evidence.EvidenceTests.test_synthetic_eval_reports_miss_and_boundary_separately) ... ok\ntest_withdrawn_source_cannot_be_restored_by_older_digest (test_evidence.EvidenceTests.test_withdrawn_source_cannot_be_restored_by_older_digest) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.067s\n\nOK\n"
+    },
+    {
+      "name": "Synthetic RAG smoke evaluation",
+      "passed": true,
+      "exit_code": 0,
+      "output": "{\n  \"data_class\": \"synthetic\",\n  \"corpus_version\": \"synthetic-001\",\n  \"cases\": 12,\n  \"recall_at_3\": 1.0,\n  \"precision_at_3\": 1.0,\n  \"mrr_at_3\": 1.0,\n  \"expected_answer_matches\": \"3/3\",\n  \"boundary_checks\": \"9/9\",\n  \"local_lookup_p95_microseconds\": 10.7,\n  \"failed_case_ids\": []\n}\n"
+    },
+    {
+      "name": "Dependency advisories",
+      "passed": true,
+      "exit_code": 0,
+      "output": "found 0 vulnerabilities\n"
+    },
+    {
+      "name": "Platform bundles (isolated source copy)",
+      "passed": true,
+      "exit_code": 0,
+      "output": "Checking Isolated locked install...\nIsolated locked install: PASS\nChecking Isolated web/iOS/Android exports...\nIsolated web/iOS/Android exports: PASS\nReport: <local-user-home>\\OneDrive\\Documents\\ChatGPT\\Fitness App\\docs\\isolated-bundle-validation.json\n"
+    }
+  ],
+  "local_checks_passed": true,
+  "release_approved": false,
+  "external_gates_not_verified": [
+    "Physical iPhone offline/restart test",
+    "Apple signing and internal TestFlight installation",
+    "Apple/Supabase provider setup and signed-device account lifecycle",
+    "In-app account deletion and Apple provider token revocation",
+    "Independent scientific review",
+    "Frozen representative RAG release evaluation",
+    "External TestFlight review",
+    "Native assistive-technology and accessibility review",
+    "Storage protection and backup/restore review",
+    "Dependency and secret scanning",
+    "Independent security review for remote features"
+  ]
+}

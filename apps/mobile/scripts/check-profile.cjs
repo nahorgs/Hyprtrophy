@@ -9,12 +9,19 @@ function load(file, imports = {}, extra = {}) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   vm.runInNewContext(code, { module, exports: module.exports, require: name => {
+    if (name === './browser-write-access') return { assertBrowserWriteAccess() {} };
     if (!(name in imports)) throw new Error('Unexpected import: ' + name);
     return imports[name];
   }, ...extra });
   return module.exports;
 }
-const model = load('profile-model.ts');
+const model = load('profile-model.ts', {}, { __DEV__: true });
+const productionModel = load('profile-model.ts', {}, { __DEV__: false });
+assert.equal(model.parseProfile(null).name, 'Rohan', 'Development starter remains available');
+assert.equal(productionModel.parseProfile(null).name, '', 'Production first run has no person-specific seed');
+assert.equal(productionModel.profileGreeting('', 9), 'Good morning!');
+assert.equal(productionModel.parseProfile(JSON.stringify({ ...model.defaultProfile, name: 'Rohan' })).name, 'Rohan',
+  'Existing saved profiles are not changed by the release default');
 for (const [hour, word] of [[0,'evening'],[4,'evening'],[5,'morning'],[11,'morning'],[12,'afternoon'],[16,'afternoon'],[17,'evening'],[23,'evening']])
   assert.equal(model.profileGreeting('Rohan', hour), 'Good ' + word + ', Rohan!');
 assert.equal(model.displayBirthDate('1995-06-15'), '15-06-1995');

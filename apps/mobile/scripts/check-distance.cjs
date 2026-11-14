@@ -10,6 +10,7 @@ function load(file, imports = {}, globals = {}) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   vm.runInNewContext(code, { module, exports: module.exports, require: name => {
+    if (name === './browser-write-access') return { assertBrowserWriteAccess() {} };
     if (!(name in imports)) throw new Error('Unexpected import: ' + name);
     return imports[name];
   }, ...globals });

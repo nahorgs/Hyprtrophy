@@ -110,6 +110,7 @@ const react = { useEffect() {}, createRef: () => ({ current: null }), useRef(ini
   return [state[slot], value => { state[slot] = typeof value === 'function' ? value(state[slot]) : value; }];
 } };
 const { ActivityPanel, NutritionPanel } = load('imported-metrics.tsx', {
+  './app-modal': { AppModal: 'Modal' },
   react,
   'react-native': { View: 'View', Text: 'Text', Pressable: 'Pressable', Modal: 'Modal', ScrollView: 'ScrollView', KeyboardAvoidingView: 'KeyboardAvoidingView',
     Platform: { OS: 'web' }, StyleSheet: { create: value => value }, useWindowDimensions: () => ({ width: 390, fontScale: 1 }) },
@@ -118,7 +119,8 @@ const { ActivityPanel, NutritionPanel } = load('imported-metrics.tsx', {
   './metric-visuals': { GoalRing: 'GoalRing' },
   './glass': { GlassSheen: 'GlassSheen', useGlass: () => ({}) },
   './motion': { useReducedMotion: () => true },
-  './distance': { useDistanceReading: () => ({ text: 'Unrecorded', spoken: 'Unrecorded' }), DistancePreferenceError: 'DistancePreferenceError' },
+  './distance': { useDistanceReading: () => ({ text: 'Unrecorded', spoken: 'Unrecorded', unit: 'mi' }), DistancePreferenceError: 'DistancePreferenceError' },
+  './distance-model': { metersPerMile: 1609.344 },
   './ui': { Button: 'Button', Field: 'Field', Heading: 'Heading', Copy: 'Copy', Card: 'Card', IconBadge: 'IconBadge', usePalette: () => ({}) },
 });
 function nodes(tree) {
@@ -153,6 +155,43 @@ scope = 'activity'; cursor = 0;
 const unavailable = ActivityPanel({ initialDetail: 'goals', goalsUnavailable: true, onSaveGoals() { throw new Error('Must not save unreadable goals'); } });
 assert.equal(nodes(unavailable).some(node => typeof node.type === 'function' && node.type.name === 'MetricsEditor'), false);
 assert.ok(nodes(unavailable).some(node => node.type === 'Button' && node.props.disabled));
+scopes.activity.length = 0;
+scopes.manual = [];
+let failActivitySave = true; let recorded; let removed = 0;
+const activityProps = {
+  manualActivity: { steps: 4000, distanceMeters: 1609.344 }, activity: { steps: 4000, distanceMeters: 1609.344, source: 'Manual entry' },
+  onSaveGoals() {}, onSaveActivity(value) { if (failActivitySave) throw Error('Disk full'); recorded = value; },
+  onDeleteActivity() { removed++; },
+};
+scope = 'activity'; cursor = 0;
+let activityTree = ActivityPanel(activityProps);
+nodes(activityTree).find(node => node.type === 'Button' && node.props.label === 'Edit activity').props.onPress();
+scope = 'activity'; cursor = 0; activityTree = ActivityPanel(activityProps);
+const manualEditor = nodes(activityTree).find(node => typeof node.type === 'function' && node.type.name === 'ActivityEditor');
+assert.ok(manualEditor, 'Manual activity editor opens with saved readings');
+function renderManual() { scope = 'manual'; cursor = 0; return manualEditor.type(manualEditor.props); }
+function manualField(tree, label) { return nodes(tree).find(node => node.type === 'Field' && node.props.label === label); }
+function manualAction(tree, label) { nodes(tree).find(node => node.type === 'Button' && node.props.label === label).props.onPress(); }
+let manualTree = renderManual();
+assert.equal(manualField(manualTree, 'Distance (mi)').props.value, '1');
+let stepsFocus = 0;
+manualField(manualTree, 'Steps').props.inputRef.current = { focus: () => stepsFocus++ };
+manualField(manualTree, 'Steps').props.onChangeText('1.5');
+manualAction(renderManual(), 'Save activity');
+assert.match(manualField(renderManual(), 'Steps').props.errorText, /whole number/);
+assert.equal(stepsFocus, 1);
+manualField(renderManual(), 'Steps').props.onChangeText('4500');
+manualAction(renderManual(), 'Save activity');
+assert.equal(recorded, undefined);
+assert.equal(manualField(renderManual(), 'Steps').props.value, '4500', 'Failed write keeps editor draft');
+failActivitySave = false;
+manualAction(renderManual(), 'Save activity');
+assert.equal(recorded.steps, 4500);
+assert.equal(recorded.distanceMeters, 1609.344, 'Unchanged displayed distance keeps exact stored meters');
+manualAction(renderManual(), 'Remove manual entry');
+assert.equal(removed, 0, 'Removal requires an explicit second action');
+manualAction(renderManual(), 'Remove activity');
+assert.equal(removed, 1);
 console.log('Calorie target persisted SQLite reopen and goal-editor invalid/write-failure/retry paths passed.');
 
 const { greetingPeriod, profileGreeting } = load('profile-model.ts');
