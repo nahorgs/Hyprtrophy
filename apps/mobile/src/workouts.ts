@@ -395,6 +395,18 @@ export function deleteAllWorkouts() {
   db.withTransactionSync(() => { db.runSync('DELETE FROM workout_sessions'); });
 }
 
+/** Erase every device-owned training record in one SQLite transaction. */
+export function eraseAllTrainingData() {
+  const db = database();
+  db.withTransactionSync(() => {
+    // The session foreign keys cascade to exercises and sets.
+    for (const table of ['workout_sessions', 'workout_routines', 'daily_activity',
+      'daily_macros', 'daily_goals', 'workout_preferences'] as const) {
+      db.runSync(`DELETE FROM ${table}`);
+    }
+  });
+}
+
 export function deleteSet(workoutId: string, exerciseId: string, position: number) {
   const result = database().runSync(
     `DELETE FROM set_logs WHERE exercise_id = ? AND position = ? AND EXISTS (

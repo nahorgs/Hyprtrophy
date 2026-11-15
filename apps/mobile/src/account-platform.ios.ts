@@ -2,6 +2,7 @@ import 'react-native-url-polyfill/auto';
 import { accountConfig, AccountFailure } from './account-model';
 import { AccountService } from './account-service';
 import { createSupabaseBackend } from './supabase-account';
+import { eraseDeviceData } from './device-data';
 
 export function createAccountService() {
   const config = accountConfig(process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN === 'true' || process.env.EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN === 'true' ? 'true' : 'false',
@@ -26,6 +27,7 @@ export function createAccountService() {
   const key = 'hypertrophyiq.apple-sign-in.v1.' + project;
   const secureOptions = { keychainService: 'HypertrophyIQ.account.v1.' + project, keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
   return new AccountService({
+    deviceData: { erase: async () => eraseDeviceData() },
     storage: {
       read: () => SecureStore.getItemAsync(key, secureOptions),
       write: value => SecureStore.setItemAsync(key, value, secureOptions),

@@ -18,10 +18,12 @@ export default function Account() {
   const [password, setPassword] = useState('');
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deletePassword, setDeletePassword] = useState('');
+  const [eraseLocal, setEraseLocal] = useState(false);
   useEffect(() => {
     if (state.phase === 'signed-out' && state.message?.startsWith('Password changed.')) {
       setMode('sign-in'); setCode('');
     }
+    if (state.phase === 'signed-out') { setDeleteOpen(false); setDeletePassword(''); setEraseLocal(false); }
   }, [state.phase, state.message]);
   const busy = ['checking', 'signing-in', 'signing-out', 'sending-reset', 'resetting-password', 'deleting-account'].includes(state.phase);
   function back() { if (router.canGoBack()) router.back(); else router.replace('/'); }
@@ -45,15 +47,21 @@ export default function Account() {
         <Button label="Sign out on this device" onPress={() => { void signOut(); }} />
         {state.provider === 'email' ? deleteOpen ? <View style={styles.form}>
           <Heading>Delete account</Heading>
-          <Copy>This permanently removes your sign-in and cloud account profile. Workouts, goals and your profile stay on this device.</Copy>
+          <Copy>This permanently removes your sign-in and cloud account profile. Choose what happens to workouts, goals and your profile on this device.</Copy>
+          <Button label="Keep data on this device" selected={!eraseLocal} onPress={() => setEraseLocal(false)} />
+          <Button label="Erase data on this device" selected={eraseLocal} onPress={() => setEraseLocal(true)} />
+          <Copy>{eraseLocal
+            ? 'This also erases workouts, routines, manual readings, goals, profile and preferences here. Files you exported remain separate.'
+            : 'Your workouts, readings, goals and profile will stay on this device.'}</Copy>
           <Text style={[styles.label, { color: colors.text }]}>Current password</Text>
           <TextInput accessibilityLabel="Current password to delete account" value={deletePassword} onChangeText={setDeletePassword}
             secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password"
             maxLength={128} style={inputStyle} placeholder="Current password" placeholderTextColor={colors.muted} />
           <Button label="Permanently delete account" onPress={() => Alert.alert('Delete your account?',
-            'Your sign-in and cloud account profile will be removed. Your device data will stay here.', [
+            eraseLocal ? 'Your cloud account and data saved in this app on this device will be removed. Exported files stay separate.'
+              : 'Your cloud account will be removed. Your device data will stay here.', [
               { text: 'Cancel', style: 'cancel' },
-              { text: 'Delete account', style: 'destructive', onPress: () => { const secret = deletePassword; setDeletePassword(''); void deleteAccount(secret); } },
+              { text: 'Delete account', style: 'destructive', onPress: () => { const secret = deletePassword; setDeletePassword(''); void deleteAccount(secret, eraseLocal); } },
             ])} />
           <Button label="Keep account" quiet onPress={() => { setDeleteOpen(false); setDeletePassword(''); }} />
         </View> : <Button label="Delete account" quiet onPress={() => setDeleteOpen(true)} /> : null}

@@ -36,9 +36,9 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
 function fixture(initial = null) {
   let stored = initial;
   let onRevoke;
-  const calls = { apple: 0, signIn: 0, emailCreate: 0, emailSignIn: 0, resetRequest: 0, resetComplete: 0, delete: 0, refresh: 0, remove: 0, write: 0, reset: 0 };
+  const calls = { apple: 0, signIn: 0, emailCreate: 0, emailSignIn: 0, resetRequest: 0, resetComplete: 0, delete: 0, deviceErase: 0, refresh: 0, remove: 0, write: 0, reset: 0 };
   const control = { readError: false, writeError: false, removeError: false, available: true, revoked: false,
-    nativeError: null, serverError: null, badState: false, token: 'e30.e30.synthetic', verified: result(), pause: null };
+    nativeError: null, serverError: null, deviceError: null, badState: false, token: 'e30.e30.synthetic', verified: result(), pause: null };
   let challenge;
   const ports = {
     storage: {
@@ -46,6 +46,7 @@ function fixture(initial = null) {
       async write(raw) { calls.write++; if (control.writeError) throw new Error('Storage failure'); stored = raw; },
       async remove() { calls.remove++; if (control.removeError) throw new Error('Storage failure'); stored = null; },
     },
+    deviceData: { async erase() { calls.deviceErase++; if (control.deviceError) throw control.deviceError; } },
     apple: {
       async available() { return control.available; },
       async challenge() { challenge = { nonce: 'a'.repeat(64), hash: 'b'.repeat(64), state: 'state_' + 'c'.repeat(32) }; return challenge; },
@@ -132,14 +133,31 @@ async function main() {
   assert.equal(f.calls.delete, 0);
   assert.equal(f.service.getSnapshot().phase, 'signed-in');
   f.control.serverError = new Error('Temporary outage');
-  await f.service.deleteAccount('secure-password');
+  await f.service.deleteAccount('secure-password', true);
   assert.equal(f.service.getSnapshot().phase, 'signed-in', 'A failed deletion preserves the account session');
+  assert.equal(f.calls.deviceErase, 0, 'Cloud failure cannot erase device data');
   assert.ok(f.stored(), 'A failed deletion preserves saved credentials');
   f.control.serverError = null;
   await f.service.deleteAccount('secure-password');
   assert.equal(f.calls.delete, 2);
   assert.equal(f.stored(), null);
   assert.equal(f.service.getSnapshot().phase, 'signed-out');
+  assert.equal(f.calls.deviceErase, 0, 'Keep-data choice preserves device data');
+  f = fixture(); await f.service.restore(); await f.service.signInWithEmail('test@example.test', 'secure-password');
+  await f.service.deleteAccount('secure-password', true);
+  assert.equal(f.calls.deviceErase, 1);
+  assert.equal(f.service.getSnapshot().phase, 'signed-out');
+  f = fixture(); await f.service.restore(); await f.service.signInWithEmail('test@example.test', 'secure-password');
+  f.control.deviceError = new Error('Synthetic local failure');
+  await f.service.deleteAccount('secure-password', true);
+  assert.equal(f.stored(), null, 'Cloud deletion still clears saved sign-in after a local failure');
+  assert.equal(f.service.getSnapshot().phase, 'signed-out');
+  assert.equal(f.service.getSnapshot().error, true, 'Local failure offers a retry path');
+  f = fixture(); await f.service.restore(); await f.service.signInWithEmail('test@example.test', 'secure-password');
+  f.control.removeError = true;
+  await f.service.deleteAccount('secure-password', true);
+  assert.equal(f.calls.deviceErase, 0, 'Secure credential cleanup failure does not start device erase');
+  assert.equal(f.service.getSnapshot().phase, 'problem');
   f = fixture(); await f.service.restore();
   await f.service.createEmailAccount('invalid', 'short');
   assert.equal(f.calls.emailCreate, 0);
@@ -234,6 +252,7 @@ async function main() {
     'expo-apple-authentication': { AppleAuthenticationScope: { EMAIL: 1 }, AppleAuthenticationCredentialState: { AUTHORIZED: 1, REVOKED: 0, NOT_FOUND: 2, TRANSFERRED: 3 },
       isAvailableAsync: async () => true, getCredentialStateAsync: async () => 1, addRevokeListener: () => ({ remove() {} }),
       signInAsync: async options => { nativeOptions = options; return { user: appleId, state: options.state, identityToken: 'e30.e30.synthetic' }; } },
+    './device-data': { eraseDeviceData() {} },
   };
   const disabled = loader(nativeImports, { process: { env: {} } })('./account-platform.ios').createAccountService();
   assert.equal(disabled.getSnapshot().phase, 'unavailable'); assert.equal(configured, 0);

@@ -31,8 +31,8 @@
   },
   {
     "file": "docs/ACCOUNT-DELETION-2026-11-15.md",
-    "sha256": "0defd1b6a703e8364c2408bb8a5e1ca09a101766a9d37c8fdfd7510bf130431f",
-    "bytes": 2944
+    "sha256": "df8016986364e27a65d00b6b2ac20082675fd7002eb924cc843f11eaeedb239e",
+    "bytes": 4122
   },
   {
     "file": "docs/ACCOUNT-ROW-PIPELINE-2026-11-14.md",
@@ -41,8 +41,8 @@
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "ad8682b672b95fbc4c7fbb6be51ac30f26d3de34c28b2771b06bc44a0f5ca67a",
-    "bytes": 31090
+    "sha256": "9a13f07647d9748777a15068d8f21ac5ba7f4398ac2861e4574f7c62fca08c4c",
+    "bytes": 31189
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -221,8 +221,8 @@
   },
   {
     "file": "docs/GITHUB-UPLOAD.md",
-    "sha256": "b00d2fa893539f67bf948570644ed604fccca1bb173e92edd7cacb0f93a16508",
-    "bytes": 5535
+    "sha256": "dfbea3a9f9b67b892e5222c9f3a61cef907c8b960457fc83402d34719a9b0a88",
+    "bytes": 6056
   },
   {
     "file": "docs/GLASS-REFERENCE-BRIEF.md",
@@ -251,8 +251,8 @@
   },
   {
     "file": "docs/local-validation.json",
-    "sha256": "df443e9c25ab3666953798f902ce62023a9388abcfc8c21448e995413b280ad4",
-    "bytes": 16803
+    "sha256": "8b61ecca4f205922c80c6a074ad2465eb80f9271ec25d5b55b66b4f668a5fde6",
+    "bytes": 16907
   },
   {
     "file": "docs/M1-NAVIGATION-RECOVERY-2026-11-12.md",
@@ -281,8 +281,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "3b593136ff1eeea563c7aca388b246ba6ef500fb762de9a5fb52e730cf76fbd9",
-    "bytes": 43937
+    "sha256": "2764e7d904275d20995bb7fa0925077666ff577ddf41922b61a2a3d105f47237",
+    "bytes": 45334
   },
   {
     "file": "docs/plans/ios.md",
@@ -371,8 +371,8 @@
   },
   {
     "file": "docs/SECURITY-ACCESSIBILITY.md",
-    "sha256": "4c8a56994c67c998fe6ae7880dca657ca6193ab95f5418ba48c109806bd9f700",
-    "bytes": 31421
+    "sha256": "dbc5d90a19c93a3b9b8a51ac94a73bdce89080e0f43db79eea84c404c08691a7",
+    "bytes": 32284
   },
   {
     "file": "docs/TRAINING-TIME-2026-11-11.md",
@@ -436,8 +436,8 @@
   },
   {
     "file": "scripts/validate-pipeline.py",
-    "sha256": "be34f3370cba3a3526affcbda25de6aed4194a19ba7b26f56679c2be7f2cbbe4",
-    "bytes": 6701
+    "sha256": "5fbb5829c670aae8db1ec93c2b8deb8dc82838d6b46b9b86a12641f745d7cf66",
+    "bytes": 6907
   },
   {
     "file": "research/evaluate.py",
@@ -561,8 +561,8 @@
   },
   {
     "file": "apps/mobile/app/account.tsx",
-    "sha256": "11aecf54f246fd4ce74caad681a75101f5f38d1e48d7941862f9b241cffb8a3e",
-    "bytes": 9461
+    "sha256": "4b540878ea5172eae8f7941d9588aef3f5418a4ec379a7021de532150624f248",
+    "bytes": 10265
   },
   {
     "file": "apps/mobile/app/activity.tsx",
@@ -596,8 +596,8 @@
   },
   {
     "file": "apps/mobile/app/settings.tsx",
-    "sha256": "6fb95bc5c35889aa6bfd19c1283e83945135f8ef3b973550df989b2f01668a27",
-    "bytes": 10739
+    "sha256": "39bee9b2ce90084e079064750214813afecc9bdc202330e49a11f9bcf24148bb",
+    "bytes": 12461
   },
   {
     "file": "apps/mobile/app/workout.tsx",
@@ -611,8 +611,8 @@
   },
   {
     "file": "apps/mobile/src/account-platform.ios.ts",
-    "sha256": "5ff88faf9b47b4d8502c23fbd82a52f2d1ad6127f5f99574e242a0345c66c046",
-    "bytes": 3662
+    "sha256": "dd34cec1861b0418ae44dc34050dedd1cf397df2ca496cc02848121831a8176e",
+    "bytes": 3769
   },
   {
     "file": "apps/mobile/src/account-platform.ts",
@@ -626,8 +626,8 @@
   },
   {
     "file": "apps/mobile/src/account-service.ts",
-    "sha256": "18dcbe453b047d3c3fc41f486438d360c7031757a633e8274cf2334d4687c275",
-    "bytes": 13083
+    "sha256": "61d90d8f394d0a9a7b728ba2193428679dcfaf843e46efbb5dd7fd01da7ef33f",
+    "bytes": 13800
   },
   {
     "file": "apps/mobile/src/ambient-surface.tsx",
@@ -683,6 +683,16 @@
     "file": "apps/mobile/src/data-validation.ts",
     "sha256": "506881f8453825f34c07030a99e25e2c8a02913a8078d130cc913af86902dc90",
     "bytes": 6859
+  },
+  {
+    "file": "apps/mobile/src/device-data.ts",
+    "sha256": "0408bad495b56416be435f66263ccc16f8a8d21b0d1c5fa36b59b60976c0ad15",
+    "bytes": 623
+  },
+  {
+    "file": "apps/mobile/src/device-data.web.ts",
+    "sha256": "9e160eb28adf1898951b2bbe1eac7b22202371b6b6908bac7f5edef1cc2b3adb",
+    "bytes": 1134
   },
   {
     "file": "apps/mobile/src/distance-model.ts",
@@ -926,8 +936,8 @@
   },
   {
     "file": "apps/mobile/src/workouts.ts",
-    "sha256": "9d99115dd74035eb6099851a2ac9636e792fc64a14b2b04ba8bf89b619e8c2c4",
-    "bytes": 20038
+    "sha256": "c77ed0a8a345560027fee98bacad49f5bbdcaffbf57c6c3196b83bda8661a23e",
+    "bytes": 20487
   },
   {
     "file": "apps/mobile/src/workouts.web.ts",
@@ -940,19 +950,24 @@
     "bytes": 11274
   },
   {
+    "file": "apps/mobile/scripts/check-account-choice.cjs",
+    "sha256": "eb9a609d5cce67b0382f00da1713c808d32191c385f1b26929551fa0b85de445",
+    "bytes": 3576
+  },
+  {
     "file": "apps/mobile/scripts/check-account-deletion.cjs",
     "sha256": "c89757abc19af4d82c40c30f7c65454315fe23407eacef651c2d62a246dc9c34",
     "bytes": 3604
   },
   {
     "file": "apps/mobile/scripts/check-account.cjs",
-    "sha256": "a3c20daa4015a9c016f891df38ada1e474ca9359e8dd23e4add6fd00e168e55e",
-    "bytes": 20453
+    "sha256": "3fce0ad346cb4a3ab8df5f0ff1e343ce419df7963f23e285847db082342d88e3",
+    "bytes": 21954
   },
   {
     "file": "apps/mobile/scripts/check-audit-fixes.cjs",
-    "sha256": "44270bf2e46e9ffa62c978871948c9e3e4833e70c5ac1b7b42237779bc9cf049",
-    "bytes": 15172
+    "sha256": "b8bc8408bd398102cd5fb08a0b6994f4ef8a8ffdeec2f006792e4b47085c0676",
+    "bytes": 15650
   },
   {
     "file": "apps/mobile/scripts/check-dashboard-refinement.cjs",
@@ -968,6 +983,11 @@
     "file": "apps/mobile/scripts/check-dependency-compatibility.cjs",
     "sha256": "d707f5e001efccb1c6aed4b4d08c3c044d94dbe0f8f3a32bd0252a8f782ec75e",
     "bytes": 5209
+  },
+  {
+    "file": "apps/mobile/scripts/check-device-data.cjs",
+    "sha256": "dd4c5b92349727ba4a3f505665269dea333b34412e6f6580501d4effce10414e",
+    "bytes": 6079
   },
   {
     "file": "apps/mobile/scripts/check-distance.cjs",

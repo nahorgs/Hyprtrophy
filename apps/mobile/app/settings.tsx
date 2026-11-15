@@ -12,6 +12,7 @@ import { useRouter } from 'expo-router';
 import { readDistanceUnit, saveDistanceUnit } from '../src/preferences';
 import type { DistanceUnit } from '../src/distance-model';
 import { useAccount } from '../src/account-provider';
+import { eraseDeviceData } from '../src/device-data';
 
 const options: { key: AppearancePreference; title: string; description: string; icon: IconName }[] = [
   { key: 'system', title: 'System', description: 'Match your device’s appearance', icon: 'system' },
@@ -61,6 +62,9 @@ export default function Settings() {
   const [dataStatus, setDataStatus] = useState('');
   const [dataError, setDataError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [confirmEraseDevice, setConfirmEraseDevice] = useState(false);
+  const [deviceStatus, setDeviceStatus] = useState('');
+  const [deviceError, setDeviceError] = useState('');
   const [exporting, setExporting] = useState(false);
   const exportPending = useRef(false);
   function changeUnit(next: WeightUnit) {
@@ -88,6 +92,16 @@ export default function Settings() {
       deleteAllWorkouts(); setConfirmDelete(false); setDataError('');
       setDataStatus('All saved workouts and the active draft were deleted. Manual activity, routines, macros, goals, your profile and preferences remain on this device.');
     } catch { setDataError('Couldn’t delete workouts. Try again.'); }
+  }
+  function eraseDevice() {
+    try {
+      eraseDeviceData();
+      setConfirmEraseDevice(false); setDeviceError('');
+      setDeviceStatus('Training data, readings and profile were erased from this device. Your account and exported files are separate. Appearance resets when you reopen the app.');
+      refreshUnit(); refreshDistance();
+    } catch {
+      setDeviceStatus(''); setDeviceError('Some device data could remain. Retry this action after checking that storage is available.');
+    }
   }
   return <Page tab="settings" day={day}>
     <Title title="Settings" />
@@ -146,6 +160,19 @@ export default function Settings() {
     <Card>
       <Heading>Privacy and connections</Heading>
       <Copy>Account access is managed separately from your local profile. Health and nutrition services are not connected; daily readings appear only when you enter them. Workout exports contain personal training records; choose where you save or share them.</Copy>
+    </Card>
+    <Card>
+      <Heading>Data on this device</Heading>
+      <Copy>Erase workouts, routines, manual readings, goals, profile and preferences saved in this app. This does not delete your cloud account, sign you out, or remove files you exported.</Copy>
+      {confirmEraseDevice ? <>
+        <Copy alert>This cannot be undone in the app. If any storage step fails, retry here; records that were already erased cannot be restored.</Copy>
+        <View style={styles.unitActions}>
+          <Button label="Keep device data" onPress={() => setConfirmEraseDevice(false)} />
+          <Button label="Permanently erase device data" onPress={eraseDevice} />
+        </View>
+      </> : <Button label="Erase data on this device" quiet onPress={() => { setConfirmEraseDevice(true); setDeviceStatus(''); setDeviceError(''); }} />}
+      {deviceStatus ? <Copy status>{deviceStatus}</Copy> : null}
+      {deviceError ? <Copy alert>{deviceError}</Copy> : null}
     </Card>
   </Page>;
 }

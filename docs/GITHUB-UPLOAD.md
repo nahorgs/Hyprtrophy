@@ -1,5 +1,7 @@
 # GitHub connection and upload
 
+November 15 deletion branch checkpoint: reviewed commit `56b553a` was pushed to the previously authorized private `milestone/account-policy-2026-11-14` branch. [GitHub Actions run 43756375669](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43756375669) completed successfully with both `local-checks` and `account-policy` jobs. The upload manifest matched all copied files before commit; account credentials, user records, dependencies and generated bundles were excluded. No merge or App Store release occurred.
+
 November 15 recovery branch checkpoint: reviewed commit `382c37f` was pushed to the previously authorized private `milestone/account-policy-2026-11-14` branch. [GitHub Actions run 43746990112](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43746990112) completed successfully with both `local-checks` and `account-policy` jobs passing. Remote `main` remained at `52a0662`; no merge, release build or deployment occurred. The upload allowlist excluded local environment keys, workout data, dependencies and build artifacts.
 
 Hosted branch checkpoint, November 14: branch `milestone/account-policy-2026-11-14` pointed to `502ec93`; `main` remained `52a0662`. [Run 43654986070](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43654986070) passed both jobs at that revision. The worktree was clean and all 225 manifest entries matched their copied bytes. Later branch commits need their own checks.

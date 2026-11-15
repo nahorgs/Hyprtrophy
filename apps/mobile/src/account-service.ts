@@ -2,6 +2,7 @@ import { AccountFailure, parseSavedSignIn, savedSignIn, validAppleUser, type Acc
 
 export type AccountPorts = {
   storage: { read(): Promise<string | null>; write(value: string): Promise<void>; remove(): Promise<void> };
+  deviceData?: { erase(): Promise<void> };
   apple: {
     available(): Promise<boolean>;
     challenge(): Promise<{ nonce: string; hash: string; state: string }>;
@@ -192,15 +193,16 @@ export class AccountService {
     catch {
       p.backend.reset();
       this.publish({ phase: 'problem', error: true, message: 'Your saved sign-in couldn’t be cleared. Try signing out again.' });
-      return;
+      return false;
     }
     // Local sign-out succeeds even during a service outage. Remote revocation is best effort.
     try { await p.backend.signOut(); } catch { /* No raw auth errors or tokens enter logs/UI. */ }
     p.backend.reset();
     this.publish({ phase: 'signed-out', message });
+    return true;
   }
-  signOut = () => this.ports ? this.enqueue(() => this.clear('Signed out on this device.')) : Promise.resolve();
-  deleteAccount = (password: string) => this.ports ? this.enqueue(async () => {
+  signOut = () => this.ports ? this.enqueue(async () => { await this.clear('Signed out on this device.'); }) : Promise.resolve();
+  deleteAccount = (password: string, eraseLocal = false) => this.ports ? this.enqueue(async () => {
     if (this.state.phase !== 'signed-in' || this.state.provider !== 'email') return;
     if (password.length < 8 || password.length > 128) {
       this.publish({ ...this.state, error: true, message: 'Enter your current password to delete this account.' }); return;
@@ -210,14 +212,25 @@ export class AccountService {
     try {
       if (!this.ports!.backend.deleteAccount) throw new AccountFailure('invalid');
       await this.ports!.backend.deleteAccount(password);
-      await this.clear('Account deleted. Workouts and your profile remain on this device.');
     } catch {
       this.publish({ ...previous, error: true, message: 'Deletion could not be confirmed. Check your password and connection, then retry. Your local workouts and profile remain on this device.' });
+      return;
+    }
+    const cleared = await this.clear(eraseLocal ? 'Account deleted. Clearing device data…' :
+      'Account deleted. Workouts and your profile remain on this device.');
+    if (eraseLocal && cleared) {
+      try {
+        if (!this.ports!.deviceData) throw new Error('Device erase unavailable');
+        await this.ports!.deviceData.erase();
+        this.publish({ phase: 'signed-out', message: 'Account and device data deleted. Files you exported are separate.' });
+      } catch {
+        this.publish({ phase: 'signed-out', error: true, message: 'Account deleted, but some device data could remain. Use Settings → Erase data on this device to retry.' });
+      }
     }
   }) : Promise.resolve();
   watchRevoke = () => {
     try {
-      return this.ports?.apple.watchRevoke(() => { if (this.state.provider === 'apple') void this.enqueue(() => this.clear('Apple access has ended. Sign in again when you’re ready.')); }) ?? (() => {});
+      return this.ports?.apple.watchRevoke(() => { if (this.state.provider === 'apple') void this.enqueue(async () => { await this.clear('Apple access has ended. Sign in again when you’re ready.'); }); }) ?? (() => {});
     } catch {
       this.revocationWatchFailed = true;
       this.publish({ phase: 'unavailable', reason: 'platform' });

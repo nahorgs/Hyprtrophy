@@ -58,7 +58,7 @@ assert.equal(daily.goals.steps, 8000);
 
 // The release-facing Settings surface hides a disabled account entry, and
 // describes workout-only export/deletion without implying a full data backup.
-let accountPhase = 'unavailable'; let settingSlots = []; let settingCursor = 0; let deletedWorkouts = 0;
+let accountPhase = 'unavailable'; let settingSlots = []; let settingCursor = 0; let deletedWorkouts = 0; let erasedDevice = 0;
 const settingsReact = { useRef: initial => ({ current: initial }), useState(initial) {
   const slot = settingCursor++;
   if (!(slot in settingSlots)) settingSlots[slot] = typeof initial === 'function' ? initial() : initial;
@@ -76,6 +76,7 @@ const settings = load('app/settings.tsx', {
   '../src/workout-sharing': { shareWorkoutExport: async () => {} },
   '../src/preferences': { readDistanceUnit: () => 'mi', saveDistanceUnit() {} },
   '../src/account-provider': { useAccount: () => ({ state: { phase: accountPhase } }) },
+  '../src/device-data': { eraseDeviceData() { erasedDevice++; } },
 });
 const settingsNodes = () => { settingCursor = 0; return nodes(settings.default()); };
 const buttons = tree => tree.filter(node => node.type === 'Button').map(node => node.props.label);
@@ -90,6 +91,11 @@ settingsTree.find(node => node.type === 'Button' && node.props.label === 'Perman
 settingsTree = settingsNodes();
 assert.equal(deletedWorkouts, 1);
 assert.ok(settingsTree.some(node => node.type === 'Copy' && String(node.props.children).includes('Manual activity, routines, macros, goals, your profile and preferences remain')));
+settingsTree.find(node => node.type === 'Button' && node.props.label === 'Erase data on this device').props.onPress();
+settingsTree = settingsNodes();
+assert.equal(erasedDevice, 0, 'First tap only opens the device-data confirmation');
+settingsTree.find(node => node.type === 'Button' && node.props.label === 'Permanently erase device data').props.onPress();
+assert.equal(erasedDevice, 1);
 
 for (const platform of ['web', 'native-sqlite']) {
   const a = loadAdapter(platform);

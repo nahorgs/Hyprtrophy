@@ -20,6 +20,7 @@ args = parser.parse_args()
 checks = [
     ('TypeScript', [args.node, 'node_modules/typescript/bin/tsc', '--noEmit'], mobile),
     ('Workout adapters', [args.node, 'scripts/check-data.cjs'], mobile),
+    ('Device data erase and rollback', [args.node, 'scripts/check-device-data.cjs'], mobile),
     ('Workout editor navigation and failure recovery', [args.node, 'scripts/check-workout-editor.cjs'], mobile),
     ('Routine snapshots and atomic start', [args.node, 'scripts/check-routines.cjs'], mobile),
     ('Routine editing, conflicts and snapshot preservation', [args.node, 'scripts/check-routine-editing.cjs'], mobile),
@@ -33,6 +34,7 @@ checks = [
     ('Distance units and preference preservation', [args.node, 'scripts/check-distance.cjs'], mobile),
     ('Dashboard calorie targets and scroll cascade', [args.node, 'scripts/check-dashboard-refinement.cjs'], mobile),
     ('Apple and email account lifecycle and native adapter', [args.node, 'scripts/check-account.cjs'], mobile),
+    ('Account deletion keep-or-erase confirmation', [args.node, 'scripts/check-account-choice.cjs'], mobile),
     ('Supabase SDK authentication boundary', [args.node, 'scripts/check-account-backend.cjs'], mobile),
     ('Email account deletion authorization boundary', [args.node, 'scripts/check-account-deletion.cjs'], mobile),
     ('SQLite migration and rollback', [args.node, 'scripts/check-migrations.cjs'], mobile),
