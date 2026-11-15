@@ -10,7 +10,7 @@ Owners: **You** = account holder/product owner; **Dev** = implementation and bui
 
 | Area | Verified state / remaining work |
 | --- | --- |
-| Local engineering | 28/28 Windows pipeline checks, zero dependency advisory findings and isolated locked install plus web/iOS/Android exports passed at 2026-11-14 18:44:42 UTC; 77 export hashes matched. [Hosted run 43653525991](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43653525991) passed both app and account-policy jobs at commit `02bc008`, including 8/8 pgTAP assertions. Four empty-day web screens were rendered at 320px/430px in both themes. This is not an installed iPhone result. |
+| Local engineering | 28/28 Windows pipeline checks, zero dependency advisory findings and isolated locked install plus web/iOS/Android exports passed at 2026-11-14 18:44:42 UTC; 77 export hashes matched. [Hosted run 43656695735](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43656695735) passed both app and account-policy jobs at commit `12456a1`, including 12/12 pgTAP assertions. Four empty-day web screens were rendered at 320px/430px in both themes. This is not an installed iPhone result. |
 | First-release decisions | November 14: accounts are required; unsaved activity and macro dates show only real or manual readings, with no illustrative targets. [Implementation and remaining gates](FIRST-RELEASE-DATA-2026-11-14.md). |
 | Audit fixes | Implementation changes for all 12 findings; fresh rendered/native acceptance remains open. See [remediation](audits/2026-11-13/REMEDIATION.md). |
 | Apple / Expo accounts | Prior checkpoint says unavailable; current availability is unconfirmed. No enrollment, payment, legal agreement or signing action has been performed. |
