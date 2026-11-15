@@ -31,8 +31,8 @@
   },
   {
     "file": "docs/ACCOUNT-ROW-PIPELINE-2026-11-14.md",
-    "sha256": "15f0eb7233619c039cc85340bd7bb0bfb07e995cfcf19fb8606922af4962b336",
-    "bytes": 6024
+    "sha256": "ff1d9c2165caa7bf0fb0f808440a947c516556c411b796183074d6908f03102b",
+    "bytes": 6434
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
@@ -471,8 +471,8 @@
   },
   {
     "file": "supabase/tests/account_profiles_rls_test.sql",
-    "sha256": "85f6d28f0f5fc03493615bd927d8fa73f89ad9f2191a9eea389693d02efeb751",
-    "bytes": 2075
+    "sha256": "a37483e7c1b008dce689c4d8c79ea99d839d8a923dcb7108eba7806efeada86f",
+    "bytes": 2806
   },
   {
     "file": "apps/mobile/package.json",
