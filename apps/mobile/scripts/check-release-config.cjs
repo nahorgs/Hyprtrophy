@@ -3,6 +3,8 @@ const config = require('../app.config.js');
 const staticConfig = require('../app.json').expo;
 const eas = require('../eas.json');
 
+assert.equal(eas.build.preview.environment, 'preview', 'Device preview uses preview environment only');
+assert.equal(eas.build.simulator.environment, 'development', 'Simulator uses development environment only');
 assert.equal(eas.build.testflight.distribution, 'store');
 assert.equal(eas.build.testflight.environment, 'preview');
 assert.equal(eas.build.release.distribution, 'store');

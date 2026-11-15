@@ -36,8 +36,8 @@
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "ed6c8dcfee869008273f3001f0f58575c799e23bd1ad2847c5187767afa607e0",
-    "bytes": 30347
+    "sha256": "8553113c89ffc09152cd98c61a456de1282b83573d4a252cc820f38df436a34b",
+    "bytes": 30640
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -116,7 +116,7 @@
   },
   {
     "file": "docs/clean-install-validation.json",
-    "sha256": "893cf729ec332bdd8c4399f0f00852d985b09e903afaa225b0392a5a0af90a6d",
+    "sha256": "08d9b09b0a6a2af18e7d803d495671b4a35a80527861c522c73812aa1930bd70",
     "bytes": 98075
   },
   {
@@ -163,6 +163,11 @@
     "file": "docs/DEVELOPMENT-2026-11-11.md",
     "sha256": "7c07f751ded1ce8d167dac245ab2a026cfba26956aa001404768706d7110e59b",
     "bytes": 21782
+  },
+  {
+    "file": "docs/DEVELOPMENT-ACCOUNT-SETUP-2026-11-14.md",
+    "sha256": "052f2e83cfe5196d15235954a2b53d4af8850a924543bdbcf9dccf82c9471397",
+    "bytes": 7219
   },
   {
     "file": "docs/DEVELOPMENT-CONTINUITY.md",
@@ -231,12 +236,12 @@
   },
   {
     "file": "docs/isolated-bundle-validation.json",
-    "sha256": "af49496b86eacab0c57ba794f35dcdd6c15fa87b22c90c6d41d22a966626d2a3",
-    "bytes": 36519
+    "sha256": "d20172b35071d5da404f65f2b377470c9a3e347d8349b21cd6d849fed30a86e0",
+    "bytes": 36520
   },
   {
     "file": "docs/local-validation.json",
-    "sha256": "f510c51a3d017ef134facd66a1f46169aaf546b0a5580f63c5fbd5eb3927e5f5",
+    "sha256": "39c546a6658868261ba673c18bf8c8984fffd6fe52f28e7ad95e43db2882cfc1",
     "bytes": 12180
   },
   {
@@ -266,8 +271,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "6b41509e0eab4e1532810905382b6def048e568e4552f267c982b3c902e34609",
-    "bytes": 38404
+    "sha256": "18ae9b176c82431f45678871408be6644c44d90ef1c1a595531bace93c31806e",
+    "bytes": 39203
   },
   {
     "file": "docs/plans/ios.md",
@@ -356,8 +361,8 @@
   },
   {
     "file": "docs/SECURITY-ACCESSIBILITY.md",
-    "sha256": "e5dca080197252b3e6b7cbf26c7e5c8c9a71abf1e9d240fbcc3761b2feeac9fc",
-    "bytes": 28920
+    "sha256": "bbe8573a7ae92b77c12ca4eb741be70b4287acb16e237cdfff14cc5dce9391cf",
+    "bytes": 29750
   },
   {
     "file": "docs/TRAINING-TIME-2026-11-11.md",
@@ -491,8 +496,8 @@
   },
   {
     "file": "apps/mobile/eas.json",
-    "sha256": "c769cf9629796182410a7823f468caf66114bb1a065cf4a5db87d87778e4ee14",
-    "bytes": 457
+    "sha256": "8d18bb6c5a9c451cdc4d33c64aa7d1baa0269740de092665c914e300d1ce720d",
+    "bytes": 513
   },
   {
     "file": "apps/mobile/tsconfig.json",
@@ -511,8 +516,8 @@
   },
   {
     "file": "apps/mobile/.env.example",
-    "sha256": "97aa35a614830bd6608888c207a04b3a082d31c029150b69148af52b8d6ea53d",
-    "bytes": 272
+    "sha256": "865df1f0f43ecf464ca6a7a890dbaecec3dffc2d455c777ffb25146a20f1cea5",
+    "bytes": 443
   },
   {
     "file": "apps/mobile/app.config.js",
@@ -976,8 +981,8 @@
   },
   {
     "file": "apps/mobile/scripts/check-release-config.cjs",
-    "sha256": "a22fe0bccc8eaa5254239f0231eb8999f5a3b51ab73a935836a3529700dcd839",
-    "bytes": 2541
+    "sha256": "4aebf47b68c30b81ba30ae6e0b2f4201c569e81df64f522db33ced1b768185ce",
+    "bytes": 2754
   },
   {
     "file": "apps/mobile/scripts/check-routine-editing.cjs",
