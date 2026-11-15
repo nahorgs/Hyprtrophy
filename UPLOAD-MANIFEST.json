@@ -246,8 +246,8 @@
   },
   {
     "file": "docs/M2-EXPORT-RECOVERY-2026-11-12.md",
-    "sha256": "697145a861e4a6cab7356369dad203ae6fdcf9cc0e75023f5712625012f4d0f4",
-    "bytes": 6747
+    "sha256": "0799d574dfad9b81f3172ac52e4802acb8091f245f3c7e9aae35404c384a7c99",
+    "bytes": 8075
   },
   {
     "file": "docs/M2-ROUTINE-EDITING-2026-11-12.md",
@@ -261,13 +261,13 @@
   },
   {
     "file": "docs/MVP-CHECKLIST.md",
-    "sha256": "b5078e425aa943dc13d56bf12d4c06207acbfd46646312fdb79acb39d9b873c0",
-    "bytes": 13864
+    "sha256": "81065573f9f428c51b1d969d9c6658253a3eda00fc14bddb514fab78fedf3a14",
+    "bytes": 13992
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "6aeda6339c623959649e6cfb6b7ff5d0122b78104561ebe2e07db0103f1f7ae0",
-    "bytes": 37945
+    "sha256": "6b41509e0eab4e1532810905382b6def048e568e4552f267c982b3c902e34609",
+    "bytes": 38404
   },
   {
     "file": "docs/plans/ios.md",

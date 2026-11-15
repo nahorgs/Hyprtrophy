@@ -1,5 +1,11 @@
 # M2 export reliability and recovery
 
+## Browser download acceptance, November 14
+
+In an isolated headless Chrome profile on Windows, the current `/settings` screen's **Export Workouts** button downloaded `hypertrophyiq-workouts.json` to the browser's configured download directory. The empty export was 123 bytes and parsed as schema version 2 with zero sessions and routines; the screen showed the download-requested status. After writing one valid synthetic completed workout and one routine into that disposable profile's browser storage and reloading, a second button click downloaded a 706-byte file. Its session and routine arrays matched the saved fixture exactly. No real user records were read or changed. The disposable CDP check remains under ignored `apps/mobile/.expo/visual-check/`; the downloaded files are local evidence, not release artifacts.
+
+This closes the **Windows Chrome browser-download interaction and data-match check** for these two fixtures. It does not establish browser behavior on other engines, native share-sheet behavior, temporary-file cleanup on device, restored data after import, assistive-technology acceptance, or M2 completion. The export contains personal workout data and must be saved or shared deliberately; the existing Settings copy states that scope. No new permission, remote transfer or retention path was added.
+
 November 12, 2026. This increment advances the starter-kit export checks. It does not close M2 or approve distribution.
 
 ## Result
