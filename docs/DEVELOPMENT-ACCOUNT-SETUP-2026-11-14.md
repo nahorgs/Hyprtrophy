@@ -2,21 +2,23 @@
 
 ## Current state
 
-The owner confirmed that neither a hosted development Supabase project nor Apple sign-in configuration exists yet. This repo has an owner-scoped account migration and client write/read checks, but no real hosted user or account row. An ignored `apps/mobile/.env.local` has been prepared with blank public project fields and `EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN=false`; no Supabase project is linked. The flag stays `false` in release and shared builds until account deletion, authorization, privacy and signed-device checks pass. The Windows browser, iOS export and disposable CI database checks do not substitute for a signed iPhone test.
+The owner subsequently supplied a candidate development Supabase URL with project reference `zzeplfxxiyhqxzomdksb`. The ignored `apps/mobile/.env.local` already has that exact URL and a publishable-format key; its account flag remains `false`. The key value was not printed or committed. A read-only check returned HTTP 200 from Auth health and public Auth settings; the latter advertises Apple provider `false`. A zero-row `account_profiles` REST request returned HTTP 404 / `PGRST205`, meaning that table is not currently found in PostgREST's schema cache. This is consistent with the migration not being applied, but the linked database migration history has not been inspected. No Supabase CLI login or project link exists locally. Confirm that this is a disposable development project, separate from production, before any remote migration.
 
-The `preview` EAS build profile now explicitly selects Expo's `preview` environment, and the `simulator` profile selects `development`; `testflight` and `release` retain their separate preview and production environments. This makes the intended project boundary visible in source. No EAS project ID, Apple bundle ID, Supabase URL or key has been invented.
+This repo has an owner-scoped account migration and client write/read checks, but no verified hosted account row. `EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN` stays `false` in release and shared builds until account deletion, authorization, privacy and signed-device checks pass. The Windows browser, iOS export and disposable CI database checks do not substitute for a signed iPhone test. [Supabase's error reference](https://supabase.com/docs/guides/api/rest/postgrest-error-codes) defines `PGRST205` as a table not found in the API schema cache.
+
+The `preview` EAS build profile explicitly selects Expo's `preview` environment, and the `simulator` profile selects `development`; `testflight` and `release` retain their separate preview and production environments. This makes the intended project boundary visible in source. No EAS project ID or Apple bundle ID has been invented.
 
 ## 1. Create the disposable Supabase development project
 
-1. The account holder signs in to [Supabase](https://supabase.com/dashboard) and creates a project named **HypertrophyIQ Development** in an appropriate region. Keep the database password and any access token in a password manager; do not send them in chat or commit them. Keep this project separate from the eventual production project.
-2. Record the project reference from the dashboard URL and obtain its project URL and **publishable** key from the project's Connect dialog or Settings → API Keys. The publishable key is designed for the client; `service_role`, `sb_secret_…`, database passwords and management tokens never enter Expo environment variables or client code. [Supabase key guidance](https://supabase.com/docs/guides/getting-started/api-keys).
-3. Fill the already prepared ignored `apps/mobile/.env.local` with only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; leave `EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN=false`. Expo SDK 58 loads `.env.local` for local commands and inlines `EXPO_PUBLIC_` values into the client bundle, so treat every such value as public. [Expo environment guidance](https://docs.expo.dev/guides/environment-variables/).
+1. In the [Supabase dashboard](https://supabase.com/dashboard), confirm that `zzeplfxxiyhqxzomdksb` is the intended **development** project and is separate from eventual production. Keep the database password and any access token in a password manager; do not send them in chat or commit them.
+2. The project URL and publishable-format key are already in the ignored `.env.local`. Confirm the key belongs to this project in its Connect dialog or Settings → API Keys. The publishable key is designed for the client; `service_role`, `sb_secret_…`, database passwords and management tokens never enter Expo environment variables or client code. [Supabase key guidance](https://supabase.com/docs/guides/getting-started/api-keys).
+3. Leave `EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN=false` while account deletion and native gates remain open. Expo SDK 58 loads `.env.local` for local commands and inlines `EXPO_PUBLIC_` values into the client bundle, so treat every such value as public. [Expo environment guidance](https://docs.expo.dev/guides/environment-variables/).
 
 The migration can then be applied from the repository root. First authenticate and link **only the development project**, inspect the dry run, and confirm the linked project reference before applying:
 
 ```powershell
 npx supabase login
-npx supabase link --project-ref <development-project-ref>
+npx supabase link --project-ref zzeplfxxiyhqxzomdksb
 npx supabase migration list --remote
 npx supabase db push --dry-run --remote
 npx supabase db push --remote
@@ -39,7 +41,7 @@ When the Expo account exists, link this app to an EAS project and place its actu
 - On a signed iPhone build, create an account, verify the actual `account_profiles` row, force-quit/relaunch and retrieve the same row; repeat expiry, offline/retry, revocation, deletion and second-device cases. Record build/device/project identifiers without tokens or personal data.
 - Finish privacy, support, accessibility and release checks in the [App Store deployment todo](APP-STORE-DEPLOYMENT-TODO.md). Only then enable account creation in the appropriate build environment.
 
-**Owner handoff:** create the development Supabase project and an Expo account first. To continue the repository work, provide the non-secret Supabase project reference, project URL and publishable key through a secure local configuration path, plus the chosen Apple bundle ID once registered. Do not provide passwords, Apple `.p8` keys, service-role keys or access tokens in chat.
+**Owner handoff:** confirm the supplied project is disposable development, then sign in to the Supabase CLI locally so migration history and the dry run can be inspected. The project URL/key are already configured locally. An Expo account and the later registered Apple bundle ID are still needed. Do not provide passwords, Apple `.p8` keys, service-role keys or access tokens in chat.
 
 ## Validation evidence
 

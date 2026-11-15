@@ -36,8 +36,8 @@
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "8553113c89ffc09152cd98c61a456de1282b83573d4a252cc820f38df436a34b",
-    "bytes": 30640
+    "sha256": "f849d1d73c8d31f4a2ee6c98d37c1e49d1cee9477ea34938427834d41c5c9747",
+    "bytes": 30839
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -166,8 +166,8 @@
   },
   {
     "file": "docs/DEVELOPMENT-ACCOUNT-SETUP-2026-11-14.md",
-    "sha256": "052f2e83cfe5196d15235954a2b53d4af8850a924543bdbcf9dccf82c9471397",
-    "bytes": 7219
+    "sha256": "a030f212e14c71350e0f506d01778154a713da06ca00da27ca31693ae98e65a4",
+    "bytes": 7821
   },
   {
     "file": "docs/DEVELOPMENT-CONTINUITY.md",
@@ -271,8 +271,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "18ae9b176c82431f45678871408be6644c44d90ef1c1a595531bace93c31806e",
-    "bytes": 39203
+    "sha256": "7eb46cd32cb87b11132d8afe1be52040a45711cdcd44324b95c3cd0ee3aa63a6",
+    "bytes": 39816
   },
   {
     "file": "docs/plans/ios.md",
