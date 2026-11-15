@@ -4,7 +4,7 @@ export type SavedSignIn = { version: 1; userId: string; appleUserId: string; ref
   { version: 2; userId: string; provider: 'email'; refreshToken: string };
 export type VerifiedSignIn = { user: AccountUser; appleUserId?: string; refreshToken: string; expiresAt: number };
 export type AccountState = {
-  phase: 'unavailable' | 'checking' | 'signed-out' | 'signing-in' | 'check-email' | 'sending-reset' | 'reset-email-sent' | 'resetting-password' | 'signed-in' | 'signing-out' | 'offline' | 'problem';
+  phase: 'unavailable' | 'checking' | 'signed-out' | 'signing-in' | 'check-email' | 'sending-reset' | 'reset-email-sent' | 'resetting-password' | 'signed-in' | 'signing-out' | 'deleting-account' | 'offline' | 'problem';
   reason?: 'setup' | 'platform'; provider?: 'apple' | 'email'; user?: AccountUser; expiresAt?: number; message?: string; error?: boolean;
 };
 

@@ -36,7 +36,7 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
 function fixture(initial = null) {
   let stored = initial;
   let onRevoke;
-  const calls = { apple: 0, signIn: 0, emailCreate: 0, emailSignIn: 0, resetRequest: 0, resetComplete: 0, refresh: 0, remove: 0, write: 0, reset: 0 };
+  const calls = { apple: 0, signIn: 0, emailCreate: 0, emailSignIn: 0, resetRequest: 0, resetComplete: 0, delete: 0, refresh: 0, remove: 0, write: 0, reset: 0 };
   const control = { readError: false, writeError: false, removeError: false, available: true, revoked: false,
     nativeError: null, serverError: null, badState: false, token: 'e30.e30.synthetic', verified: result(), pause: null };
   let challenge;
@@ -65,6 +65,7 @@ function fixture(initial = null) {
       async signInEmail(email, password) { calls.emailSignIn++; assert.equal(email, 'test@example.test'); assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; return { ...control.verified, appleUserId: undefined }; },
       async requestPasswordReset(email) { calls.resetRequest++; assert.equal(email, 'test@example.test'); if (control.serverError) throw control.serverError; },
       async completePasswordReset(email, code, password) { calls.resetComplete++; assert.equal(email, 'test@example.test'); assert.equal(code, '123456'); assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; },
+      async deleteAccount(password) { calls.delete++; assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; },
       async refresh() { calls.refresh++; if (control.serverError) throw control.serverError; return control.verified; },
       async signOut() { if (control.serverError) throw control.serverError; },
       reset() { calls.reset++; },
@@ -126,6 +127,19 @@ async function main() {
   assert.equal(f.service.getSnapshot().phase, 'signed-in', 'Email restore does not require Apple availability');
   await f.service.signOut();
   assert.equal(f.stored(), null);
+  f = fixture(); await f.service.restore(); await f.service.signInWithEmail('test@example.test', 'secure-password');
+  await f.service.deleteAccount('short');
+  assert.equal(f.calls.delete, 0);
+  assert.equal(f.service.getSnapshot().phase, 'signed-in');
+  f.control.serverError = new Error('Temporary outage');
+  await f.service.deleteAccount('secure-password');
+  assert.equal(f.service.getSnapshot().phase, 'signed-in', 'A failed deletion preserves the account session');
+  assert.ok(f.stored(), 'A failed deletion preserves saved credentials');
+  f.control.serverError = null;
+  await f.service.deleteAccount('secure-password');
+  assert.equal(f.calls.delete, 2);
+  assert.equal(f.stored(), null);
+  assert.equal(f.service.getSnapshot().phase, 'signed-out');
   f = fixture(); await f.service.restore();
   await f.service.createEmailAccount('invalid', 'short');
   assert.equal(f.calls.emailCreate, 0);

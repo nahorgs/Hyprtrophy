@@ -60,7 +60,7 @@ if (root / design_tokens).is_file():
 workflow = Path('.github/workflows/validate.yml')
 if (root / workflow).is_file():
     write(workflow, (root / workflow).read_bytes())
-for folder, suffixes in [('docs', {'.md', '.json', '.patch'}), ('scripts', {'.py', '.ps1'}), ('research', {'.py', '.md', '.json', '.sha256'}), ('supabase', {'.sql', '.toml'})]:
+for folder, suffixes in [('docs', {'.md', '.json', '.patch'}), ('scripts', {'.py', '.ps1'}), ('research', {'.py', '.md', '.json', '.sha256'}), ('supabase', {'.sql', '.toml', '.ts'})]:
     for p in sorted((root / folder).rglob('*')):
         if p.is_file() and p.suffix in suffixes and '__pycache__' not in p.parts:
             write(p.relative_to(root), p.read_bytes())

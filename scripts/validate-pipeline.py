@@ -34,6 +34,7 @@ checks = [
     ('Dashboard calorie targets and scroll cascade', [args.node, 'scripts/check-dashboard-refinement.cjs'], mobile),
     ('Apple and email account lifecycle and native adapter', [args.node, 'scripts/check-account.cjs'], mobile),
     ('Supabase SDK authentication boundary', [args.node, 'scripts/check-account-backend.cjs'], mobile),
+    ('Email account deletion authorization boundary', [args.node, 'scripts/check-account-deletion.cjs'], mobile),
     ('SQLite migration and rollback', [args.node, 'scripts/check-migrations.cjs'], mobile),
     ('External navigation input guards', [args.node, 'scripts/check-navigation.cjs'], mobile),
     ('Routing and fingerprint dependency compatibility', [args.node, 'scripts/check-dependency-compatibility.cjs'], mobile),

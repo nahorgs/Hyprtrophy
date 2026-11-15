@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useAccount } from '../src/account-provider';
 import { AppleAccountButton } from '../src/apple-account-button';
 import { Button, Card, Copy, Heading, Page, Title, usePalette } from '../src/ui';
@@ -11,17 +11,19 @@ const appleEnabled = process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN === 'true' && 
 export default function Account() {
   const router = useRouter();
   const colors = usePalette();
-  const { state, signIn, createEmailAccount, signInWithEmail, requestPasswordReset, completePasswordReset, signOut, retry } = useAccount();
+  const { state, signIn, createEmailAccount, signInWithEmail, requestPasswordReset, completePasswordReset, deleteAccount, signOut, retry } = useAccount();
   const [mode, setMode] = useState<'sign-in' | 'create' | 'recover'>('sign-in');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
   useEffect(() => {
     if (state.phase === 'signed-out' && state.message?.startsWith('Password changed.')) {
       setMode('sign-in'); setCode('');
     }
   }, [state.phase, state.message]);
-  const busy = ['checking', 'signing-in', 'signing-out', 'sending-reset', 'resetting-password'].includes(state.phase);
+  const busy = ['checking', 'signing-in', 'signing-out', 'sending-reset', 'resetting-password', 'deleting-account'].includes(state.phase);
   function back() { if (router.canGoBack()) router.back(); else router.replace('/'); }
   function submit() {
     const secret = password;
@@ -41,6 +43,20 @@ export default function Account() {
         <Heading>{state.provider === 'apple' ? 'Signed in with Apple' : 'Signed in with email'}</Heading>
         {state.user?.email ? <Copy>{state.user.email}</Copy> : <Copy>Your account is connected.</Copy>}
         <Button label="Sign out on this device" onPress={() => { void signOut(); }} />
+        {state.provider === 'email' ? deleteOpen ? <View style={styles.form}>
+          <Heading>Delete account</Heading>
+          <Copy>This permanently removes your sign-in and cloud account profile. Workouts, goals and your profile stay on this device.</Copy>
+          <Text style={[styles.label, { color: colors.text }]}>Current password</Text>
+          <TextInput accessibilityLabel="Current password to delete account" value={deletePassword} onChangeText={setDeletePassword}
+            secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password"
+            maxLength={128} style={inputStyle} placeholder="Current password" placeholderTextColor={colors.muted} />
+          <Button label="Permanently delete account" onPress={() => Alert.alert('Delete your account?',
+            'Your sign-in and cloud account profile will be removed. Your device data will stay here.', [
+              { text: 'Cancel', style: 'cancel' },
+              { text: 'Delete account', style: 'destructive', onPress: () => { const secret = deletePassword; setDeletePassword(''); void deleteAccount(secret); } },
+            ])} />
+          <Button label="Keep account" quiet onPress={() => { setDeleteOpen(false); setDeletePassword(''); }} />
+        </View> : <Button label="Delete account" quiet onPress={() => setDeleteOpen(true)} /> : null}
       </> : state.phase === 'unavailable' ? <>
         <Heading>Keep training on this device</Heading>
         <Copy>{state.reason === 'platform'
@@ -49,7 +65,7 @@ export default function Account() {
         {emailEnabled && state.reason === 'platform' ? <Button label="Clear saved sign-in on this device" quiet onPress={() => { void signOut(); }} /> : null}
       </> : busy ? <>
         <ActivityIndicator color={colors.accent} accessibilityLabel="Account operation in progress" />
-        <Copy status>{state.phase === 'sending-reset' ? 'Sending a reset code…' : state.phase === 'resetting-password' ? 'Changing your password…' : state.phase === 'signing-in' ? 'Connecting your account…' : state.phase === 'signing-out' ? 'Signing out…' : 'Checking your sign-in…'}</Copy>
+        <Copy status>{state.phase === 'deleting-account' ? 'Deleting your account…' : state.phase === 'sending-reset' ? 'Sending a reset code…' : state.phase === 'resetting-password' ? 'Changing your password…' : state.phase === 'signing-in' ? 'Connecting your account…' : state.phase === 'signing-out' ? 'Signing out…' : 'Checking your sign-in…'}</Copy>
       </> : state.phase === 'signed-out' || state.phase === 'check-email' || state.phase === 'reset-email-sent' ? <>
         <Heading>{mode === 'recover' ? 'Reset your password' : state.phase === 'check-email' ? 'Confirm your email' : mode === 'create' ? 'Create an account' : 'Sign in'}</Heading>
         {state.phase === 'check-email' ? <Copy>Open the confirmation link in your inbox. Then sign in here with the same email and password.</Copy> : null}

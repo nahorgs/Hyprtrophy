@@ -1,0 +1,14 @@
+# Account deletion development checkpoint
+
+The first deletion path is implemented for confirmed **email/password-only** accounts. The in-app action asks for the current password, explains that device-owned workouts, goals and profile stay on this phone, and requires a destructive confirmation. The client calls `delete-account` with its signed-in session. The Edge Function accepts only `POST` with a bounded `{confirmation, password}` body; it rejects a supplied user ID or other extra fields. It asks Supabase Auth to verify the bearer token, derives the target ID from that result, rejects any Apple or unknown provider, reauthenticates the password, then uses the server-only admin API to hard-delete that Auth user. The existing foreign key cascades the `account_profiles` row. The function keeps `verify_jwt = true` and returns no raw Auth errors or credentials.
+
+The endpoint is deployed only to the owner-confirmed disposable development project `zzeplfxxiyhqxzomdksb`. Supabase CLI 3.0.0 reported version 1 active with `verify_jwt: true`; a credential-free `POST` returned HTTP 401. This verifies the gateway rejection, not execution of the handler with an authenticated user. Both account enablement flags remain disabled. Synthetic tests cover malformed/oversize requests, invalid bearer tokens, absent users, Apple-linked identities, unconfirmed email, wrong password, server failure, Supabase SDK invocation and client session preservation after failed deletion. The Windows pipeline passed 27/27 checks, including web/iOS/Android exports; it does not verify a real account deletion or signed-device behavior.
+
+Before enabling email accounts:
+
+1. Create a confirmed disposable test email account on a signed iPhone. Verify account row creation/read-back, deletion, cascade removal and sign-in rejection after deletion. Repeat on a second device, with wrong password, offline and interrupted responses. Do not use a personal account for destructive tests.
+2. Decide and implement a separate local-data keep/delete choice. The current deletion path always retains device-owned data; its copy says so.
+3. Test the Edge Function in its Deno runtime, inspect project access logs for credential redaction, and complete independent security and native accessibility review. A successful static build or synthetic test is not that evidence.
+4. Implement Apple authorization-code exchange, Apple subject binding and token revocation on the server before enabling Apple accounts. The current endpoint deliberately rejects Apple-linked accounts.
+
+The design follows [Supabase Edge Function authentication](https://supabase.com/docs/guides/functions/auth), [server-only Auth deletion](https://supabase.com/docs/reference/javascript/auth-admin-deleteuser), and [Apple account-deletion guidance](https://developer.apple.com/support/offering-account-deletion-in-your-app/). The implementation is a development milestone, not release acceptance.

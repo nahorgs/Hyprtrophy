@@ -28,6 +28,12 @@ async function fakeFetch(input, init) {
   const headers = new Headers(init.headers);
   calls.push({ path: url.pathname, method: init.method, grant: url.searchParams.get('grant_type'), body: init.body ? JSON.parse(init.body) : null });
   if (mode === 'offline') throw new Error('Synthetic network failure');
+  if (url.pathname === '/functions/v1/delete-account') {
+    assert.equal(headers.get('authorization'), 'Bearer ' + jwt);
+    assert.deepEqual(JSON.parse(init.body), { confirmation: 'DELETE', password: 'secure-password' });
+    return Response.json({ code: mode === 'delete-error' ? 'deletion_unavailable' : 'account_deleted' },
+      { status: mode === 'delete-error' ? 503 : 200 });
+  }
   if (mode === 'expired') return Response.json({ code: 'refresh_token_not_found', message: 'SENSITIVE ERROR MUST NOT REACH UI' }, { status: 400, headers: { 'X-Supabase-Api-Version': '2024-01-01' } });
   if (url.pathname.endsWith('/recover')) return Response.json({});
   if (url.pathname.endsWith('/verify')) {
@@ -111,6 +117,10 @@ async function main() {
   assert.equal(emailSignIn.appleUserId, undefined);
   assert.equal(profiles.get(userId).user_id, userId);
   assert.ok(calls.some(call => call.grant === 'password' && call.body.email === 'test@example.test'));
+  await backend.deleteAccount('secure-password');
+  mode = 'delete-error';
+  await assert.rejects(() => backend.deleteAccount('secure-password'), error => error.kind === 'network');
+  mode = 'email';
   assert.equal((await backend.refresh('old-refresh-token', 'email')).appleUserId, undefined);
   backend.reset();
   mode = 'email-unconfirmed';
@@ -160,7 +170,7 @@ async function main() {
   mode = 'offline';
   await assert.rejects(() => backend.signIn('synthetic.apple.jwt', 'nonce'), error => error.kind === 'network');
   backend.reset();
-  assert.ok(calls.every(call => /^\/(auth\/v1\/(signup|token|user|logout|recover|verify)|rest\/v1\/account_profiles)$/.test(call.path)), 'No workout data is sent');
+  assert.ok(calls.every(call => /^\/(auth\/v1\/(signup|token|user|logout|recover|verify)|rest\/v1\/account_profiles|functions\/v1\/delete-account)$/.test(call.path)), 'No workout data is sent');
   console.log('Supabase adapter + real SDK: Apple/email identity, account rows, recovery and failure handling passed (synthetic HTTP only).');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

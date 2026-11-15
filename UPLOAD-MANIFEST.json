@@ -30,14 +30,19 @@
     "bytes": 1843
   },
   {
+    "file": "docs/ACCOUNT-DELETION-2026-11-15.md",
+    "sha256": "0defd1b6a703e8364c2408bb8a5e1ca09a101766a9d37c8fdfd7510bf130431f",
+    "bytes": 2944
+  },
+  {
     "file": "docs/ACCOUNT-ROW-PIPELINE-2026-11-14.md",
     "sha256": "297375a1f58581a037992c5071c92ca101b9dc61399718687b993457b10c84e4",
     "bytes": 7029
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "3bf0b9fa48a801a65fb81082eb03542b93c8e4e5aee41932a7092d3908cd0a8c",
-    "bytes": 30919
+    "sha256": "ad8682b672b95fbc4c7fbb6be51ac30f26d3de34c28b2771b06bc44a0f5ca67a",
+    "bytes": 31090
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -246,8 +251,8 @@
   },
   {
     "file": "docs/local-validation.json",
-    "sha256": "47103fecbb5942b943bf013976e1ff1c2c190d8f3c3eb2d049101f5307ede753",
-    "bytes": 16419
+    "sha256": "df443e9c25ab3666953798f902ce62023a9388abcfc8c21448e995413b280ad4",
+    "bytes": 16803
   },
   {
     "file": "docs/M1-NAVIGATION-RECOVERY-2026-11-12.md",
@@ -276,8 +281,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "8a9aad3e7c8defcb24c50a6502e0522993046cac79009e50345f118f5dc0259e",
-    "bytes": 43007
+    "sha256": "3b593136ff1eeea563c7aca388b246ba6ef500fb762de9a5fb52e730cf76fbd9",
+    "bytes": 43937
   },
   {
     "file": "docs/plans/ios.md",
@@ -421,8 +426,8 @@
   },
   {
     "file": "scripts/prepare-github-upload.py",
-    "sha256": "1283b4588c371912c21b088ebedff1b50b63f555f60cb4b4307588871c14ba62",
-    "bytes": 8880
+    "sha256": "83464d7562e971da08b2fe3e617ea042a29daa7e92316f0fdb6ba9d1ec0f4d98",
+    "bytes": 8887
   },
   {
     "file": "scripts/start-app.ps1",
@@ -431,8 +436,8 @@
   },
   {
     "file": "scripts/validate-pipeline.py",
-    "sha256": "3d4dc57a5b542af4bbb8d56a0995837dc757f8b6d0dab0185e09f6bee505d917",
-    "bytes": 6586
+    "sha256": "be34f3370cba3a3526affcbda25de6aed4194a19ba7b26f56679c2be7f2cbbe4",
+    "bytes": 6701
   },
   {
     "file": "research/evaluate.py",
@@ -471,8 +476,18 @@
   },
   {
     "file": "supabase/config.toml",
-    "sha256": "b983a13ae2b7d23bffc325ac8b97f59f975b66521f872b9121cf3211af4c0e8a",
-    "bytes": 135
+    "sha256": "eb7c7c9aa3b4be9ceb64ceaeb03d5d360439eca30e8ad8b1480a82779a1363b4",
+    "bytes": 181
+  },
+  {
+    "file": "supabase/functions/delete-account/handler.ts",
+    "sha256": "5dd7b7e43da1a8b8bfedf4faeea49136b9f5e515b8bb87078469284966e8d7e1",
+    "bytes": 3227
+  },
+  {
+    "file": "supabase/functions/delete-account/index.ts",
+    "sha256": "a30653a255193ce7e05b0566a59398170ee98776705ecff08752f11d4c82c24f",
+    "bytes": 1376
   },
   {
     "file": "supabase/migrations/20261114_account_profiles.sql",
@@ -546,8 +561,8 @@
   },
   {
     "file": "apps/mobile/app/account.tsx",
-    "sha256": "26abd4591bddece04360fdd5707a78ba399e8574da41545d58475d3b81343c5b",
-    "bytes": 7847
+    "sha256": "11aecf54f246fd4ce74caad681a75101f5f38d1e48d7941862f9b241cffb8a3e",
+    "bytes": 9461
   },
   {
     "file": "apps/mobile/app/activity.tsx",
@@ -591,8 +606,8 @@
   },
   {
     "file": "apps/mobile/src/account-model.ts",
-    "sha256": "492d2cd18bf2bd20f492f76afd7ae00071cd86b606d49768d04119d09fce02e1",
-    "bytes": 3601
+    "sha256": "8718fd55332fd6ad66befe47d4c45592b1a260b61131f757c1988663da83f846",
+    "bytes": 3622
   },
   {
     "file": "apps/mobile/src/account-platform.ios.ts",
@@ -606,13 +621,13 @@
   },
   {
     "file": "apps/mobile/src/account-provider.tsx",
-    "sha256": "e9e01333232d18dd2ec2746bcbd04ded21102a517a056ee945a5ed1d261ebf3b",
-    "bytes": 1961
+    "sha256": "6860fe20f29db5b44b2afaf1b943e586f53ef37127cb03488ba94f06880ca0f9",
+    "bytes": 2003
   },
   {
     "file": "apps/mobile/src/account-service.ts",
-    "sha256": "d28a0f24f7c2528055cc560efb12a30d580804924b5b65b8c511d1998b7e244b",
-    "bytes": 12110
+    "sha256": "18dcbe453b047d3c3fc41f486438d360c7031757a633e8274cf2334d4687c275",
+    "bytes": 13083
   },
   {
     "file": "apps/mobile/src/ambient-surface.tsx",
@@ -876,8 +891,8 @@
   },
   {
     "file": "apps/mobile/src/supabase-account.ts",
-    "sha256": "719d6ee2d0db2cd28cd05e988d6b373fe83371f8358cbe4b125fb5afe1f41283",
-    "bytes": 6297
+    "sha256": "d2f9a152e17c04c44b58ea16e48ddb02b90f23a0d6dd706106a9a3e56dafc6d6",
+    "bytes": 6667
   },
   {
     "file": "apps/mobile/src/theme.tsx",
@@ -921,13 +936,18 @@
   },
   {
     "file": "apps/mobile/scripts/check-account-backend.cjs",
-    "sha256": "b38b2bd59bdce0dcf72f3b28d2e2c147989848eb854302575661b5e31f6d6adf",
-    "bytes": 10655
+    "sha256": "e8292f6c93a7c0d7ea2f5a37d4e16cc9fdcab163f5407d624e8851dd1b25de3c",
+    "bytes": 11274
+  },
+  {
+    "file": "apps/mobile/scripts/check-account-deletion.cjs",
+    "sha256": "c89757abc19af4d82c40c30f7c65454315fe23407eacef651c2d62a246dc9c34",
+    "bytes": 3604
   },
   {
     "file": "apps/mobile/scripts/check-account.cjs",
-    "sha256": "8722d3c3223cb9c489009928e5a7adcc28bb68e1719c0d66dd4ed8bf2222e2b9",
-    "bytes": 19528
+    "sha256": "a3c20daa4015a9c016f891df38ada1e474ca9359e8dd23e4add6fd00e168e55e",
+    "bytes": 20453
   },
   {
     "file": "apps/mobile/scripts/check-audit-fixes.cjs",

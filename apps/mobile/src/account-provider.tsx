@@ -33,5 +33,6 @@ export function useAccount() {
   const state = useSyncExternalStore(service.subscribe, service.getSnapshot, service.getSnapshot);
   return { state, signIn: service.signIn, createEmailAccount: service.createEmailAccount,
     signInWithEmail: service.signInWithEmail, requestPasswordReset: service.requestPasswordReset,
-    completePasswordReset: service.completePasswordReset, signOut: service.signOut, retry: service.restore };
+    completePasswordReset: service.completePasswordReset, deleteAccount: service.deleteAccount,
+    signOut: service.signOut, retry: service.restore };
 }

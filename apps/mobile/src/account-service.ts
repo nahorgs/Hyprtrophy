@@ -15,6 +15,7 @@ export type AccountPorts = {
     signInEmail?(email: string, password: string): Promise<VerifiedSignIn>;
     requestPasswordReset?(email: string): Promise<void>;
     completePasswordReset?(email: string, code: string, password: string): Promise<void>;
+    deleteAccount?(password: string): Promise<void>;
     refresh(token: string, provider?: 'apple' | 'email'): Promise<VerifiedSignIn>;
     signOut(): Promise<void>;
     reset(): void;
@@ -199,6 +200,21 @@ export class AccountService {
     this.publish({ phase: 'signed-out', message });
   }
   signOut = () => this.ports ? this.enqueue(() => this.clear('Signed out on this device.')) : Promise.resolve();
+  deleteAccount = (password: string) => this.ports ? this.enqueue(async () => {
+    if (this.state.phase !== 'signed-in' || this.state.provider !== 'email') return;
+    if (password.length < 8 || password.length > 128) {
+      this.publish({ ...this.state, error: true, message: 'Enter your current password to delete this account.' }); return;
+    }
+    const previous = this.state;
+    this.publish({ phase: 'deleting-account' });
+    try {
+      if (!this.ports!.backend.deleteAccount) throw new AccountFailure('invalid');
+      await this.ports!.backend.deleteAccount(password);
+      await this.clear('Account deleted. Workouts and your profile remain on this device.');
+    } catch {
+      this.publish({ ...previous, error: true, message: 'Deletion could not be confirmed. Check your password and connection, then retry. Your local workouts and profile remain on this device.' });
+    }
+  }) : Promise.resolve();
   watchRevoke = () => {
     try {
       return this.ports?.apple.watchRevoke(() => { if (this.state.provider === 'apple') void this.enqueue(() => this.clear('Apple access has ended. Sign in again when you’re ready.')); }) ?? (() => {});
