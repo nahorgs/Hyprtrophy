@@ -31,5 +31,7 @@ export function useAccount() {
   const service = useContext(AccountContext);
   if (!service) throw new Error('AccountProvider is required');
   const state = useSyncExternalStore(service.subscribe, service.getSnapshot, service.getSnapshot);
-  return { state, signIn: service.signIn, signOut: service.signOut, retry: service.restore };
+  return { state, signIn: service.signIn, createEmailAccount: service.createEmailAccount,
+    signInWithEmail: service.signInWithEmail, requestPasswordReset: service.requestPasswordReset,
+    completePasswordReset: service.completePasswordReset, signOut: service.signOut, retry: service.restore };
 }

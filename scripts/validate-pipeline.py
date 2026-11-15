@@ -32,7 +32,7 @@ checks = [
     ('Application audit regressions', [args.node, 'scripts/check-audit-fixes.cjs'], mobile),
     ('Distance units and preference preservation', [args.node, 'scripts/check-distance.cjs'], mobile),
     ('Dashboard calorie targets and scroll cascade', [args.node, 'scripts/check-dashboard-refinement.cjs'], mobile),
-    ('Apple account lifecycle and native adapter', [args.node, 'scripts/check-account.cjs'], mobile),
+    ('Apple and email account lifecycle and native adapter', [args.node, 'scripts/check-account.cjs'], mobile),
     ('Supabase SDK authentication boundary', [args.node, 'scripts/check-account-backend.cjs'], mobile),
     ('SQLite migration and rollback', [args.node, 'scripts/check-migrations.cjs'], mobile),
     ('External navigation input guards', [args.node, 'scripts/check-navigation.cjs'], mobile),
@@ -78,7 +78,7 @@ report = {
     'checks': results,
     'local_checks_passed': all(item['passed'] for item in results),
     'release_approved': False,
-    'external_gates_not_verified': ['Physical iPhone offline/restart test', 'Apple signing and internal TestFlight installation', 'Apple/Supabase provider setup and signed-device account lifecycle', 'In-app account deletion and Apple provider token revocation', 'Independent scientific review', 'Frozen representative RAG release evaluation', 'External TestFlight review', 'Native assistive-technology and accessibility review', 'Storage protection and backup/restore review', 'Dependency and secret scanning', 'Independent security review for remote features'],
+    'external_gates_not_verified': ['Physical iPhone offline/restart test', 'Apple signing and internal TestFlight installation', 'Apple/email Supabase provider setup, confirmation delivery and signed-device account lifecycle', 'Password recovery', 'In-app account deletion and Apple provider token revocation', 'Independent scientific review', 'Frozen representative RAG release evaluation', 'External TestFlight review', 'Native assistive-technology and accessibility review', 'Storage protection and backup/restore review', 'Independent security review for remote features'],
 }
 destination = root / 'docs' / 'local-validation.json'
 destination.parent.mkdir(parents=True, exist_ok=True)

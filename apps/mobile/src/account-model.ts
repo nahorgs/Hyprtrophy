@@ -1,10 +1,11 @@
 export type AccountConfig = { url: string; publishableKey: string };
 export type AccountUser = { id: string; email?: string };
-export type SavedSignIn = { version: 1; userId: string; appleUserId: string; refreshToken: string };
-export type VerifiedSignIn = { user: AccountUser; appleUserId: string; refreshToken: string; expiresAt: number };
+export type SavedSignIn = { version: 1; userId: string; appleUserId: string; refreshToken: string } |
+  { version: 2; userId: string; provider: 'email'; refreshToken: string };
+export type VerifiedSignIn = { user: AccountUser; appleUserId?: string; refreshToken: string; expiresAt: number };
 export type AccountState = {
-  phase: 'unavailable' | 'checking' | 'signed-out' | 'signing-in' | 'signed-in' | 'signing-out' | 'offline' | 'problem';
-  reason?: 'setup' | 'platform'; user?: AccountUser; expiresAt?: number; message?: string; error?: boolean;
+  phase: 'unavailable' | 'checking' | 'signed-out' | 'signing-in' | 'check-email' | 'sending-reset' | 'reset-email-sent' | 'resetting-password' | 'signed-in' | 'signing-out' | 'offline' | 'problem';
+  reason?: 'setup' | 'platform'; provider?: 'apple' | 'email'; user?: AccountUser; expiresAt?: number; message?: string; error?: boolean;
 };
 
 export class AccountFailure extends Error {
@@ -36,18 +37,21 @@ export function parseSavedSignIn(raw: string): SavedSignIn {
   const value: unknown = JSON.parse(raw);
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new AccountFailure('invalid');
   const row = value as Record<string, unknown>;
-  if (Object.keys(row).length !== 4 || row.version !== 1 || typeof row.userId !== 'string' || !uuid.test(row.userId) ||
-      !validAppleUser(row.appleUserId) || !validRefresh(row.refreshToken)) throw new AccountFailure('invalid');
+  if (Object.keys(row).length !== 4 || typeof row.userId !== 'string' || !uuid.test(row.userId) ||
+      !validRefresh(row.refreshToken) || !(row.version === 1 && validAppleUser(row.appleUserId) ||
+        row.version === 2 && row.provider === 'email')) throw new AccountFailure('invalid');
   return row as SavedSignIn;
 }
-export function savedSignIn(result: VerifiedSignIn, expectedAppleUser: string, expectedUser?: string): string {
+export function savedSignIn(result: VerifiedSignIn, expectedAppleUser: string | undefined, expectedUser?: string): string {
   if (!result?.user || typeof result.user.id !== 'string' || !uuid.test(result.user.id) ||
-      result.appleUserId !== expectedAppleUser || (expectedUser && result.user.id !== expectedUser) ||
+      (expectedAppleUser ? result.appleUserId !== expectedAppleUser : result.appleUserId !== undefined) || (expectedUser && result.user.id !== expectedUser) ||
       !Number.isFinite(result.expiresAt) || result.expiresAt <= Date.now() / 1000 ||
       (result.user.email !== undefined && (typeof result.user.email !== 'string' || result.user.email.length > 320 || /[\u0000-\u001f\u007f]/.test(result.user.email)))) {
     throw new AccountFailure('invalid');
   }
-  const raw = JSON.stringify({ version: 1, userId: result.user.id, appleUserId: result.appleUserId, refreshToken: result.refreshToken });
+  const raw = JSON.stringify(expectedAppleUser
+    ? { version: 1, userId: result.user.id, appleUserId: result.appleUserId, refreshToken: result.refreshToken }
+    : { version: 2, userId: result.user.id, provider: 'email', refreshToken: result.refreshToken });
   parseSavedSignIn(raw);
   return raw;
 }

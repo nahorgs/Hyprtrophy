@@ -6,8 +6,8 @@
   },
   {
     "file": "PRODUCT.md",
-    "sha256": "14ba48f83ab15fc5675ca266f39f17d516e772a1a707925e0b211cf07685a6a9",
-    "bytes": 4248
+    "sha256": "8263c293cd01b554634a263e3bfa184b72a4f2a33387224c9f4b36a58341c468",
+    "bytes": 4250
   },
   {
     "file": "DESIGN.md",
@@ -31,13 +31,13 @@
   },
   {
     "file": "docs/ACCOUNT-ROW-PIPELINE-2026-11-14.md",
-    "sha256": "7b3b12e3b92cf258d43940431a861b096d51bd62cc8cdc3c267279ed2efc6688",
-    "bytes": 6538
+    "sha256": "297375a1f58581a037992c5071c92ca101b9dc61399718687b993457b10c84e4",
+    "bytes": 7029
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "f849d1d73c8d31f4a2ee6c98d37c1e49d1cee9477ea34938427834d41c5c9747",
-    "bytes": 30839
+    "sha256": "06a44a552860e02356ad13ee0e09cc25e3cbcb7ef44722b6cda122a43377ae58",
+    "bytes": 30961
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -166,8 +166,8 @@
   },
   {
     "file": "docs/DEVELOPMENT-ACCOUNT-SETUP-2026-11-14.md",
-    "sha256": "a030f212e14c71350e0f506d01778154a713da06ca00da27ca31693ae98e65a4",
-    "bytes": 7821
+    "sha256": "d82468942e3b65f3047d7c5f82bbe2dcb15f4d15ffa7a2a4b31f9c4dbd9d2055",
+    "bytes": 9968
   },
   {
     "file": "docs/DEVELOPMENT-CONTINUITY.md",
@@ -180,14 +180,19 @@
     "bytes": 3796
   },
   {
+    "file": "docs/EMAIL-RECOVERY-2026-11-15.md",
+    "sha256": "2381caaa48d9b45f5bc14859467f611d5b006fe9f1e11c448d4c76e1a6ccab43",
+    "bytes": 2679
+  },
+  {
     "file": "docs/EXERCISE-HISTORY-2026-11-11.md",
     "sha256": "735215baf261749e15294bffa1b85a4884270d1c536b5ae5ac8554d59a973306",
     "bytes": 7096
   },
   {
     "file": "docs/EXERCISE-PROGRESS-2026-11-12.md",
-    "sha256": "47748b2d2249bf0064df69c8fcb9f8bde9f018f9c2e0928a8e9b0c1e946579ab",
-    "bytes": 7590
+    "sha256": "032314d38c108be17c8896e03e88d5fdbe293af97b9eec0c375d275414cb9db8",
+    "bytes": 8203
   },
   {
     "file": "docs/FIRST-RELEASE-DATA-2026-11-14.md",
@@ -236,13 +241,13 @@
   },
   {
     "file": "docs/isolated-bundle-validation.json",
-    "sha256": "d20172b35071d5da404f65f2b377470c9a3e347d8349b21cd6d849fed30a86e0",
-    "bytes": 36520
+    "sha256": "f80fc8c3df27c4d7beb9d8ae79cad9e0052183c576f126f1a036d8ab7d548592",
+    "bytes": 36518
   },
   {
     "file": "docs/local-validation.json",
-    "sha256": "39c546a6658868261ba673c18bf8c8984fffd6fe52f28e7ad95e43db2882cfc1",
-    "bytes": 12180
+    "sha256": "47103fecbb5942b943bf013976e1ff1c2c190d8f3c3eb2d049101f5307ede753",
+    "bytes": 16419
   },
   {
     "file": "docs/M1-NAVIGATION-RECOVERY-2026-11-12.md",
@@ -271,8 +276,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "7eb46cd32cb87b11132d8afe1be52040a45711cdcd44324b95c3cd0ee3aa63a6",
-    "bytes": 39816
+    "sha256": "777b698e05a615f46b44564831cb5528c7667550040eb642223eee870d0a67b9",
+    "bytes": 42543
   },
   {
     "file": "docs/plans/ios.md",
@@ -361,8 +366,8 @@
   },
   {
     "file": "docs/SECURITY-ACCESSIBILITY.md",
-    "sha256": "bbe8573a7ae92b77c12ca4eb741be70b4287acb16e237cdfff14cc5dce9391cf",
-    "bytes": 29750
+    "sha256": "4c8a56994c67c998fe6ae7880dca657ca6193ab95f5418ba48c109806bd9f700",
+    "bytes": 31421
   },
   {
     "file": "docs/TRAINING-TIME-2026-11-11.md",
@@ -426,8 +431,8 @@
   },
   {
     "file": "scripts/validate-pipeline.py",
-    "sha256": "5e6eba9bf71bbe033921a1cc13f8c07a44744764344fc972ed499fc8f2397d9a",
-    "bytes": 6560
+    "sha256": "3d4dc57a5b542af4bbb8d56a0995837dc757f8b6d0dab0185e09f6bee505d917",
+    "bytes": 6586
   },
   {
     "file": "research/evaluate.py",
@@ -491,8 +496,8 @@
   },
   {
     "file": "apps/mobile/app.json",
-    "sha256": "74b76288c7f668840972eb8403baaf0a682e6352c74343f2583dfc5bd1608739",
-    "bytes": 399
+    "sha256": "194655f9e82dbabfd5b7f2dd79f2225298768f2a059da79a6e7caae1841ccdde",
+    "bytes": 448
   },
   {
     "file": "apps/mobile/eas.json",
@@ -516,13 +521,13 @@
   },
   {
     "file": "apps/mobile/.env.example",
-    "sha256": "865df1f0f43ecf464ca6a7a890dbaecec3dffc2d455c777ffb25146a20f1cea5",
-    "bytes": 443
+    "sha256": "502b0a130f6f95a9880c4b83e070e5965bb3e6713bb57a32b8900152888d038a",
+    "bytes": 482
   },
   {
     "file": "apps/mobile/app.config.js",
-    "sha256": "0a5705ec94dd97301bc98d3f2a80ecec514be8d73c2af667e9fec8129699093a",
-    "bytes": 1691
+    "sha256": "e6ae84ac162c86a925768e7b2479c1788c3aff30d6aba2f05bdec97410ba5a5f",
+    "bytes": 1760
   },
   {
     "file": "apps/mobile/metro.config.js",
@@ -536,13 +541,13 @@
   },
   {
     "file": "apps/mobile/app/_layout.tsx",
-    "sha256": "fa52fa05a5f849265a11ca5c6ca4a4184562662accc06fd59a969f5ab5864456",
-    "bytes": 2250
+    "sha256": "d3867916b877e962a6bbf368ec27d3966a68618d3ce043a46024207a4682898d",
+    "bytes": 3139
   },
   {
     "file": "apps/mobile/app/account.tsx",
-    "sha256": "60e1f6e00d89958f9b1f4da010fb4eb88d34bd251e404d81647ca730da8079ac",
-    "bytes": 2930
+    "sha256": "26abd4591bddece04360fdd5707a78ba399e8574da41545d58475d3b81343c5b",
+    "bytes": 7847
   },
   {
     "file": "apps/mobile/app/activity.tsx",
@@ -576,8 +581,8 @@
   },
   {
     "file": "apps/mobile/app/settings.tsx",
-    "sha256": "ac630a39e498de7e327e1a18298b9ab9a1fa51a9a11b7e9d142e44b3dcdaa1ca",
-    "bytes": 10751
+    "sha256": "6fb95bc5c35889aa6bfd19c1283e83945135f8ef3b973550df989b2f01668a27",
+    "bytes": 10739
   },
   {
     "file": "apps/mobile/app/workout.tsx",
@@ -586,13 +591,13 @@
   },
   {
     "file": "apps/mobile/src/account-model.ts",
-    "sha256": "9fdacca28352fd631f6f41058b2cb0a3698fa71a84d534d283bb1aa343062ecc",
-    "bytes": 3165
+    "sha256": "492d2cd18bf2bd20f492f76afd7ae00071cd86b606d49768d04119d09fce02e1",
+    "bytes": 3601
   },
   {
     "file": "apps/mobile/src/account-platform.ios.ts",
-    "sha256": "f0480c55df4f041c182b5e3bbf8b73baf100901112d48f2d9928899dbe6ef89e",
-    "bytes": 3134
+    "sha256": "5ff88faf9b47b4d8502c23fbd82a52f2d1ad6127f5f99574e242a0345c66c046",
+    "bytes": 3662
   },
   {
     "file": "apps/mobile/src/account-platform.ts",
@@ -601,13 +606,13 @@
   },
   {
     "file": "apps/mobile/src/account-provider.tsx",
-    "sha256": "c1992a06731d046c2f4ab0755638024becf07d0a3ca179de238e3e31ed6172b7",
-    "bytes": 1757
+    "sha256": "e9e01333232d18dd2ec2746bcbd04ded21102a517a056ee945a5ed1d261ebf3b",
+    "bytes": 1961
   },
   {
     "file": "apps/mobile/src/account-service.ts",
-    "sha256": "a8bc5e473316bb6825c57c0427d922765f5d79a4a54f55b35413a9459e4daa55",
-    "bytes": 7281
+    "sha256": "d28a0f24f7c2528055cc560efb12a30d580804924b5b65b8c511d1998b7e244b",
+    "bytes": 12110
   },
   {
     "file": "apps/mobile/src/ambient-surface.tsx",
@@ -691,8 +696,8 @@
   },
   {
     "file": "apps/mobile/src/exercise-progress-model.ts",
-    "sha256": "3a9afeb4cf2c56ea1957d083e3c93cc3b902377257e86f132c0a55ef9d71f8dd",
-    "bytes": 3798
+    "sha256": "5ccddd5e3c3dcbf8de9edf33ed997c3b518078aae4aa1660522a909c2149db41",
+    "bytes": 3958
   },
   {
     "file": "apps/mobile/src/exercise-progress.tsx",
@@ -871,8 +876,8 @@
   },
   {
     "file": "apps/mobile/src/supabase-account.ts",
-    "sha256": "f358a7909ff59cb5512177fe85bc503fa1a8a71944cb75908a9777c8c0cea5f1",
-    "bytes": 4053
+    "sha256": "719d6ee2d0db2cd28cd05e988d6b373fe83371f8358cbe4b125fb5afe1f41283",
+    "bytes": 6297
   },
   {
     "file": "apps/mobile/src/theme.tsx",
@@ -916,18 +921,18 @@
   },
   {
     "file": "apps/mobile/scripts/check-account-backend.cjs",
-    "sha256": "fcc602149df373fddf236509e9401d19819e4a8b16cecb1a669074277e2cd79a",
-    "bytes": 6978
+    "sha256": "b38b2bd59bdce0dcf72f3b28d2e2c147989848eb854302575661b5e31f6d6adf",
+    "bytes": 10655
   },
   {
     "file": "apps/mobile/scripts/check-account.cjs",
-    "sha256": "6705a20fb6689ab2aaf23c0b1d0c57f72780ae78d636c3473087b2b654471e06",
-    "bytes": 14670
+    "sha256": "8722d3c3223cb9c489009928e5a7adcc28bb68e1719c0d66dd4ed8bf2222e2b9",
+    "bytes": 19528
   },
   {
     "file": "apps/mobile/scripts/check-audit-fixes.cjs",
-    "sha256": "b806cafb0e6e82c0a7c3cbd705154c3dfaceb4c4a73ad6ed7aa1a8b360913c48",
-    "bytes": 15173
+    "sha256": "44270bf2e46e9ffa62c978871948c9e3e4833e70c5ac1b7b42237779bc9cf049",
+    "bytes": 15172
   },
   {
     "file": "apps/mobile/scripts/check-dashboard-refinement.cjs",
@@ -981,8 +986,8 @@
   },
   {
     "file": "apps/mobile/scripts/check-release-config.cjs",
-    "sha256": "4aebf47b68c30b81ba30ae6e0b2f4201c569e81df64f522db33ced1b768185ce",
-    "bytes": 2754
+    "sha256": "6f0eb2e83dd4e63d15feac68e52e4ed7b2d450d99918418603e63e0533a3264c",
+    "bytes": 3055
   },
   {
     "file": "apps/mobile/scripts/check-routine-editing.cjs",

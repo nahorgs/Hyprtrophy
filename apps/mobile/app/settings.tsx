@@ -91,7 +91,7 @@ export default function Settings() {
   }
   return <Page tab="settings" day={day}>
     <Title title="Settings" />
-    {account.phase !== 'unavailable' && <Button label={account.phase === 'signed-in' ? 'Account · Signed in with Apple' : 'Account · Sign in with Apple'} onPress={() => router.navigate('/account')} />}
+    {account.phase !== 'unavailable' && <Button label={account.phase === 'signed-in' ? 'Account · Signed in' : 'Account · Create or sign in'} onPress={() => router.navigate('/account')} />}
     <Button label="Your profile" icon="system" onPress={() => router.navigate('/profile')} />
     <Card>
       <View style={styles.cardHeading}><Icon name="sun" color={colors.accent} size={22} /><Heading>Appearance</Heading></View>

@@ -2,7 +2,9 @@
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
-ios. iPhone is the primary experience; retain the existing responsive web preview and shared platform support.
+ios
+
+iPhone is the primary experience; retain the existing responsive web preview and shared platform support.
 
 ## Stack
 Existing Expo / React Native app in apps/mobile. Preserve the stack unless a concrete capability warrants a separately evaluated native implementation.

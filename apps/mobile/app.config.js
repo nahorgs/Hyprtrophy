@@ -12,9 +12,9 @@ module.exports = ({ config }) => {
     validUrl = parsed.protocol === 'https:' && /^[a-z0-9-]+\.supabase\.co$/.test(parsed.hostname) &&
       !parsed.username && !parsed.password && !parsed.port && !parsed.search && !parsed.hash && parsed.pathname === '/';
   } catch { /* Missing or malformed public project URL. */ }
-  if (process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN !== 'true' || !validUrl ||
+  if (process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN !== 'true' || process.env.EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN !== 'true' || !validUrl ||
       !/^sb_publishable_[A-Za-z0-9_-]{16,256}$/.test(key ?? '')) {
-    throw new Error('Release requires configured Apple sign-in and a valid public Supabase project.');
+    throw new Error('Release requires configured Apple and email sign-in and a valid public Supabase project.');
   }
   if (!config.ios?.usesAppleSignIn || !config.plugins?.includes('expo-apple-authentication')) {
     throw new Error('Release requires the Apple sign-in capability and plugin.');

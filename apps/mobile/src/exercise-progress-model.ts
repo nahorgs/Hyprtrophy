@@ -56,17 +56,20 @@ export function summarizeExerciseProgress(name: string, endDay: string, days: Pr
   const cleaned = cleanExerciseName(name);
   if (!Array.isArray(rows) || rows.length > MAX_PROGRESS_SETS) throw new Error('Progress data exceeds its read limit');
   const total = accumulator();
+  const rangeStartMs = Date.parse(range.startDay + 'T12:00:00Z');
   const weeks = Array.from({ length: days / 7 }, (_, index) => ({
     startDay: shift(range.startDay, index * 7), endDay: shift(range.startDay, index * 7 + 6), values: accumulator(),
   }));
   for (const row of rows) {
+    const rowTimestamp = typeof row?.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.day)
+      ? Date.parse(row.day + 'T12:00:00Z') : Number.NaN;
     if (!row || typeof row.workoutId !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(row.workoutId) ||
-        typeof row.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.day) || shift(row.day, 0) !== row.day) {
+        !Number.isFinite(rowTimestamp) || new Date(rowTimestamp).toISOString().slice(0, 10) !== row.day) {
       throw new Error('Invalid progress record');
     }
     validateSet({ position: row.position, reps: row.reps, loadGrams: row.loadGrams });
     if (row.day < range.startDay || row.day > range.endDay) continue;
-    const index = Math.floor((Date.parse(row.day + 'T12:00:00Z') - Date.parse(range.startDay + 'T12:00:00Z')) / (dayMilliseconds * 7));
+    const index = Math.floor((rowTimestamp - rangeStartMs) / (dayMilliseconds * 7));
     total.include(row); weeks[index].values.include(row);
   }
   return { name: cleaned, ...range, totals: total.result(),

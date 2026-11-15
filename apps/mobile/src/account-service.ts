@@ -11,7 +11,11 @@ export type AccountPorts = {
   };
   backend: {
     signIn(token: string, nonce: string): Promise<VerifiedSignIn>;
-    refresh(token: string): Promise<VerifiedSignIn>;
+    signUpEmail?(email: string, password: string): Promise<void>;
+    signInEmail?(email: string, password: string): Promise<VerifiedSignIn>;
+    requestPasswordReset?(email: string): Promise<void>;
+    completePasswordReset?(email: string, code: string, password: string): Promise<void>;
+    refresh(token: string, provider?: 'apple' | 'email'): Promise<VerifiedSignIn>;
     signOut(): Promise<void>;
     reset(): void;
   };
@@ -42,34 +46,38 @@ export class AccountService {
     return next;
   }
   private assertOpen() { if (this.closed) throw new AccountFailure('cancelled'); }
-  private async save(result: VerifiedSignIn, appleUser: string, userId?: string) {
+  private async save(result: VerifiedSignIn, appleUser?: string, userId?: string) {
     const raw = savedSignIn(result, appleUser, userId);
     this.assertOpen();
     try { await this.ports!.storage.write(raw); } catch { throw new AccountFailure('storage'); }
     this.assertOpen();
-    this.publish({ phase: 'signed-in', user: { id: result.user.id, email: result.user.email }, expiresAt: result.expiresAt });
+    this.publish({ phase: 'signed-in', provider: appleUser ? 'apple' : 'email',
+      user: { id: result.user.id, email: result.user.email }, expiresAt: result.expiresAt });
   }
   restore = (): Promise<void> => {
     if (!this.ports) return Promise.resolve();
+    if (['sending-reset', 'reset-email-sent', 'resetting-password'].includes(this.state.phase)) return Promise.resolve();
     if (this.checking) return this.checking;
     this.checking = this.enqueue(async () => {
       const p = this.ports!;
       this.publish({ phase: 'checking' });
       let saved;
       try {
-        if (!await p.apple.available() || this.revocationWatchFailed) { p.backend.reset(); this.publish({ phase: 'unavailable', reason: 'platform' }); return; }
         const raw = await p.storage.read();
         if (raw === null) { p.backend.reset(); this.publish({ phase: 'signed-out' }); return; }
         saved = parseSavedSignIn(raw);
+        if (saved.version === 1 && (!await p.apple.available() || this.revocationWatchFailed)) {
+          p.backend.reset(); this.publish({ phase: 'unavailable', reason: 'platform' }); return;
+        }
       } catch {
         p.backend.reset();
         this.publish({ phase: 'problem', error: true, message: 'Your saved sign-in couldn’t load. Retry, or sign out on this device to clear it.' });
         return;
       }
       try {
-        if (await p.apple.credentialState(saved.appleUserId) === 'revoked') { await this.clear('Apple access has ended. You can sign in again.'); return; }
-        const result = await p.backend.refresh(saved.refreshToken);
-        await this.save(result, saved.appleUserId, saved.userId);
+        if (saved.version === 1 && await p.apple.credentialState(saved.appleUserId) === 'revoked') { await this.clear('Apple access has ended. You can sign in again.'); return; }
+        const result = await p.backend.refresh(saved.refreshToken, saved.version === 1 ? 'apple' : 'email');
+        await this.save(result, saved.version === 1 ? saved.appleUserId : undefined, saved.userId);
       } catch (error) {
         p.backend.reset();
         if (error instanceof AccountFailure && error.kind === 'expired') {
@@ -92,6 +100,7 @@ export class AccountService {
       const p = this.ports!;
       this.publish({ phase: 'signing-in' });
       try {
+        if (!await p.apple.available()) throw new AccountFailure('invalid');
         const challenge = await p.apple.challenge();
         if (!/^[a-f0-9]{64}$/.test(challenge.nonce) || !/^[a-f0-9]{64}$/.test(challenge.hash) ||
             !/^[a-zA-Z0-9_-]{16,128}$/.test(challenge.state)) throw new AccountFailure('invalid');
@@ -111,6 +120,70 @@ export class AccountService {
     }).finally(() => { this.signingIn = undefined; });
     return this.signingIn;
   };
+  private emailAction(mode: 'create' | 'sign-in', email: string, password: string) {
+    if (!this.ports) return Promise.resolve();
+    return this.enqueue(async () => {
+      if (!['signed-out', 'check-email', 'reset-email-sent'].includes(this.state.phase)) return;
+      const cleanEmail = email.trim().toLowerCase();
+      if (cleanEmail.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || password.length < 8 || password.length > 128) {
+        this.publish({ phase: 'signed-out', error: true, message: 'Enter a valid email and a password of 8 to 128 characters.' }); return;
+      }
+      const p = this.ports!;
+      this.publish({ phase: 'signing-in' });
+      try {
+        if (mode === 'create') {
+          if (!p.backend.signUpEmail) throw new AccountFailure('invalid');
+          await p.backend.signUpEmail(cleanEmail, password);
+          this.publish({ phase: 'check-email', message: 'Check your inbox and confirm your email, then return here to sign in.' });
+        } else {
+          if (!p.backend.signInEmail) throw new AccountFailure('invalid');
+          await this.save(await p.backend.signInEmail(cleanEmail, password));
+        }
+      } catch (error) {
+        p.backend.reset();
+        this.publish({ phase: 'signed-out', error: true, message: error instanceof AccountFailure && error.kind === 'storage'
+          ? 'Your sign-in couldn’t be saved securely. Try again.' : mode === 'create'
+            ? 'Account creation couldn’t complete. Check your connection and try again.'
+            : 'Sign-in couldn’t complete. Check your email confirmation and credentials, then try again.' });
+      }
+    });
+  }
+  createEmailAccount = (email: string, password: string) => this.emailAction('create', email, password);
+  signInWithEmail = (email: string, password: string) => this.emailAction('sign-in', email, password);
+  requestPasswordReset = (email: string) => this.ports ? this.enqueue(async () => {
+    if (!['signed-out', 'check-email', 'reset-email-sent'].includes(this.state.phase)) return;
+    const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      this.publish({ phase: 'signed-out', error: true, message: 'Enter a valid email address.' }); return;
+    }
+    this.publish({ phase: 'sending-reset' });
+    try {
+      if (!this.ports!.backend.requestPasswordReset) throw new AccountFailure('invalid');
+      await this.ports!.backend.requestPasswordReset(cleanEmail);
+      this.publish({ phase: 'reset-email-sent', message: 'If an account uses this email, a reset code is on its way. Enter it here to choose a new password.' });
+    } catch {
+      this.ports!.backend.reset();
+      this.publish({ phase: 'signed-out', error: true, message: 'Couldn’t send a reset code. Check your connection and try again.' });
+    }
+  }) : Promise.resolve();
+  completePasswordReset = (email: string, code: string, password: string) => this.ports ? this.enqueue(async () => {
+    if (this.state.phase !== 'reset-email-sent') return;
+    const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) ||
+        !/^\d{6}$/.test(code) || password.length < 8 || password.length > 128) {
+      this.publish({ phase: 'reset-email-sent', error: true, message: 'Enter your email, six-digit code and a new password of 8 to 128 characters.' }); return;
+    }
+    this.publish({ phase: 'resetting-password' });
+    try {
+      if (!this.ports!.backend.completePasswordReset) throw new AccountFailure('invalid');
+      await this.ports!.backend.completePasswordReset(cleanEmail, code, password);
+      this.ports!.backend.reset();
+      this.publish({ phase: 'signed-out', message: 'Password changed. Sign in with your new password.' });
+    } catch {
+      this.ports!.backend.reset();
+      this.publish({ phase: 'reset-email-sent', error: true, message: 'The code could not be verified or the password could not be changed. Request a new code if this one expired.' });
+    }
+  }) : Promise.resolve();
   private async clear(message: string) {
     const p = this.ports!;
     this.publish({ phase: 'signing-out' });
@@ -128,7 +201,7 @@ export class AccountService {
   signOut = () => this.ports ? this.enqueue(() => this.clear('Signed out on this device.')) : Promise.resolve();
   watchRevoke = () => {
     try {
-      return this.ports?.apple.watchRevoke(() => { void this.enqueue(() => this.clear('Apple access has ended. Sign in again when you’re ready.')); }) ?? (() => {});
+      return this.ports?.apple.watchRevoke(() => { if (this.state.provider === 'apple') void this.enqueue(() => this.clear('Apple access has ended. Sign in again when you’re ready.')); }) ?? (() => {});
     } catch {
       this.revocationWatchFailed = true;
       this.publish({ phase: 'unavailable', reason: 'platform' });

@@ -1,5 +1,9 @@
 # Exercise progress from saved sets
 
+## Follow-up optimization, November 14, 2026
+
+The bounded progress aggregation loop now parses the range start once and reuses each validated row's UTC timestamp for week bucketing. This removes repeated date parsing and the temporary date allocation previously used for date validation. Existing malformed-date rejection and the 100,000-set read limit remain. The existing exercise-progress checks passed for browser and SQLite adapters, timezone/DST/leap-day windows, malformed rows, overflow, preservation and read-only behavior; TypeScript passed. This is a code-path optimization, not a measured benchmark.
+
 November 12, 2026. Read-only progress implementation supporting the product's history and training-metric priorities. This does not close a complete milestone or approve release.
 
 ## User flow and calculations

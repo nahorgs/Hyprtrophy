@@ -4,16 +4,19 @@ import { AccountService } from './account-service';
 import { createSupabaseBackend } from './supabase-account';
 
 export function createAccountService() {
-  const config = accountConfig(process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN,
+  const config = accountConfig(process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN === 'true' || process.env.EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN === 'true' ? 'true' : 'false',
     process.env.EXPO_PUBLIC_SUPABASE_URL, process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (!config) return new AccountService(null, 'setup');
-  let Apple: typeof import('expo-apple-authentication');
-  let Crypto: typeof import('expo-crypto');
+  const appleEnabled = process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN === 'true';
+  let Apple: typeof import('expo-apple-authentication') | null = null;
+  let Crypto: typeof import('expo-crypto') | null = null;
   let SecureStore: typeof import('expo-secure-store');
   try {
-    Apple = require('expo-apple-authentication');
-    Crypto = require('expo-crypto');
     SecureStore = require('expo-secure-store');
+    if (appleEnabled) {
+      Apple = require('expo-apple-authentication');
+      Crypto = require('expo-crypto');
+    }
   } catch {
     // An older installed native binary must retain local logging after a JS update.
     return new AccountService(null, 'platform');
@@ -29,29 +32,35 @@ export function createAccountService() {
       remove: () => SecureStore.deleteItemAsync(key, secureOptions),
     },
     apple: {
-      available: async () => await Apple.isAvailableAsync() && await SecureStore.isAvailableAsync(),
+      available: async () => appleEnabled && Apple !== null && await Apple.isAvailableAsync() && await SecureStore.isAvailableAsync(),
       async challenge() {
-        const bytes = await Crypto.getRandomBytesAsync(32);
+        const crypto = Crypto;
+        if (!crypto) throw new AccountFailure('invalid');
+        const bytes = await crypto.getRandomBytesAsync(32);
         const nonce = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-        return { nonce, hash: await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, nonce), state: Crypto.randomUUID() };
+        return { nonce, hash: await crypto.digestStringAsync(crypto.CryptoDigestAlgorithm.SHA256, nonce), state: crypto.randomUUID() };
       },
       async signIn(options) {
+        const apple = Apple;
+        if (!apple) throw new AccountFailure('invalid');
         try {
           // The local profile stays separate; do not request/store an unused full name.
-          return await Apple.signInAsync({ ...options, requestedScopes: [Apple.AppleAuthenticationScope.EMAIL] });
+          return await apple.signInAsync({ ...options, requestedScopes: [apple.AppleAuthenticationScope.EMAIL] });
         } catch (error) {
           if (error && typeof error === 'object' && 'code' in error && error.code === 'ERR_REQUEST_CANCELED') throw new AccountFailure('cancelled');
           throw new AccountFailure('network');
         }
       },
       async credentialState(user) {
-        const state = await Apple.getCredentialStateAsync(user);
-        if (state === Apple.AppleAuthenticationCredentialState.AUTHORIZED) return 'authorized';
-        if ([Apple.AppleAuthenticationCredentialState.REVOKED, Apple.AppleAuthenticationCredentialState.NOT_FOUND,
-          Apple.AppleAuthenticationCredentialState.TRANSFERRED].includes(state)) return 'revoked';
+        const apple = Apple;
+        if (!apple) throw new AccountFailure('invalid');
+        const state = await apple.getCredentialStateAsync(user);
+        if (state === apple.AppleAuthenticationCredentialState.AUTHORIZED) return 'authorized';
+        if ([apple.AppleAuthenticationCredentialState.REVOKED, apple.AppleAuthenticationCredentialState.NOT_FOUND,
+          apple.AppleAuthenticationCredentialState.TRANSFERRED].includes(state)) return 'revoked';
         throw new AccountFailure('network');
       },
-      watchRevoke(listener) { const subscription = Apple.addRevokeListener(listener); return () => subscription.remove(); },
+      watchRevoke(listener) { const subscription = Apple?.addRevokeListener(listener); return () => subscription?.remove(); },
     },
     backend: createSupabaseBackend(config),
   });

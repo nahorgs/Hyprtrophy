@@ -36,7 +36,7 @@ const tick = () => new Promise(resolve => setImmediate(resolve));
 function fixture(initial = null) {
   let stored = initial;
   let onRevoke;
-  const calls = { apple: 0, signIn: 0, refresh: 0, remove: 0, write: 0, reset: 0 };
+  const calls = { apple: 0, signIn: 0, emailCreate: 0, emailSignIn: 0, resetRequest: 0, resetComplete: 0, refresh: 0, remove: 0, write: 0, reset: 0 };
   const control = { readError: false, writeError: false, removeError: false, available: true, revoked: false,
     nativeError: null, serverError: null, badState: false, token: 'e30.e30.synthetic', verified: result(), pause: null };
   let challenge;
@@ -61,6 +61,10 @@ function fixture(initial = null) {
     },
     backend: {
       async signIn(token, nonce) { calls.signIn++; assert.equal(nonce, challenge.nonce); if (control.serverError) throw control.serverError; return control.verified; },
+      async signUpEmail(email, password) { calls.emailCreate++; assert.equal(email, 'test@example.test'); assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; },
+      async signInEmail(email, password) { calls.emailSignIn++; assert.equal(email, 'test@example.test'); assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; return { ...control.verified, appleUserId: undefined }; },
+      async requestPasswordReset(email) { calls.resetRequest++; assert.equal(email, 'test@example.test'); if (control.serverError) throw control.serverError; },
+      async completePasswordReset(email, code, password) { calls.resetComplete++; assert.equal(email, 'test@example.test'); assert.equal(code, '123456'); assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; },
       async refresh() { calls.refresh++; if (control.serverError) throw control.serverError; return control.verified; },
       async signOut() { if (control.serverError) throw control.serverError; },
       reset() { calls.reset++; },
@@ -89,6 +93,10 @@ async function main() {
     assert.throws(() => parseSavedSignIn(raw));
   assert.throws(() => savedSignIn({ ...result(), expiresAt: 0 }, appleId));
   assert.throws(() => savedSignIn(result(), 'different-apple-user'));
+  const emailResult = { ...result(), appleUserId: undefined };
+  const savedEmail = savedSignIn(emailResult, undefined);
+  assert.equal(parseSavedSignIn(savedEmail).provider, 'email');
+  assert.throws(() => parseSavedSignIn(JSON.stringify({ ...JSON.parse(savedEmail), provider: 'apple' })));
 
   const unavailable = new AccountService(null);
   await unavailable.restore(); await unavailable.signIn(); await unavailable.signOut();
@@ -103,6 +111,40 @@ async function main() {
   assert.equal(parseSavedSignIn(f.stored()).appleUserId, appleId);
   await f.service.signOut();
   assert.equal(f.stored(), null); assert.equal(f.service.getSnapshot().phase, 'signed-out');
+
+  f = fixture(); await f.service.restore();
+  await f.service.createEmailAccount('TEST@example.test', 'secure-password');
+  assert.equal(f.service.getSnapshot().phase, 'check-email');
+  assert.equal(f.stored(), null, 'Unconfirmed signup cannot become a signed-in account');
+  await f.service.signInWithEmail('test@example.test', 'secure-password');
+  assert.equal(f.service.getSnapshot().provider, 'email');
+  assert.equal(parseSavedSignIn(f.stored()).provider, 'email');
+  assert.equal(f.calls.apple, 0);
+  f.control.verified = emailResult;
+  f.control.available = false;
+  await f.service.restore();
+  assert.equal(f.service.getSnapshot().phase, 'signed-in', 'Email restore does not require Apple availability');
+  await f.service.signOut();
+  assert.equal(f.stored(), null);
+  f = fixture(); await f.service.restore();
+  await f.service.createEmailAccount('invalid', 'short');
+  assert.equal(f.calls.emailCreate, 0);
+  f = fixture(); await f.service.restore();
+  await f.service.requestPasswordReset('TEST@example.test');
+  assert.equal(f.service.getSnapshot().phase, 'reset-email-sent');
+  await f.service.restore();
+  assert.equal(f.service.getSnapshot().phase, 'reset-email-sent', 'Returning from Mail preserves code entry');
+  assert.equal(f.stored(), null, 'Recovery request never stores a session');
+  await f.service.completePasswordReset('test@example.test', 'wrong', 'secure-password');
+  assert.equal(f.calls.resetComplete, 0, 'Invalid recovery code stays on device');
+  await f.service.completePasswordReset('test@example.test', '123456', 'secure-password');
+  assert.equal(f.service.getSnapshot().phase, 'signed-out');
+  assert.equal(f.stored(), null, 'Recovery cannot silently sign in');
+  f = fixture(); await f.service.restore(); await f.service.requestPasswordReset('test@example.test');
+  f.control.serverError = new Error('PRIVATE RESET TOKEN');
+  await f.service.completePasswordReset('test@example.test', '123456', 'secure-password');
+  assert.equal(f.service.getSnapshot().phase, 'reset-email-sent');
+  assert.ok(!JSON.stringify(f.service.getSnapshot()).includes('PRIVATE RESET TOKEN'));
 
   for (const patch of [{ badState: true }, { token: null }, { token: 'malformed' },
     { nativeError: new AccountFailure('cancelled') }, { serverError: new Error('PRIVATE AUTH ERROR') },
@@ -159,7 +201,11 @@ async function main() {
     'react-native-url-polyfill/auto': {},
     './account-model': model, './account-service': { AccountService },
     './supabase-account': { createSupabaseBackend() { configured++; return {
-      signIn: async () => result(), refresh: async () => result(), signOut: async () => {}, reset() {},
+      signIn: async () => result(), signUpEmail: async () => {},
+      signInEmail: async () => ({ ...result(), appleUserId: undefined }),
+      requestPasswordReset: async () => {}, completePasswordReset: async () => {},
+      refresh: async (_, provider) => provider === 'email' ? { ...result(), appleUserId: undefined } : result(),
+      signOut: async () => {}, reset() {},
     }; } },
     'expo-crypto': { getRandomBytesAsync: async () => new Uint8Array(32).fill(7), randomUUID: () => '33333333-3333-4333-8333-333333333333',
       CryptoDigestAlgorithm: { SHA256: 'SHA256' }, digestStringAsync: async (_, value) => createHash('sha256').update(value).digest('hex') },
@@ -182,6 +228,12 @@ async function main() {
   assert.equal(loader(missingModule, { process: { env: {} } })('./account-platform.ios').createAccountService().getSnapshot().phase, 'unavailable');
   const nativeEnvironment = { EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN: 'true', EXPO_PUBLIC_SUPABASE_URL: config.url, EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: config.key };
   assert.equal(loader(missingModule, { process: { env: nativeEnvironment } })('./account-platform.ios').createAccountService().getSnapshot().phase, 'unavailable');
+  const emailWithoutApple = loader(missingModule, { process: { env: { ...nativeEnvironment,
+    EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN: 'false', EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN: 'true' } } })('./account-platform.ios').createAccountService();
+  await emailWithoutApple.restore();
+  assert.equal(emailWithoutApple.getSnapshot().phase, 'signed-out', 'Email-only builds do not load the Apple native module');
+  await emailWithoutApple.requestPasswordReset('test@example.test');
+  assert.equal(emailWithoutApple.getSnapshot().phase, 'reset-email-sent');
   const native = loader(nativeImports, { process: { env: { EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN: 'true',
     EXPO_PUBLIC_SUPABASE_URL: config.url, EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: config.key } } })('./account-platform.ios').createAccountService();
   await native.restore(); await native.signIn();
@@ -194,6 +246,16 @@ async function main() {
   assert.equal(secureValues.size, 1, 'A project switch must not read or transmit the other project credential');
   await otherProject.signOut(); assert.equal(secureValues.size, 1, 'Sign-out only clears the configured project');
   await native.signOut(); assert.equal(secureValues.size, 0);
+  const emailNative = loader(nativeImports, { process: { env: { EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN: 'true',
+    EXPO_PUBLIC_SUPABASE_URL: config.url, EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: config.key } } })('./account-platform.ios').createAccountService();
+  await emailNative.restore();
+  await emailNative.createEmailAccount('test@example.test', 'secure-password');
+  assert.equal(emailNative.getSnapshot().phase, 'check-email');
+  await emailNative.signInWithEmail('test@example.test', 'secure-password');
+  assert.equal(emailNative.getSnapshot().provider, 'email');
+  await emailNative.restore();
+  assert.equal(emailNative.getSnapshot().phase, 'signed-in');
+  await emailNative.signOut();
   console.log('Accounts: disabled setup, nonce/state binding, server identity matching, secure credential lifecycle, retry, revocation, races and native adapter mechanics passed (synthetic only).');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

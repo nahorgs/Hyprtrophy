@@ -5,7 +5,7 @@
     "scheme": "hypertrophyiq",
     "version": "0.1.0",
     "userInterfaceStyle": "automatic",
-    "ios": { "usesAppleSignIn": true },
+    "ios": { "bundleIdentifier": "com.nahorgs.hypertrophyiq", "usesAppleSignIn": true },
     "plugins": [
       "expo-router",
       "expo-sqlite",

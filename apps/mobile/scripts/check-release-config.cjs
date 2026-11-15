@@ -10,9 +10,10 @@ assert.equal(eas.build.testflight.environment, 'preview');
 assert.equal(eas.build.release.distribution, 'store');
 assert.equal(eas.build.release.environment, 'production');
 assert.equal(eas.build.release.env.APP_RELEASE_PROFILE, 'release');
+assert.equal(staticConfig.ios.bundleIdentifier, 'com.nahorgs.hypertrophyiq');
 assert.equal(config({ config: staticConfig }), staticConfig, 'Local development keeps the static Expo config');
 
-const names = ['APP_RELEASE_PROFILE', 'EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN',
+const names = ['APP_RELEASE_PROFILE', 'EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN', 'EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN',
   'EXPO_PUBLIC_SUPABASE_URL', 'EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'];
 const original = Object.fromEntries(names.map(name => [name, process.env[name]]));
 try {
@@ -20,17 +21,19 @@ try {
   assert.equal(config({ config: staticConfig }), staticConfig, 'Internal TestFlight can test earlier milestones');
   process.env.APP_RELEASE_PROFILE = 'release';
   delete process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN;
-  assert.throws(() => config({ config: staticConfig }), /requires configured Apple sign-in/);
+  assert.throws(() => config({ config: staticConfig }), /requires configured Apple and email sign-in/);
   process.env.EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN = 'true';
+  assert.throws(() => config({ config: staticConfig }), /requires configured Apple and email sign-in/);
+  process.env.EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN = 'true';
   process.env.EXPO_PUBLIC_SUPABASE_URL = 'https://abcdefghijklmnopqrst.supabase.co';
   process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_' + 'a'.repeat(32);
   assert.throws(() => config({ config: staticConfig }), /registered bundle ID/);
-  const configured = { ...staticConfig, ios: { ...staticConfig.ios, bundleIdentifier: 'com.example.hypertrophyiq' },
+  const configured = { ...staticConfig, ios: { ...staticConfig.ios, bundleIdentifier: staticConfig.ios.bundleIdentifier },
     extra: { eas: { projectId: '11111111-1111-4111-8111-111111111111' } },
     icon: 'assets/images/workout-background.png' };
   assert.equal(config({ config: configured }), configured, 'A fully configured release can proceed to later gates');
   process.env.EXPO_PUBLIC_SUPABASE_URL = 'http://invalid.example.test';
-  assert.throws(() => config({ config: configured }), /requires configured Apple sign-in/);
+  assert.throws(() => config({ config: configured }), /requires configured Apple and email sign-in/);
   process.env.EXPO_PUBLIC_SUPABASE_URL = 'https://abcdefghijklmnopqrst.supabase.co';
   assert.throws(() => config({ config: { ...configured, icon: '../outside.png' } }), /local final app icon/);
 } finally {

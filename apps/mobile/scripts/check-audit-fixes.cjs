@@ -83,7 +83,7 @@ let settingsTree = settingsNodes();
 assert.equal(buttons(settingsTree).some(label => label.startsWith('Account ·')), false, 'Disabled account has no release-facing entry');
 assert.ok(settingsTree.some(node => node.type === 'Copy' && String(node.props.children).includes('Manual activity, macros, goals and your profile are not included')));
 accountPhase = 'signed-out'; settingsTree = settingsNodes();
-assert.ok(buttons(settingsTree).includes('Account · Sign in with Apple'), 'Configured account entry remains available');
+assert.ok(buttons(settingsTree).includes('Account · Create or sign in'), 'Configured account entry remains available');
 settingsTree.find(node => node.type === 'Button' && node.props.label === 'Delete all workouts').props.onPress();
 settingsTree = settingsNodes();
 settingsTree.find(node => node.type === 'Button' && node.props.label === 'Permanently delete workouts').props.onPress();
