@@ -64,8 +64,9 @@ const settingsReact = { useRef: initial => ({ current: initial }), useState(init
   if (!(slot in settingSlots)) settingSlots[slot] = typeof initial === 'function' ? initial() : initial;
   return [settingSlots[slot], value => { settingSlots[slot] = typeof value === 'function' ? value(settingSlots[slot]) : value; }];
 } };
-const settings = load('app/settings.tsx', {
-  react: settingsReact, 'react-native': { Platform: { OS: 'web' }, Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: x => x } },
+const settingsImports = {
+  'react-native-url-polyfill/auto': {},
+  react: settingsReact, 'react-native': { Linking: { openURL: async () => {} }, Platform: { OS: 'web' }, Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: x => x } },
   'expo-router': { useRouter: () => ({ navigate() {} }) },
   '../src/icon': { Icon: 'Icon' }, '../src/journal': { useJournalDay: () => ({ day: '2026-10-15' }) },
   '../src/theme': { useTheme: () => ({ preference: 'system', scheme: 'light', error: '', setPreference: () => true }) },
@@ -77,7 +78,8 @@ const settings = load('app/settings.tsx', {
   '../src/preferences': { readDistanceUnit: () => 'mi', saveDistanceUnit() {} },
   '../src/account-provider': { useAccount: () => ({ state: { phase: accountPhase } }) },
   '../src/device-data': { eraseDeviceData() { erasedDevice++; } },
-});
+};
+const settings = load('app/settings.tsx', settingsImports, { process: { env: {} } });
 const settingsNodes = () => { settingCursor = 0; return nodes(settings.default()); };
 const buttons = tree => tree.filter(node => node.type === 'Button').map(node => node.props.label);
 let settingsTree = settingsNodes();
@@ -96,6 +98,14 @@ settingsTree = settingsNodes();
 assert.equal(erasedDevice, 0, 'First tap only opens the device-data confirmation');
 settingsTree.find(node => node.type === 'Button' && node.props.label === 'Permanently erase device data').props.onPress();
 assert.equal(erasedDevice, 1);
+const configuredSettings = load('app/settings.tsx', settingsImports, { process: { env: {
+  EXPO_PUBLIC_PRIVACY_POLICY_URL: 'https://privacy.hypertrophyiq.com/privacy',
+  EXPO_PUBLIC_SUPPORT_URL: 'https://example.com/support',
+} } });
+settingCursor = 0;
+const publicButtons = buttons(nodes(configuredSettings.default()));
+assert.ok(publicButtons.includes('Privacy policy'), 'Configured public privacy page is reachable from Settings');
+assert.ok(!publicButtons.includes('Support'), 'Placeholder support page is hidden');
 
 for (const platform of ['web', 'native-sqlite']) {
   const a = loadAdapter(platform);
@@ -159,7 +169,7 @@ function profileFlow(platform) {
   render();nav.commit();assert.equal(navigated.length,1);assert.equal(saved.name,'Changed');
 }
 for (const os of ['web','ios','android']) profileFlow(os);
-console.log('Audit regressions: failed/stale reads, date-only validation in five zones, bounded history and selected-date stats in both adapters, cache failure/corruption preservation, profile field focus and guarded navigation/save retry passed (synthetic UI).');
+console.log('Audit regressions: failed/stale reads, date-only validation in five zones, bounded history and selected-date stats in both adapters, cache failure/corruption preservation, public-page Settings visibility, profile field focus and guarded navigation/save retry passed (synthetic UI).');
 
 async function locks() {
   let held=false;

@@ -28,5 +28,21 @@ module.exports = ({ config }) => {
       !fs.existsSync(icon)) {
     throw new Error('Release requires a local final app icon.');
   }
+  for (const [name, value] of [
+    ['privacy policy', process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL],
+    ['support page', process.env.EXPO_PUBLIC_SUPPORT_URL],
+  ]) {
+    let valid = false;
+    try {
+      const parsed = new URL(value);
+      const host = parsed.hostname.toLowerCase();
+      valid = parsed.protocol === 'https:' && Boolean(parsed.hostname) && !parsed.username && !parsed.password &&
+        !parsed.port && !parsed.hash && !parsed.search && host.includes('.') && !host.startsWith('[') &&
+        !/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) &&
+        !/(?:^|\.)(?:localhost|local|internal|example|test|invalid)$/.test(host) &&
+        !/(?:^|\.)example\.(?:com|net|org)$/.test(host);
+    } catch { /* Missing or malformed public URL. */ }
+    if (!valid) throw new Error(`Release requires a public HTTPS ${name} URL.`);
+  }
   return config;
 };

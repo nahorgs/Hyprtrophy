@@ -41,8 +41,8 @@
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "9a13f07647d9748777a15068d8f21ac5ba7f4398ac2861e4574f7c62fca08c4c",
-    "bytes": 31189
+    "sha256": "7a57cd0dc98e650c4eb20fabc9ca38ed0274d456188a3bebbbfd978f7641bb6b",
+    "bytes": 31795
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -221,8 +221,8 @@
   },
   {
     "file": "docs/GITHUB-UPLOAD.md",
-    "sha256": "dfbea3a9f9b67b892e5222c9f3a61cef907c8b960457fc83402d34719a9b0a88",
-    "bytes": 6056
+    "sha256": "b16e10917dc3f48df26e0a3c978916f60817f37cd62eda503404017eac1f2511",
+    "bytes": 6536
   },
   {
     "file": "docs/GLASS-REFERENCE-BRIEF.md",
@@ -251,8 +251,8 @@
   },
   {
     "file": "docs/local-validation.json",
-    "sha256": "8b61ecca4f205922c80c6a074ad2465eb80f9271ec25d5b55b66b4f668a5fde6",
-    "bytes": 16907
+    "sha256": "feed40b0583ea1a0c4c7c59dc5ccd9aad044c80e8de4cd316e064e35d91eae6a",
+    "bytes": 17048
   },
   {
     "file": "docs/M1-NAVIGATION-RECOVERY-2026-11-12.md",
@@ -281,8 +281,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "2764e7d904275d20995bb7fa0925077666ff577ddf41922b61a2a3d105f47237",
-    "bytes": 45334
+    "sha256": "acdd5a104341ce3eb42dc46acd472e54309f69c69cc20aa3ea0756720113dd22",
+    "bytes": 47256
   },
   {
     "file": "docs/plans/ios.md",
@@ -308,6 +308,11 @@
     "file": "docs/preview-validation.json",
     "sha256": "8be5488c15a9b3cefa7829ca3fe0ed0d8649ca08bd7d6e864c28a9e3e5093531",
     "bytes": 4844
+  },
+  {
+    "file": "docs/PRIVACY-DATA-FLOW-INVENTORY-2026-11-15.md",
+    "sha256": "c41021bf17a758d0ed1fe967b07f37df66adeb1acff1cd7678dc9e5d6344c94f",
+    "bytes": 6815
   },
   {
     "file": "docs/REFERENCE-UI-2026-11-13.md",
@@ -371,8 +376,8 @@
   },
   {
     "file": "docs/SECURITY-ACCESSIBILITY.md",
-    "sha256": "dbc5d90a19c93a3b9b8a51ac94a73bdce89080e0f43db79eea84c404c08691a7",
-    "bytes": 32284
+    "sha256": "d68e933f9bf7308636e78cf74579635538e7ba79c2f289788c1a4bb434f37782",
+    "bytes": 32778
   },
   {
     "file": "docs/TRAINING-TIME-2026-11-11.md",
@@ -536,13 +541,13 @@
   },
   {
     "file": "apps/mobile/.env.example",
-    "sha256": "502b0a130f6f95a9880c4b83e070e5965bb3e6713bb57a32b8900152888d038a",
-    "bytes": 482
+    "sha256": "6e69ec8593cf72ad55c1692ebb5b4040a104a33aa8ae2ba29a05ab0ab129d997",
+    "bytes": 539
   },
   {
     "file": "apps/mobile/app.config.js",
-    "sha256": "e6ae84ac162c86a925768e7b2479c1788c3aff30d6aba2f05bdec97410ba5a5f",
-    "bytes": 1760
+    "sha256": "75d0fd1979c3821eb14682b300f27df195804cf19171554f60cbba2b0a376f24",
+    "bytes": 2597
   },
   {
     "file": "apps/mobile/metro.config.js",
@@ -596,8 +601,8 @@
   },
   {
     "file": "apps/mobile/app/settings.tsx",
-    "sha256": "39bee9b2ce90084e079064750214813afecc9bdc202330e49a11f9bcf24148bb",
-    "bytes": 12461
+    "sha256": "e4f40059ad227ea5fee2ad48645013cda7e82d7e87a503ed962d62a0984a08fc",
+    "bytes": 13959
   },
   {
     "file": "apps/mobile/app/workout.tsx",
@@ -966,8 +971,8 @@
   },
   {
     "file": "apps/mobile/scripts/check-audit-fixes.cjs",
-    "sha256": "b8bc8408bd398102cd5fb08a0b6994f4ef8a8ffdeec2f006792e4b47085c0676",
-    "bytes": 15650
+    "sha256": "1640a10e5471aae680cb118e3e978254bda9aa8ddb874d7d7880af650af0e6a2",
+    "bytes": 16348
   },
   {
     "file": "apps/mobile/scripts/check-dashboard-refinement.cjs",
@@ -1026,8 +1031,8 @@
   },
   {
     "file": "apps/mobile/scripts/check-release-config.cjs",
-    "sha256": "6f0eb2e83dd4e63d15feac68e52e4ed7b2d450d99918418603e63e0533a3264c",
-    "bytes": 3055
+    "sha256": "d6f1ab16edc0f13cdf922d6718f981e5ab35cf42ce36d723418b7caa0dc1afb1",
+    "bytes": 4178
   },
   {
     "file": "apps/mobile/scripts/check-routine-editing.cjs",

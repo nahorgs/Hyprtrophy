@@ -1,5 +1,6 @@
+import 'react-native-url-polyfill/auto';
 import { useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '../src/icon';
 import { useJournalDay } from '../src/journal';
 import type { AppearancePreference } from '../src/appearance-model';
@@ -19,6 +20,23 @@ const options: { key: AppearancePreference; title: string; description: string; 
   { key: 'light', title: 'Light', description: 'White surfaces and maroon accents', icon: 'sun' },
   { key: 'dark', title: 'Dark', description: 'Dark surfaces and softer accents', icon: 'moon' },
 ];
+
+function publicPageUrl(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    const parsed = new URL(value);
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.protocol === 'https:' && parsed.hostname && !parsed.username && !parsed.password &&
+        !parsed.port && !parsed.hash && !parsed.search && host.includes('.') && !host.startsWith('[') &&
+        !/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host) &&
+        !/(?:^|\.)(?:localhost|local|internal|example|test|invalid)$/.test(host) &&
+        !/(?:^|\.)example\.(?:com|net|org)$/.test(host)) return parsed.toString();
+  } catch { /* Unconfigured or invalid public page. */ }
+  return undefined;
+}
+
+const privacyUrl = publicPageUrl(process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL);
+const supportUrl = publicPageUrl(process.env.EXPO_PUBLIC_SUPPORT_URL);
 
 function AppearanceOption({ option, selected, onPress }: {
   option: typeof options[number]; selected: boolean; onPress: () => void;
@@ -65,6 +83,7 @@ export default function Settings() {
   const [confirmEraseDevice, setConfirmEraseDevice] = useState(false);
   const [deviceStatus, setDeviceStatus] = useState('');
   const [deviceError, setDeviceError] = useState('');
+  const [publicPageError, setPublicPageError] = useState('');
   const [exporting, setExporting] = useState(false);
   const exportPending = useRef(false);
   function changeUnit(next: WeightUnit) {
@@ -102,6 +121,11 @@ export default function Settings() {
     } catch {
       setDeviceStatus(''); setDeviceError('Some device data could remain. Retry this action after checking that storage is available.');
     }
+  }
+  async function openPublicPage(url: string) {
+    setPublicPageError('');
+    try { await Linking.openURL(url); }
+    catch { setPublicPageError('Couldn’t open the page. Check your connection and try again.'); }
   }
   return <Page tab="settings" day={day}>
     <Title title="Settings" />
@@ -160,6 +184,9 @@ export default function Settings() {
     <Card>
       <Heading>Privacy and connections</Heading>
       <Copy>Account access is managed separately from your local profile. Health and nutrition services are not connected; daily readings appear only when you enter them. Workout exports contain personal training records; choose where you save or share them.</Copy>
+      {privacyUrl ? <Button label="Privacy policy" onPress={() => { void openPublicPage(privacyUrl); }} /> : null}
+      {supportUrl ? <Button label="Support" onPress={() => { void openPublicPage(supportUrl); }} /> : null}
+      {publicPageError ? <Copy alert>{publicPageError}</Copy> : null}
     </Card>
     <Card>
       <Heading>Data on this device</Heading>
