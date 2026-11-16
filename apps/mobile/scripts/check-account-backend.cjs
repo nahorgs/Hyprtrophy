@@ -30,7 +30,9 @@ async function fakeFetch(input, init) {
   if (mode === 'offline') throw new Error('Synthetic network failure');
   if (url.pathname === '/functions/v1/delete-account') {
     assert.equal(headers.get('authorization'), 'Bearer ' + jwt);
-    assert.deepEqual(JSON.parse(init.body), { confirmation: 'DELETE', password: 'secure-password' });
+    assert.deepEqual(JSON.parse(init.body), mode === 'delete-error'
+      ? { confirmation: 'DELETE', provider: 'apple', authorizationCode: 'apple-authorization-code' }
+      : { confirmation: 'DELETE', provider: 'email', password: 'secure-password' });
     return Response.json({ code: mode === 'delete-error' ? 'deletion_unavailable' : 'account_deleted' },
       { status: mode === 'delete-error' ? 503 : 200 });
   }
@@ -117,9 +119,9 @@ async function main() {
   assert.equal(emailSignIn.appleUserId, undefined);
   assert.equal(profiles.get(userId).user_id, userId);
   assert.ok(calls.some(call => call.grant === 'password' && call.body.email === 'test@example.test'));
-  await backend.deleteAccount('secure-password');
+  await backend.deleteAccount({ provider: 'email', password: 'secure-password' });
   mode = 'delete-error';
-  await assert.rejects(() => backend.deleteAccount('secure-password'), error => error.kind === 'network');
+  await assert.rejects(() => backend.deleteAccount({ provider: 'apple', authorizationCode: 'apple-authorization-code' }), error => error.kind === 'network');
   mode = 'email';
   assert.equal((await backend.refresh('old-refresh-token', 'email')).appleUserId, undefined);
   backend.reset();

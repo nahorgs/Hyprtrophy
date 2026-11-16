@@ -45,7 +45,7 @@ When the Expo account exists, link this app to an EAS project and place its actu
 ## 3. Acceptance before enabling version-one accounts
 
 - Apply the migration to the hosted development project and inspect an authorized row read-back; test two distinct Apple accounts to confirm owner isolation and failed cross-account access.
-- Implement and test a confirmed in-app deletion path, server-side Auth deletion, applicable Apple token revocation, and the stated local-data keep/delete choice. Sign-out alone is insufficient. See [deletion design gate](ACCOUNT-ROW-PIPELINE-2026-11-14.md#deletion-design-gate).
+- Deploy and test the implemented in-app deletion paths, server-side Auth deletion, Apple authorization exchange/token revocation, and the stated local-data keep/delete choice. Apple requires server-only `APPLE_CLIENT_ID`/`APPLE_CLIENT_SECRET` configuration and a fresh signed-device authorization; source and synthetic checks do not satisfy this gate. Sign-out alone is insufficient. See [deletion checkpoint](ACCOUNT-DELETION-2026-11-15.md).
 - On a signed iPhone build, create an account, verify the actual `account_profiles` row, force-quit/relaunch and retrieve the same row; repeat expiry, offline/retry, revocation, deletion and second-device cases. Record build/device/project identifiers without tokens or personal data.
 - Finish privacy, support, accessibility and release checks in the [App Store deployment todo](APP-STORE-DEPLOYMENT-TODO.md). Only then enable account creation in the appropriate build environment.
 

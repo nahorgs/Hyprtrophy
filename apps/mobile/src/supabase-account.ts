@@ -103,10 +103,10 @@ export function createSupabaseBackend(config: AccountConfig): AccountPorts['back
       const { error } = await client.auth.signOut({ scope: 'local' });
       if (error) throw failure(error);
     },
-    async deleteAccount(password) {
+    async deleteAccount(proof) {
       // The Edge Function derives the target user from its server-verified bearer token.
       const { data, error } = await getClient().functions.invoke('delete-account', {
-        body: { confirmation: 'DELETE', password },
+        body: { confirmation: 'DELETE', ...proof },
       });
       if (error || data?.code !== 'account_deleted') throw new AccountFailure('network');
     },

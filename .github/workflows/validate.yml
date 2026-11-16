@@ -13,6 +13,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  secret-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan complete branch history for verified or unknown secrets
+        uses: trufflesecurity/trufflehog@fd43a8805ec64ad285726735dbb09b7555a42b3c # v3.99.6
+        with:
+          base: ""
+          head: ${{ github.ref_name }}
+          extra_args: --results=verified,unknown
+
   local-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -55,5 +70,7 @@ jobs:
       - name: Test account ownership policies with pgTAP
         run: supabase test db
 
-# This workflow neither deploys nor signs an app. A passing job does not approve
-# native behavior, accessibility, content review, TestFlight or public release.
+# This workflow neither deploys nor signs an app. The history scan can identify
+# exposed credentials but is not an independent security review. A passing job
+# does not approve native behavior, accessibility, content review, TestFlight or
+# public release.

@@ -12,7 +12,7 @@ function nodes(tree) {
   if (Array.isArray(tree)) return tree.flatMap(nodes);
   return tree && typeof tree === 'object' ? [tree, ...nodes(tree.props?.children)] : [];
 }
-function fixture() {
+function fixture(provider = 'email') {
   const slots = [];
   let cursor = 0;
   let prompt;
@@ -26,7 +26,7 @@ function fixture() {
     'react-native': { ActivityIndicator: 'ActivityIndicator', Alert: { alert(...args) { prompt = args; } },
       Platform: { OS: 'ios' }, StyleSheet: { create: value => value }, Text: 'Text', TextInput: 'TextInput', View: 'View' },
     'expo-router': { useRouter: () => ({ canGoBack: () => false, replace() {} }) },
-    '../src/account-provider': { useAccount: () => ({ state: { phase: 'signed-in', provider: 'email', user: { email: 'test@example.test' } },
+    '../src/account-provider': { useAccount: () => ({ state: { phase: 'signed-in', provider, user: { email: 'test@example.test' } },
       deleteAccount(...args) { calls.push(args); }, signOut() {} }) },
     '../src/apple-account-button': { AppleAccountButton: 'AppleAccountButton' },
     '../src/ui': { Button: 'Button', Card: 'Card', Copy: 'Copy', Heading: 'Heading', Page: 'Page', Title: 'Title',
@@ -65,4 +65,13 @@ assert.ok(f.prompt[1].includes('data saved in this app'));
 assert.equal(f.calls.length, 0);
 f.prompt[2][1].onPress();
 assert.equal(f.calls[0][1], true, 'The explicit erase choice reaches the service');
+
+f = fixture('apple');
+f.button(f.render(), 'Delete account').props.onPress();
+tree = f.render();
+assert.equal(tree.some(node => node.type === 'TextInput'), false, 'Apple deletion does not ask for an app password');
+f.button(tree, 'Continue with Apple to delete').props.onPress();
+assert.equal(f.prompt[2][1].text, 'Continue with Apple');
+f.prompt[2][1].onPress();
+assert.deepEqual(f.calls[0], ['', false], 'Apple deletion continues through native reauthentication with keep-data default');
 console.log('Account deletion UI: keep default, erase selection and destructive confirmation passed');

@@ -6,7 +6,9 @@ export type AccountPorts = {
   apple: {
     available(): Promise<boolean>;
     challenge(): Promise<{ nonce: string; hash: string; state: string }>;
-    signIn(options: { nonce: string; state: string }): Promise<{ user: string; state: string | null; identityToken: string | null }>;
+    signIn(options: { nonce: string; state: string }): Promise<{
+      user: string; state: string | null; identityToken: string | null; authorizationCode: string | null;
+    }>;
     credentialState(user: string): Promise<'authorized' | 'revoked'>;
     watchRevoke(listener: () => void): () => void;
   };
@@ -16,7 +18,9 @@ export type AccountPorts = {
     signInEmail?(email: string, password: string): Promise<VerifiedSignIn>;
     requestPasswordReset?(email: string): Promise<void>;
     completePasswordReset?(email: string, code: string, password: string): Promise<void>;
-    deleteAccount?(password: string): Promise<void>;
+    deleteAccount?(proof: { provider: 'email'; password: string } | {
+      provider: 'apple'; authorizationCode: string;
+    }): Promise<void>;
     refresh(token: string, provider?: 'apple' | 'email'): Promise<VerifiedSignIn>;
     signOut(): Promise<void>;
     reset(): void;
@@ -203,17 +207,38 @@ export class AccountService {
   }
   signOut = () => this.ports ? this.enqueue(async () => { await this.clear('Signed out on this device.'); }) : Promise.resolve();
   deleteAccount = (password: string, eraseLocal = false) => this.ports ? this.enqueue(async () => {
-    if (this.state.phase !== 'signed-in' || this.state.provider !== 'email') return;
-    if (password.length < 8 || password.length > 128) {
+    if (this.state.phase !== 'signed-in') return;
+    if (this.state.provider === 'email' && (password.length < 8 || password.length > 128)) {
       this.publish({ ...this.state, error: true, message: 'Enter your current password to delete this account.' }); return;
     }
     const previous = this.state;
     this.publish({ phase: 'deleting-account' });
     try {
       if (!this.ports!.backend.deleteAccount) throw new AccountFailure('invalid');
-      await this.ports!.backend.deleteAccount(password);
-    } catch {
-      this.publish({ ...previous, error: true, message: 'Deletion could not be confirmed. Check your password and connection, then retry. Your local workouts and profile remain on this device.' });
+      if (previous.provider === 'apple') {
+        if (!await this.ports!.apple.available()) throw new AccountFailure('invalid');
+        const challenge = await this.ports!.apple.challenge();
+        if (!/^[a-f0-9]{64}$/.test(challenge.nonce) || !/^[a-f0-9]{64}$/.test(challenge.hash) ||
+            !/^[a-zA-Z0-9_-]{16,128}$/.test(challenge.state)) throw new AccountFailure('invalid');
+        const credential = await this.ports!.apple.signIn({ nonce: challenge.hash, state: challenge.state });
+        this.assertOpen();
+        if (credential.state !== challenge.state || !validAppleUser(credential.user) ||
+            typeof credential.identityToken !== 'string' || credential.identityToken.length > 16384 ||
+            !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(credential.identityToken) ||
+            typeof credential.authorizationCode !== 'string' || credential.authorizationCode.length < 16 ||
+            credential.authorizationCode.length > 2048) throw new AccountFailure('invalid');
+        await this.ports!.backend.deleteAccount({ provider: 'apple', authorizationCode: credential.authorizationCode });
+      } else {
+        await this.ports!.backend.deleteAccount({ provider: 'email', password });
+      }
+    } catch (error) {
+      if (previous.provider === 'apple' && error instanceof AccountFailure && error.kind === 'cancelled') {
+        this.publish({ ...previous, message: 'Deletion canceled. Your account was not changed.' });
+        return;
+      }
+      this.publish({ ...previous, error: true, message: previous.provider === 'apple'
+        ? 'Deletion could not be confirmed. Try Sign in with Apple again. Your local workouts and profile remain on this device.'
+        : 'Deletion could not be confirmed. Check your password and connection, then retry. Your local workouts and profile remain on this device.' });
       return;
     }
     const cleared = await this.clear(eraseLocal ? 'Account deleted. Clearing device data…' :

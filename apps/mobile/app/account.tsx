@@ -45,26 +45,32 @@ export default function Account() {
         <Heading>{state.provider === 'apple' ? 'Signed in with Apple' : 'Signed in with email'}</Heading>
         {state.user?.email ? <Copy>{state.user.email}</Copy> : <Copy>Your account is connected.</Copy>}
         <Button label="Sign out on this device" onPress={() => { void signOut(); }} />
-        {state.provider === 'email' ? deleteOpen ? <View style={styles.form}>
+        {deleteOpen ? <View style={styles.form}>
           <Heading>Delete account</Heading>
-          <Copy>This permanently removes your sign-in and cloud account profile. Choose what happens to workouts, goals and your profile on this device.</Copy>
+          <Copy>This permanently removes your sign-in and cloud account profile. {state.provider === 'apple'
+            ? 'You’ll confirm with Apple before deletion. '
+            : ''}Choose what happens to workouts, goals and your profile on this device.</Copy>
           <Button label="Keep data on this device" selected={!eraseLocal} onPress={() => setEraseLocal(false)} />
           <Button label="Erase data on this device" selected={eraseLocal} onPress={() => setEraseLocal(true)} />
           <Copy>{eraseLocal
             ? 'This also erases workouts, routines, manual readings, goals, profile and preferences here. Files you exported remain separate.'
             : 'Your workouts, readings, goals and profile will stay on this device.'}</Copy>
-          <Text style={[styles.label, { color: colors.text }]}>Current password</Text>
-          <TextInput accessibilityLabel="Current password to delete account" value={deletePassword} onChangeText={setDeletePassword}
-            secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password"
-            maxLength={128} style={inputStyle} placeholder="Current password" placeholderTextColor={colors.muted} />
-          <Button label="Permanently delete account" onPress={() => Alert.alert('Delete your account?',
+          {state.provider === 'email' ? <>
+            <Text style={[styles.label, { color: colors.text }]}>Current password</Text>
+            <TextInput accessibilityLabel="Current password to delete account" value={deletePassword} onChangeText={setDeletePassword}
+              secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password"
+              maxLength={128} style={inputStyle} placeholder="Current password" placeholderTextColor={colors.muted} />
+          </> : null}
+          <Button label={state.provider === 'apple' ? 'Continue with Apple to delete' : 'Permanently delete account'} onPress={() => Alert.alert('Delete your account?',
             eraseLocal ? 'Your cloud account and data saved in this app on this device will be removed. Exported files stay separate.'
               : 'Your cloud account will be removed. Your device data will stay here.', [
               { text: 'Cancel', style: 'cancel' },
-              { text: 'Delete account', style: 'destructive', onPress: () => { const secret = deletePassword; setDeletePassword(''); void deleteAccount(secret, eraseLocal); } },
+              { text: state.provider === 'apple' ? 'Continue with Apple' : 'Delete account', style: 'destructive', onPress: () => {
+                const secret = deletePassword; setDeletePassword(''); void deleteAccount(secret, eraseLocal);
+              } },
             ])} />
           <Button label="Keep account" quiet onPress={() => { setDeleteOpen(false); setDeletePassword(''); }} />
-        </View> : <Button label="Delete account" quiet onPress={() => setDeleteOpen(true)} /> : null}
+        </View> : <Button label="Delete account" quiet onPress={() => setDeleteOpen(true)} />}
       </> : state.phase === 'unavailable' ? <>
         <Heading>Keep training on this device</Heading>
         <Copy>{state.reason === 'platform'

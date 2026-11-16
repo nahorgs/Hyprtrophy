@@ -38,7 +38,8 @@ function fixture(initial = null) {
   let onRevoke;
   const calls = { apple: 0, signIn: 0, emailCreate: 0, emailSignIn: 0, resetRequest: 0, resetComplete: 0, delete: 0, deviceErase: 0, refresh: 0, remove: 0, write: 0, reset: 0 };
   const control = { readError: false, writeError: false, removeError: false, available: true, revoked: false,
-    nativeError: null, serverError: null, deviceError: null, badState: false, token: 'e30.e30.synthetic', verified: result(), pause: null };
+    nativeError: null, serverError: null, deviceError: null, badState: false, token: 'e30.e30.synthetic',
+    authorizationCode: 'apple-authorization-code', verified: result(), pause: null };
   let challenge;
   const ports = {
     storage: {
@@ -55,7 +56,8 @@ function fixture(initial = null) {
         assert.equal(options.nonce, challenge.hash);
         if (control.pause) await control.pause;
         if (control.nativeError) throw control.nativeError;
-        return { user: appleId, identityToken: control.token, state: control.badState ? 'replayed-state' : options.state };
+        return { user: appleId, identityToken: control.token, authorizationCode: control.authorizationCode,
+          state: control.badState ? 'replayed-state' : options.state };
       },
       async credentialState() { return control.revoked ? 'revoked' : 'authorized'; },
       watchRevoke(listener) { onRevoke = listener; return () => { onRevoke = undefined; }; },
@@ -66,7 +68,12 @@ function fixture(initial = null) {
       async signInEmail(email, password) { calls.emailSignIn++; assert.equal(email, 'test@example.test'); assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; return { ...control.verified, appleUserId: undefined }; },
       async requestPasswordReset(email) { calls.resetRequest++; assert.equal(email, 'test@example.test'); if (control.serverError) throw control.serverError; },
       async completePasswordReset(email, code, password) { calls.resetComplete++; assert.equal(email, 'test@example.test'); assert.equal(code, '123456'); assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; },
-      async deleteAccount(password) { calls.delete++; assert.equal(password, 'secure-password'); if (control.serverError) throw control.serverError; },
+      async deleteAccount(proof) {
+        calls.delete++;
+        if (proof.provider === 'email') assert.equal(proof.password, 'secure-password');
+        else assert.equal(proof.authorizationCode, 'apple-authorization-code');
+        if (control.serverError) throw control.serverError;
+      },
       async refresh() { calls.refresh++; if (control.serverError) throw control.serverError; return control.verified; },
       async signOut() { if (control.serverError) throw control.serverError; },
       reset() { calls.reset++; },
@@ -113,6 +120,25 @@ async function main() {
   assert.equal(parseSavedSignIn(f.stored()).appleUserId, appleId);
   await f.service.signOut();
   assert.equal(f.stored(), null); assert.equal(f.service.getSnapshot().phase, 'signed-out');
+
+  f = fixture(); await f.service.restore(); await f.service.signIn();
+  await f.service.deleteAccount('', true);
+  assert.equal(f.calls.delete, 1, 'Apple deletion reaches the server after native reauthentication');
+  assert.equal(f.calls.apple, 2, 'Apple deletion requests a fresh authorization code');
+  assert.equal(f.calls.deviceErase, 1);
+  assert.equal(f.stored(), null);
+  f = fixture(); await f.service.restore(); await f.service.signIn();
+  f.control.authorizationCode = null;
+  await f.service.deleteAccount('');
+  assert.equal(f.calls.delete, 0, 'Missing Apple authorization code cannot delete the account');
+  assert.ok(f.stored(), 'Failed Apple reauthentication preserves the saved session');
+  f = fixture(); await f.service.restore(); await f.service.signIn();
+  f.control.nativeError = new AccountFailure('cancelled');
+  await f.service.deleteAccount('');
+  assert.equal(f.service.getSnapshot().phase, 'signed-in');
+  assert.equal(f.service.getSnapshot().error, undefined, 'Canceling Apple reauthentication is not a deletion error');
+  assert.equal(f.calls.delete, 0);
+  assert.ok(f.stored(), 'Canceling deletion preserves the saved session');
 
   f = fixture(); await f.service.restore();
   await f.service.createEmailAccount('TEST@example.test', 'secure-password');
@@ -251,7 +277,8 @@ async function main() {
       deleteItemAsync: async (key, options) => { secureValues.delete(options.keychainService + '/' + key); } },
     'expo-apple-authentication': { AppleAuthenticationScope: { EMAIL: 1 }, AppleAuthenticationCredentialState: { AUTHORIZED: 1, REVOKED: 0, NOT_FOUND: 2, TRANSFERRED: 3 },
       isAvailableAsync: async () => true, getCredentialStateAsync: async () => 1, addRevokeListener: () => ({ remove() {} }),
-      signInAsync: async options => { nativeOptions = options; return { user: appleId, state: options.state, identityToken: 'e30.e30.synthetic' }; } },
+      signInAsync: async options => { nativeOptions = options; return { user: appleId, state: options.state,
+        identityToken: 'e30.e30.synthetic', authorizationCode: 'apple-authorization-code' }; } },
     './device-data': { eraseDeviceData() {} },
   };
   const disabled = loader(nativeImports, { process: { env: {} } })('./account-platform.ios').createAccountService();

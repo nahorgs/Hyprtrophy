@@ -36,7 +36,7 @@ checks = [
     ('Apple and email account lifecycle and native adapter', [args.node, 'scripts/check-account.cjs'], mobile),
     ('Account deletion keep-or-erase confirmation', [args.node, 'scripts/check-account-choice.cjs'], mobile),
     ('Supabase SDK authentication boundary', [args.node, 'scripts/check-account-backend.cjs'], mobile),
-    ('Email account deletion authorization boundary', [args.node, 'scripts/check-account-deletion.cjs'], mobile),
+    ('Account deletion authorization and Apple revocation boundary', [args.node, 'scripts/check-account-deletion.cjs'], mobile),
     ('SQLite migration and rollback', [args.node, 'scripts/check-migrations.cjs'], mobile),
     ('External navigation input guards', [args.node, 'scripts/check-navigation.cjs'], mobile),
     ('Routing and fingerprint dependency compatibility', [args.node, 'scripts/check-dependency-compatibility.cjs'], mobile),
@@ -81,7 +81,7 @@ report = {
     'checks': results,
     'local_checks_passed': all(item['passed'] for item in results),
     'release_approved': False,
-    'external_gates_not_verified': ['Physical iPhone offline/restart test', 'Apple signing and internal TestFlight installation', 'Apple/email Supabase provider setup, confirmation delivery and signed-device account lifecycle', 'Password recovery', 'In-app account deletion and Apple provider token revocation', 'Independent scientific review', 'Frozen representative RAG release evaluation', 'External TestFlight review', 'Native assistive-technology and accessibility review', 'Storage protection and backup/restore review', 'Independent security review for remote features'],
+    'external_gates_not_verified': ['Physical iPhone offline/restart test', 'Apple signing and internal TestFlight installation', 'Apple/email Supabase provider setup, confirmation delivery and signed-device account lifecycle', 'Password recovery delivery and signed-device reset', 'Live email account deletion and Apple authorization exchange/token revocation', 'Independent scientific review', 'Frozen representative RAG release evaluation', 'External TestFlight review', 'Native assistive-technology and accessibility review', 'Storage protection and backup/restore review', 'Independent security review for remote features'],
 }
 destination = root / 'docs' / 'local-validation.json'
 destination.parent.mkdir(parents=True, exist_ok=True)

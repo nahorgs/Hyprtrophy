@@ -1,5 +1,7 @@
 # GitHub connection and upload
 
+November 15 privacy-inventory checkpoint: reviewed source commit `f41ab33` was pushed to the previously authorized private `milestone/account-policy-2026-11-14` branch. [GitHub Actions run 43788374063](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43788374063) passed both `local-checks` and `account-policy`. All 236 manifest entries matched before commit; the checkout was clean afterward, and remote `main` remained `52a0662`. This was no merge, native test or release build.
+
 November 15 device-data checkpoint: reviewed commit `4b982d8` was pushed to the previously authorized private `milestone/account-policy-2026-11-14` branch. [GitHub Actions run 43760011728](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43760011728) passed both `local-checks` and `account-policy`. The upload manifest matched all copied files before commit; the remote branch checkout was clean afterward and `main` remained `52a0662`. No merge or release build occurred.
 
 November 15 deletion branch checkpoint: reviewed commit `56b553a` was pushed to the previously authorized private `milestone/account-policy-2026-11-14` branch. [GitHub Actions run 43756375669](https://github.com/nahorgs/HypertrophyIQ/actions/runs/43756375669) completed successfully with both `local-checks` and `account-policy` jobs. The upload manifest matched all copied files before commit; account credentials, user records, dependencies and generated bundles were excluded. No merge or App Store release occurred.

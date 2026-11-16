@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-15T06:20:28.901252+00:00",
+  "checked_at": "2026-11-16T04:53:18.274246+00:00",
   "passed": true,
   "live_dependencies_modified": false,
   "release_approved": false,
@@ -11,12 +11,12 @@
     {
       "name": "Isolated locked install",
       "passed": true,
-      "output": "\nadded 588 packages in 4m\n"
+      "output": "\nadded 588 packages in 3m\n"
     },
     {
       "name": "Isolated web/iOS/Android exports",
       "passed": true,
-      "output": "Starting Metro Bundler\n\n| (node:65424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:65424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\nWeb Bundled 11897ms node_modules\\expo-router\\entry.js (888 modules)\nAndroid Bundled 28124ms node_modules\\expo-router\\entry.js (1522 modules)\niOS Bundled 46155ms node_modules\\expo-router\\entry.js (1621 modules)\n\n\u203a Assets (60):\nassets\\images\\workout-background.6d30477b064edbca9bfc8e0db8024abc.jpg (157KB)\nassets\\images\\workout-background.jpg (157KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.74f9bb7405caec741a24db735b2c5733.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.b68921520b1d885dd7f854427cde3e82.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.7a6c1a2c6196d4d0e617b57adb997b3b.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\material-symbols\\400Regular\\MaterialSymbols_400Regular.ttf (974KB)\nnode_modules\\expo-router\\assets\\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_down.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_right.xml (307B)\nnode_modules\\expo-router\\assets\\checkmark.xml (312B)\nnode_modules\\expo-router\\assets\\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)\nnode_modules\\expo-router\\assets\\error.png (469B)\nnode_modules\\expo-router\\assets\\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)\nnode_modules\\expo-router\\assets\\file.png (138B)\nnode_modules\\expo-router\\assets\\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)\nnode_modules\\expo-router\\assets\\forward.png (188B)\nnode_modules\\expo-router\\assets\\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)\nnode_modules\\expo-router\\assets\\pkg.png (364B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.png (8 variations | 359B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.png (7 variations | 592B)\nnode_modules\\expo-router\\assets\\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)\nnode_modules\\expo-router\\assets\\sitemap.png (465B)\nnode_modules\\expo-router\\assets\\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)\nnode_modules\\expo-router\\assets\\unmatched.png (4.8KB)\n\n\u203a web bundles (13):\n_expo/static/js/web/__common-46975bda3dd0941546ee4f998d8f81bb.js (179KB)\n_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js (9.9KB)\n_expo/static/js/web/_layout-c34f6019e39dbb2cbc399ec1b083f19b.js (30KB)\n_expo/static/js/web/account-a6999c16a92bdc0217130b9f937867f5.js (3.5KB)\n_expo/static/js/web/activity-3aabe25987c4fd47155ca6733050260f.js (1.2KB)\n_expo/static/js/web/entry-81e6fbd8aecfc2a030e6f5d5d1d59b4d.js (1.1MB)\n_expo/static/js/web/history-a6a0331b2861762f0693ed8301ee0bee.js (17KB)\n_expo/static/js/web/index-77097ad31b0842fe367c31a19ec47bde.js (16KB)\n_expo/static/js/web/nutrition-b05dcac884b969514d9d46172b6e01cb.js (1.5KB)\n_expo/static/js/web/profile-f8938aa597ba6b7793c0e2c9e3451df7.js (11KB)\n_expo/static/js/web/routine-70ea32c274f0632bf4a7acfd15072ea7.js (6.6KB)\n_expo/static/js/web/settings-9a639a1bfd84a72a97744bfe27e9fdde.js (8KB)\n_expo/static/js/web/workout-24f01ccbb42d98bbc5c94044eeecfef8.js (13KB)\n\n\u203a android bundles (1):\n_expo/static/js/android/entry-edeb743b6e0aab6535c870f6e3eb851b.hbc (3.5MB)\n\n\u203a ios bundles (1):\n_expo/static/js/ios/entry-eb7379d2113f0bdd663f74ba9b16339a.hbc (4.2MB)\n\n\u203a Files (2):\nindex.html (1.4KB)\nmetadata.json (4KB)\n\nExported: dist\n"
+      "output": "Starting Metro Bundler\n\n| (node:64148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\n| (node:64148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\nWeb Bundled 17720ms node_modules\\expo-router\\entry.js (916 modules)\niOS Bundled 35317ms node_modules\\expo-router\\entry.js (1615 modules)\nAndroid Bundled 51241ms node_modules\\expo-router\\entry.js (1543 modules)\n\n\u203a Assets (60):\nassets\\images\\workout-background.6d30477b064edbca9bfc8e0db8024abc.jpg (157KB)\nassets\\images\\workout-background.jpg (157KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.74f9bb7405caec741a24db735b2c5733.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\400Regular\\DMSans_400Regular.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.b68921520b1d885dd7f854427cde3e82.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\600SemiBold\\DMSans_600SemiBold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.7a6c1a2c6196d4d0e617b57adb997b3b.ttf (56KB)\nnode_modules\\@expo-google-fonts\\dm-sans\\700Bold\\DMSans_700Bold.ttf (56KB)\nnode_modules\\@expo-google-fonts\\material-symbols\\400Regular\\MaterialSymbols_400Regular.ttf (974KB)\nnode_modules\\expo-router\\assets\\arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_down.png (9.5KB)\nnode_modules\\expo-router\\assets\\arrow_right.xml (307B)\nnode_modules\\expo-router\\assets\\checkmark.xml (312B)\nnode_modules\\expo-router\\assets\\error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)\nnode_modules\\expo-router\\assets\\error.png (469B)\nnode_modules\\expo-router\\assets\\file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)\nnode_modules\\expo-router\\assets\\file.png (138B)\nnode_modules\\expo-router\\assets\\forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)\nnode_modules\\expo-router\\assets\\forward.png (188B)\nnode_modules\\expo-router\\assets\\pkg.ab19f4cbc543357183a20571f68380a3.png (364B)\nnode_modules\\expo-router\\assets\\pkg.png (364B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon-mask.png (653B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\back-icon.png (8 variations | 359B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\clear-icon.png (4 variations | 425B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\close-icon.png (4 variations | 235B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)\nnode_modules\\expo-router\\assets\\react-navigation\\elements\\search-icon.png (7 variations | 592B)\nnode_modules\\expo-router\\assets\\sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)\nnode_modules\\expo-router\\assets\\sitemap.png (465B)\nnode_modules\\expo-router\\assets\\unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)\nnode_modules\\expo-router\\assets\\unmatched.png (4.8KB)\n\n\u203a web bundles (13):\n_expo/static/js/web/__common-1d96798da674fcec8b0d21fee2f8beca.js (183KB)\n_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js (9.9KB)\n_expo/static/js/web/_layout-c34f6019e39dbb2cbc399ec1b083f19b.js (30KB)\n_expo/static/js/web/account-95920ba4e09c112877b6e4d7e8d19c63.js (6.2KB)\n_expo/static/js/web/activity-3aabe25987c4fd47155ca6733050260f.js (1.2KB)\n_expo/static/js/web/entry-fd73083819f13412c814f6c0a4cb874d.js (1.1MB)\n_expo/static/js/web/history-a6a0331b2861762f0693ed8301ee0bee.js (17KB)\n_expo/static/js/web/index-77097ad31b0842fe367c31a19ec47bde.js (16KB)\n_expo/static/js/web/nutrition-b05dcac884b969514d9d46172b6e01cb.js (1.5KB)\n_expo/static/js/web/profile-f8938aa597ba6b7793c0e2c9e3451df7.js (11KB)\n_expo/static/js/web/routine-70ea32c274f0632bf4a7acfd15072ea7.js (6.6KB)\n_expo/static/js/web/settings-d80ec763ecf6fad03f20d68c8f5dfe67.js (83KB)\n_expo/static/js/web/workout-b9c9e2312a31afce6afafc40ead8faba.js (13KB)\n\n\u203a ios bundles (1):\n_expo/static/js/ios/entry-5c7cf032ad906953588fa24c5a6c86ed.hbc (4.2MB)\n\n\u203a android bundles (1):\n_expo/static/js/android/entry-1d7073b354d8b5d1dfb7618a093d975d.hbc (3.6MB)\n\n\u203a Files (2):\nindex.html (1.4KB)\nmetadata.json (4KB)\n\nExported: dist\n"
     },
     {
       "name": "Live source unchanged during build",
@@ -34,7 +34,7 @@
     },
     {
       "path": "app/account.tsx",
-      "sha256": "ec75287600f44ba816452855f5521af55c730d7ce4db1fe7890eb1037952a278"
+      "sha256": "c8298b2fd05537269b2ca72cc8bc1f19199c91e08bf2df0b1daa7ac03c1190b4"
     },
     {
       "path": "app/activity.tsx",
@@ -62,7 +62,7 @@
     },
     {
       "path": "app/settings.tsx",
-      "sha256": "6fb95bc5c35889aa6bfd19c1283e83945135f8ef3b973550df989b2f01668a27"
+      "sha256": "e4f40059ad227ea5fee2ad48645013cda7e82d7e87a503ed962d62a0984a08fc"
     },
     {
       "path": "app/workout.tsx",
@@ -74,11 +74,11 @@
     },
     {
       "path": "src/account-model.ts",
-      "sha256": "cf0db0d6207e49e38caec8e29fe0736ac273ccbf4eee1f2f3c3e92399b914348"
+      "sha256": "8718fd55332fd6ad66befe47d4c45592b1a260b61131f757c1988663da83f846"
     },
     {
       "path": "src/account-platform.ios.ts",
-      "sha256": "7776a731a07c19ab1b187da20a5c4fa5c346df188a73f6ac9b44ef88eaafd7a2"
+      "sha256": "dd34cec1861b0418ae44dc34050dedd1cf397df2ca496cc02848121831a8176e"
     },
     {
       "path": "src/account-platform.ts",
@@ -86,11 +86,11 @@
     },
     {
       "path": "src/account-provider.tsx",
-      "sha256": "4f20f3f4d3fa8c8afe8849da47476d4ab9ab8566352155f953f2dc7930d37940"
+      "sha256": "6860fe20f29db5b44b2afaf1b943e586f53ef37127cb03488ba94f06880ca0f9"
     },
     {
       "path": "src/account-service.ts",
-      "sha256": "20042c4f605e04f33f996bfbefc8f8fd4602ebe5a26db76a1d0f198587b419d3"
+      "sha256": "9212c99648994a15ac5f18dbc202ec0036368dfd93fcaa472b54aa0c3551aa94"
     },
     {
       "path": "src/ambient-surface.tsx",
@@ -135,6 +135,14 @@
     {
       "path": "src/data-validation.ts",
       "sha256": "506881f8453825f34c07030a99e25e2c8a02913a8078d130cc913af86902dc90"
+    },
+    {
+      "path": "src/device-data.ts",
+      "sha256": "0408bad495b56416be435f66263ccc16f8a8d21b0d1c5fa36b59b60976c0ad15"
+    },
+    {
+      "path": "src/device-data.web.ts",
+      "sha256": "9e160eb28adf1898951b2bbe1eac7b22202371b6b6908bac7f5edef1cc2b3adb"
     },
     {
       "path": "src/distance-model.ts",
@@ -302,7 +310,7 @@
     },
     {
       "path": "src/supabase-account.ts",
-      "sha256": "e6331823fb1187c167882d351ab507f0cbb1d1f92ed1f0e2271ab32bcad418a9"
+      "sha256": "4d47a374e542435103c527efb492cabb24bed6c722fbbe4931d8536a3d5e1075"
     },
     {
       "path": "src/theme.tsx",
@@ -330,7 +338,7 @@
     },
     {
       "path": "src/workouts.ts",
-      "sha256": "9d99115dd74035eb6099851a2ac9636e792fc64a14b2b04ba8bf89b619e8c2c4"
+      "sha256": "c77ed0a8a345560027fee98bacad49f5bbdcaffbf57c6c3196b83bda8661a23e"
     },
     {
       "path": "src/workouts.web.ts",
@@ -394,15 +402,23 @@
     },
     {
       "path": "scripts/check-account-backend.cjs",
-      "sha256": "fe476dfd8550f16125604024144dea14dd83f9b5eb521dc5f95fdef7db9fe820"
+      "sha256": "45bb025561be7f72cbeddb8f592de632539eb731984b55c788c6d174db5b7e72"
+    },
+    {
+      "path": "scripts/check-account-choice.cjs",
+      "sha256": "0c05e83cd919140854164b997f7ffd9411562ce24bc6d1ac7bcef54ab3c2ac09"
+    },
+    {
+      "path": "scripts/check-account-deletion.cjs",
+      "sha256": "9ac2bbca3629cb33330a4ac0deaa8f594c8351048bcdb5522da456b557fdba06"
     },
     {
       "path": "scripts/check-account.cjs",
-      "sha256": "3a0d806b9bf152aa8903448c3d9970284edd2d237b062742137f9839164d7463"
+      "sha256": "319fd8455e7d4ac493255c716fe8d0797333258862d194a20091a24743802630"
     },
     {
       "path": "scripts/check-audit-fixes.cjs",
-      "sha256": "44270bf2e46e9ffa62c978871948c9e3e4833e70c5ac1b7b42237779bc9cf049"
+      "sha256": "1640a10e5471aae680cb118e3e978254bda9aa8ddb874d7d7880af650af0e6a2"
     },
     {
       "path": "scripts/check-dashboard-refinement.cjs",
@@ -415,6 +431,10 @@
     {
       "path": "scripts/check-dependency-compatibility.cjs",
       "sha256": "d707f5e001efccb1c6aed4b4d08c3c044d94dbe0f8f3a32bd0252a8f782ec75e"
+    },
+    {
+      "path": "scripts/check-device-data.cjs",
+      "sha256": "dd4c5b92349727ba4a3f505665269dea333b34412e6f6580501d4effce10414e"
     },
     {
       "path": "scripts/check-distance.cjs",
@@ -446,7 +466,7 @@
     },
     {
       "path": "scripts/check-release-config.cjs",
-      "sha256": "6f0eb2e83dd4e63d15feac68e52e4ed7b2d450d99918418603e63e0533a3264c"
+      "sha256": "d6f1ab16edc0f13cdf922d6718f981e5ab35cf42ce36d723418b7caa0dc1afb1"
     },
     {
       "path": "scripts/check-routine-editing.cjs",
@@ -498,7 +518,7 @@
     },
     {
       "path": "app.config.js",
-      "sha256": "e6ae84ac162c86a925768e7b2479c1788c3aff30d6aba2f05bdec97410ba5a5f"
+      "sha256": "75d0fd1979c3821eb14682b300f27df195804cf19171554f60cbba2b0a376f24"
     },
     {
       "path": "eas.json",
@@ -515,16 +535,16 @@
   ],
   "export_files": [
     {
-      "path": "_expo/static/js/android/entry-edeb743b6e0aab6535c870f6e3eb851b.hbc",
-      "sha256": "dc10da3d45f5553dee784475af530072e1f99ad919c3a36d03e61c473636a7be"
+      "path": "_expo/static/js/android/entry-1d7073b354d8b5d1dfb7618a093d975d.hbc",
+      "sha256": "9cd8fe304a08cf95f6c3c029d7bf61d28c52748e68398bd63b08bec7b2dcced5"
     },
     {
-      "path": "_expo/static/js/ios/entry-eb7379d2113f0bdd663f74ba9b16339a.hbc",
-      "sha256": "6e40f1eef0aa47f3cfe5c8c08406ef22af202a1a750f3a78e50493a464af7349"
+      "path": "_expo/static/js/ios/entry-5c7cf032ad906953588fa24c5a6c86ed.hbc",
+      "sha256": "c669fdd3fbe4f553126d03cc9c8b50a0188d0235155da6f9cadefc43e77fc596"
     },
     {
-      "path": "_expo/static/js/web/__common-46975bda3dd0941546ee4f998d8f81bb.js",
-      "sha256": "317d96586cc854f9b1813aa191887953fd766ace8792164dfd24d73baaaf779d"
+      "path": "_expo/static/js/web/__common-1d96798da674fcec8b0d21fee2f8beca.js",
+      "sha256": "d918c2f6f4d51049306b561193eb0ec1fa0c4dc53dfb1787fcc14054b1669b7d"
     },
     {
       "path": "_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js",
@@ -535,16 +555,16 @@
       "sha256": "602c4b6b14fbf444eb02c96a7cfd55fd4bc89c8ca88f00284f5a883e299a9be0"
     },
     {
-      "path": "_expo/static/js/web/account-a6999c16a92bdc0217130b9f937867f5.js",
-      "sha256": "c07b0165f004355c8e7baa0b52f7910496d46f83d386df68763727e8f369c72d"
+      "path": "_expo/static/js/web/account-95920ba4e09c112877b6e4d7e8d19c63.js",
+      "sha256": "d0e27c6984ecfdfc01af7e6941d13efc2d891decd28b7ac3ef11a09a0016ca7a"
     },
     {
       "path": "_expo/static/js/web/activity-3aabe25987c4fd47155ca6733050260f.js",
       "sha256": "e8bd1a62fa6a84cb4b10a788596df66141f441e5fad2cb1435f28440c70e5ca7"
     },
     {
-      "path": "_expo/static/js/web/entry-81e6fbd8aecfc2a030e6f5d5d1d59b4d.js",
-      "sha256": "fd9a4f689a3febece5a6a9ac2339fc3f499801002c8b12a6aa26a437fe509029"
+      "path": "_expo/static/js/web/entry-fd73083819f13412c814f6c0a4cb874d.js",
+      "sha256": "b01ee22b34504c72c0790651902515b16229214258b5333eddd69706aaa2eb13"
     },
     {
       "path": "_expo/static/js/web/history-a6a0331b2861762f0693ed8301ee0bee.js",
@@ -567,12 +587,12 @@
       "sha256": "b616575cd290282f44d70e96b09e32a20e909b570048961046a82ee4f2b3865c"
     },
     {
-      "path": "_expo/static/js/web/settings-9a639a1bfd84a72a97744bfe27e9fdde.js",
-      "sha256": "ee129c68dcac8f0e4468e276e3474cda8c964721164b4c0e16be216aadaefd7b"
+      "path": "_expo/static/js/web/settings-d80ec763ecf6fad03f20d68c8f5dfe67.js",
+      "sha256": "ee8a61d0bd2b1e72d692e3e4a89f941063a14151d64a5c61c58489d23c95a24c"
     },
     {
-      "path": "_expo/static/js/web/workout-24f01ccbb42d98bbc5c94044eeecfef8.js",
-      "sha256": "6a0c8e5a65c37d9db034ffa109206e2c91c6c4e33ec84ef5fe158ebb9e1bd1b0"
+      "path": "_expo/static/js/web/workout-b9c9e2312a31afce6afafc40ead8faba.js",
+      "sha256": "6c36de350c60d5e70bcafa15e517e992ec137f29336ba6e546201a8fc1911747"
     },
     {
       "path": "assets/017bc6ba3fc25503e5eb5e53826d48a8",
@@ -816,11 +836,11 @@
     },
     {
       "path": "index.html",
-      "sha256": "3a70cdbfbc3fcda91d1a8470d0ca7a6ee7012dde800fa81c5d33d7aa2013228c"
+      "sha256": "239807e21f06faf7df61c4f6d21d5fd9d3c4eafb6510d0f33d16d4c528f1cd50"
     },
     {
       "path": "metadata.json",
-      "sha256": "655e1dd149828b20781120c5a0176bed3bd5ca2cb5bc92b62bce949665a99148"
+      "sha256": "49e84d71db04fbdbd1f752d035c1aac0bf13216075297d16a678295ff049f9a7"
     }
   ]
 }
