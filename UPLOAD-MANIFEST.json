@@ -41,8 +41,8 @@
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "84af102171c093e1978544e67bedde72bb563f977a011816a0cf9353f0872124",
-    "bytes": 32363
+    "sha256": "4561e000d291ff11269e6c52160f6659dc80e02fe4a2aff8616d3f8cee846cf5",
+    "bytes": 32415
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -281,8 +281,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "a4b5d4cb4c9600014c78ab422be82cb7e47be3969ba9b231f45fb5c5fb6017e6",
-    "bytes": 49278
+    "sha256": "9f3bf939211ad70027bb221b8fbaa83b11b89743c026dddb3113f65ce5ec7adb",
+    "bytes": 49913
   },
   {
     "file": "docs/plans/ios.md",
@@ -376,8 +376,8 @@
   },
   {
     "file": "docs/SECRET-SCANNING-2026-11-15.md",
-    "sha256": "2aa0ad43128cf1507a3cfadeaf6676796cb8cfdba57b77903b85c96ff08db034",
-    "bytes": 2091
+    "sha256": "adc20926078255508543484e34872e43185d03f22a9b5339149e924927c41be5",
+    "bytes": 2330
   },
   {
     "file": "docs/SECURITY-ACCESSIBILITY.md",
@@ -1171,8 +1171,8 @@
   },
   {
     "file": "docs/hypertrophyiq-progress.html",
-    "sha256": "59cf21dd347be83535a46f15db8cc9d651b3478c7aab173d43fffa9657272072",
-    "bytes": 21981
+    "sha256": "db27a5fcff804ad1ee85a2e27ca326da43db74da85aeaa0647785ee32df56ea5",
+    "bytes": 21982
   },
   {
     "file": ".gitignore",
