@@ -1,0 +1,424 @@
+<section id="hypertrophyiq-progress" aria-labelledby="hiq-progress-title">
+  <style>
+    #hypertrophyiq-progress {
+      display: grid;
+      gap: calc(var(--font-size-base) * 1.25);
+      color: var(--foreground);
+    }
+    #hypertrophyiq-progress .hiq-head {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.35);
+      padding-right: calc(var(--font-size-base) * 7);
+    }
+    #hypertrophyiq-progress .hiq-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: calc(var(--font-size-base) * 0.65);
+    }
+    #hypertrophyiq-progress .hiq-stat-note {
+      color: var(--muted-foreground);
+      margin-top: calc(var(--font-size-base) * 0.2);
+    }
+    #hypertrophyiq-progress .hiq-stat-alert {
+      color: var(--destructive);
+      margin-top: calc(var(--font-size-base) * 0.2);
+    }
+    #hypertrophyiq-progress .hiq-section {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.65);
+    }
+    #hypertrophyiq-progress .hiq-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: calc(var(--font-size-base) * 0.75);
+      flex-wrap: wrap;
+    }
+    #hypertrophyiq-progress .hiq-lane {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(260px, 2.4fr) minmax(185px, 1.35fr);
+      align-items: center;
+      gap: calc(var(--font-size-base) * 0.75);
+      padding: calc(var(--font-size-base) * 0.55) 0;
+      border-bottom: 1px solid var(--border);
+    }
+    #hypertrophyiq-progress .hiq-lane:last-child {
+      border-bottom: 0;
+    }
+    #hypertrophyiq-progress .hiq-name {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.18);
+    }
+    #hypertrophyiq-progress .hiq-title-row {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--font-size-base) * 0.45);
+      flex-wrap: wrap;
+    }
+    #hypertrophyiq-progress .hiq-track-wrap {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.28);
+    }
+    #hypertrophyiq-progress .hiq-track-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(var(--font-size-base) * 0.5);
+      color: var(--muted-foreground);
+    }
+    #hypertrophyiq-progress .hiq-track {
+      height: calc(var(--font-size-base) * 0.7);
+      display: flex;
+      overflow: hidden;
+      background: var(--muted);
+      border-radius: calc(var(--font-size-base) * 0.35);
+    }
+    #hypertrophyiq-progress .hiq-fill {
+      height: 100%;
+      background: var(--viz-series-1);
+    }
+    #hypertrophyiq-progress .hiq-fill.research {
+      background: var(--viz-series-2);
+    }
+    #hypertrophyiq-progress .hiq-status {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.18);
+    }
+    #hypertrophyiq-progress .hiq-gate {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      gap: calc(var(--font-size-base) * 0.25);
+      color: var(--muted-foreground);
+    }
+    #hypertrophyiq-progress .hiq-dot {
+      width: calc(var(--font-size-base) * 0.52);
+      height: calc(var(--font-size-base) * 0.52);
+      border-radius: 50%;
+      background: var(--orange);
+      flex: 0 0 auto;
+    }
+    #hypertrophyiq-progress .hiq-dot.optional {
+      background: var(--muted-foreground);
+    }
+    #hypertrophyiq-progress .hiq-overall {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: calc(var(--font-size-base) * 1.15);
+      align-items: start;
+    }
+    #hypertrophyiq-progress .hiq-map {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.55);
+    }
+    #hypertrophyiq-progress .hiq-map-row {
+      display: grid;
+      grid-template-columns: minmax(130px, 0.8fr) minmax(0, 2fr);
+      gap: calc(var(--font-size-base) * 0.7);
+      align-items: center;
+    }
+    #hypertrophyiq-progress .hiq-segments {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: calc(var(--font-size-base) * 0.18);
+    }
+    #hypertrophyiq-progress .hiq-segment {
+      height: calc(var(--font-size-base) * 1.05);
+      background: var(--muted);
+      border-radius: calc(var(--font-size-base) * 0.22);
+    }
+    #hypertrophyiq-progress .hiq-segment.done {
+      background: var(--viz-series-1);
+    }
+    #hypertrophyiq-progress .hiq-segment.partial {
+      background: color-mix(in srgb, var(--viz-series-1) 45%, var(--muted));
+    }
+    #hypertrophyiq-progress .hiq-segment.research-done {
+      background: var(--viz-series-2);
+    }
+    #hypertrophyiq-progress .hiq-segment.research-partial {
+      background: color-mix(in srgb, var(--viz-series-2) 45%, var(--muted));
+    }
+    #hypertrophyiq-progress .hiq-blockers {
+      display: grid;
+      gap: calc(var(--font-size-base) * 0.5);
+    }
+    #hypertrophyiq-progress .hiq-blocker {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: calc(var(--font-size-base) * 0.5);
+      align-items: start;
+    }
+    #hypertrophyiq-progress .hiq-rank {
+      display: inline-grid;
+      place-items: center;
+      min-width: calc(var(--font-size-base) * 1.45);
+      height: calc(var(--font-size-base) * 1.45);
+      border-radius: 50%;
+      background: var(--muted);
+      color: var(--foreground);
+    }
+    #hypertrophyiq-progress .hiq-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(var(--font-size-base) * 0.75);
+      color: var(--muted-foreground);
+    }
+    #hypertrophyiq-progress .hiq-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--font-size-base) * 0.3);
+    }
+    #hypertrophyiq-progress .hiq-swatch {
+      width: calc(var(--font-size-base) * 0.72);
+      height: calc(var(--font-size-base) * 0.72);
+      border-radius: calc(var(--font-size-base) * 0.18);
+      background: var(--viz-series-1);
+    }
+    #hypertrophyiq-progress .hiq-swatch.research {
+      background: var(--viz-series-2);
+    }
+    #hypertrophyiq-progress .hiq-swatch.pending {
+      background: var(--muted);
+    }
+    #hypertrophyiq-progress .hiq-foot {
+      color: var(--muted-foreground);
+    }
+    @media (max-width: 820px) {
+      #hypertrophyiq-progress .hiq-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #hypertrophyiq-progress .hiq-lane {
+        grid-template-columns: minmax(135px, 0.85fr) minmax(220px, 2fr);
+      }
+      #hypertrophyiq-progress .hiq-status {
+        grid-column: 2;
+      }
+      #hypertrophyiq-progress .hiq-overall {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 520px) {
+      #hypertrophyiq-progress .hiq-head {
+        padding-right: 0;
+      }
+      #hypertrophyiq-progress .hiq-summary {
+        grid-template-columns: 1fr 1fr;
+      }
+      #hypertrophyiq-progress .hiq-lane {
+        grid-template-columns: 1fr;
+        gap: calc(var(--font-size-base) * 0.45);
+      }
+      #hypertrophyiq-progress .hiq-status {
+        grid-column: 1;
+      }
+      #hypertrophyiq-progress .hiq-map-row {
+        grid-template-columns: 1fr;
+        gap: calc(var(--font-size-base) * 0.3);
+      }
+    }
+  </style>
+
+  <header class="hiq-head">
+    <h1 id="hiq-progress-title">HypertrophyIQ development progress</h1>
+    <p class="text-muted">Evidence snapshot · November 17, 2026 · implementation estimates are separate from release gates</p>
+  </header>
+
+  <div class="hiq-summary" aria-label="Current project summary">
+    <div class="card viz-stat">
+      <div class="text-muted">MVP implementation estimate</div>
+      <div class="viz-stat-value tabular-nums">65%</div>
+      <div class="hiq-stat-note text-small">Average of M0–M3 work-item coverage</div>
+    </div>
+    <div class="card viz-stat">
+      <div class="text-muted">Milestone exits passed</div>
+      <div class="viz-stat-value tabular-nums">0 / 4</div>
+      <div class="hiq-stat-note text-small">M0–M3 require external evidence</div>
+    </div>
+    <div class="card viz-stat">
+      <div class="text-muted">Latest local checks</div>
+      <div class="viz-stat-value tabular-nums">30 / 30</div>
+      <div class="hiq-stat-note text-small">Node 24 Windows run; isolated platform exports pass</div>
+    </div>
+    <div class="card viz-stat">
+      <div class="text-muted">Release approval</div>
+      <div class="viz-stat-value">Not ready</div>
+      <div class="hiq-stat-alert text-small">Hosted secret scan needs corrected rerun; signed-device, review and accessibility gates open</div>
+    </div>
+  </div>
+
+  <section class="hiq-section" aria-labelledby="hiq-milestones-title">
+    <div class="hiq-section-head">
+      <div>
+        <h2 id="hiq-milestones-title">MVP milestone development</h2>
+        <p class="text-muted text-small">Estimated implementation coverage; every formal exit remains open</p>
+      </div>
+      <span class="viz-badge">M0–M3 required for pilot</span>
+    </div>
+
+    <div role="list" aria-label="MVP milestone implementation estimates">
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name">
+          <div class="hiq-title-row"><strong>M0</strong><span>Device &amp; signing</span></div>
+          <span class="text-muted text-small">Foundation built</span>
+        </div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>Expo, SQLite, build profiles, CI</span><span class="tabular-nums">75%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="M0 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"><div class="hiq-fill" style="width:75%"></div></div>
+        </div>
+        <div class="hiq-status">
+          <span class="hiq-gate text-small"><span class="hiq-dot" aria-hidden="true"></span>Exit open</span>
+          <span class="text-muted text-small">Needs signed iPhone restart + TestFlight proof</span>
+        </div>
+      </div>
+
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name">
+          <div class="hiq-title-row"><strong>M1</strong><span>Workout loop</span></div>
+          <span class="text-muted text-small">Core flow built</span>
+        </div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>Log, resume, finish, history, recovery</span><span class="tabular-nums">85%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="M1 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><div class="hiq-fill" style="width:85%"></div></div>
+        </div>
+        <div class="hiq-status">
+          <span class="hiq-gate text-small"><span class="hiq-dot" aria-hidden="true"></span>Exit open</span>
+          <span class="text-muted text-small">Needs offline, force-quit and repeat-save device tests</span>
+        </div>
+      </div>
+
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name">
+          <div class="hiq-title-row"><strong>M2</strong><span>Useful starter kit</span></div>
+          <span class="text-muted text-small">Mixed progress</span>
+        </div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>Routines/export built; reviewed Learn content pending</span><span class="tabular-nums">55%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="M2 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><div class="hiq-fill" style="width:55%"></div></div>
+        </div>
+        <div class="hiq-status">
+          <span class="hiq-gate text-small"><span class="hiq-dot" aria-hidden="true"></span>Exit open</span>
+          <span class="text-muted text-small">Needs independent content review + native export/delete</span>
+        </div>
+      </div>
+
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name">
+          <div class="hiq-title-row"><strong>M3</strong><span>External pilot</span></div>
+          <span class="text-muted text-small">Preparation underway</span>
+        </div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>Privacy/account groundwork; hosted CI correction pending</span><span class="tabular-nums">45%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="M3 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><div class="hiq-fill" style="width:45%"></div></div>
+        </div>
+        <div class="hiq-status">
+          <span class="hiq-gate text-small"><span class="hiq-dot" aria-hidden="true"></span>Exit open</span>
+          <span class="text-muted text-small">Needs native accessibility, upgrade, privacy and approval</span>
+        </div>
+      </div>
+
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name">
+          <div class="hiq-title-row"><strong>M4</strong><span>Evidence Q&amp;A</span></div>
+          <span class="text-muted text-small">Post-pilot option</span>
+        </div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>Local synthetic lookup only</span><span class="tabular-nums">15%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="M4 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><div class="hiq-fill" style="width:15%"></div></div>
+        </div>
+        <div class="hiq-status">
+          <span class="hiq-gate text-small"><span class="hiq-dot optional" aria-hidden="true"></span>Optional</span>
+          <span class="text-muted text-small">Not required for the first pilot</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="hiq-section" aria-labelledby="hiq-research-title">
+    <div class="hiq-section-head">
+      <div>
+        <h2 id="hiq-research-title">Research development</h2>
+        <p class="text-muted text-small">Engineering mechanics exist; scientific and release validation do not</p>
+      </div>
+      <span class="viz-badge">Synthetic fixtures only</span>
+    </div>
+
+    <div role="list" aria-label="Research gate implementation estimates">
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name"><div class="hiq-title-row"><strong>R0</strong><span>Evidence library</span></div><span class="text-muted text-small">Draft prepared</span></div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>Validator + two candidate topics</span><span class="tabular-nums">45%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="R0 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><div class="hiq-fill research" style="width:45%"></div></div>
+        </div>
+        <div class="hiq-status"><span class="hiq-gate text-small"><span class="hiq-dot" aria-hidden="true"></span>Review open</span><span class="text-muted text-small">Needs source rights, full-text and qualified review</span></div>
+      </div>
+
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name"><div class="hiq-title-row"><strong>R1</strong><span>Benchmark</span></div><span class="text-muted text-small">Synthetic smoke test</span></div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>12 fixture cases; release set not frozen</span><span class="tabular-nums">25%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="R1 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><div class="hiq-fill research" style="width:25%"></div></div>
+        </div>
+        <div class="hiq-status"><span class="hiq-gate text-small"><span class="hiq-dot" aria-hidden="true"></span>Gate open</span><span class="text-muted text-small">Needs reviewed 20 supported + 10 boundary cases</span></div>
+      </div>
+
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name"><div class="hiq-title-row"><strong>R2</strong><span>Read-only Ask</span></div><span class="text-muted text-small">Prototype mechanics</span></div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>Exact local lookup; no production service</span><span class="tabular-nums">10%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="R2 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><div class="hiq-fill research" style="width:10%"></div></div>
+        </div>
+        <div class="hiq-status"><span class="hiq-gate text-small"><span class="hiq-dot" aria-hidden="true"></span>Gate open</span><span class="text-muted text-small">Needs pilot demand, staging, quotas and iPhone evaluation</span></div>
+      </div>
+
+      <div class="hiq-lane" role="listitem">
+        <div class="hiq-name"><div class="hiq-title-row"><strong>R3</strong><span>Optional ranker</span></div><span class="text-muted text-small">Deliberately disabled</span></div>
+        <div class="hiq-track-wrap">
+          <div class="hiq-track-labels text-small"><span>No ranker work planned before baseline proof</span><span class="tabular-nums">0%</span></div>
+          <div class="hiq-track" role="progressbar" aria-label="R3 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hiq-fill research" style="width:0%"></div></div>
+        </div>
+        <div class="hiq-status"><span class="hiq-gate text-small"><span class="hiq-dot optional" aria-hidden="true"></span>Optional</span><span class="text-muted text-small">Only after measured baseline improvement</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="hiq-overall" aria-labelledby="hiq-total-title">
+    <div class="hiq-section">
+      <div>
+        <h2 id="hiq-total-title">Total app development map</h2>
+        <p class="text-muted text-small">Five-stage view: not started → partial → implemented locally → externally verified → released</p>
+      </div>
+      <div class="hiq-map" role="img" aria-label="Core product is implemented locally but not externally verified. Account and privacy work is partially to mostly implemented. Research is partial. Release readiness is early and unreleased.">
+        <div class="hiq-map-row"><span>Core workout &amp; health</span><div class="hiq-segments"><span class="hiq-segment done"></span><span class="hiq-segment done"></span><span class="hiq-segment done"></span><span class="hiq-segment partial"></span><span class="hiq-segment"></span></div></div>
+        <div class="hiq-map-row"><span>Accounts &amp; privacy</span><div class="hiq-segments"><span class="hiq-segment done"></span><span class="hiq-segment done"></span><span class="hiq-segment partial"></span><span class="hiq-segment"></span><span class="hiq-segment"></span></div></div>
+        <div class="hiq-map-row"><span>Research &amp; Learn</span><div class="hiq-segments"><span class="hiq-segment research-done"></span><span class="hiq-segment research-partial"></span><span class="hiq-segment"></span><span class="hiq-segment"></span><span class="hiq-segment"></span></div></div>
+        <div class="hiq-map-row"><span>Release readiness</span><div class="hiq-segments"><span class="hiq-segment done"></span><span class="hiq-segment partial"></span><span class="hiq-segment"></span><span class="hiq-segment"></span><span class="hiq-segment"></span></div></div>
+      </div>
+      <div class="hiq-legend text-small" aria-label="Development map legend">
+        <span class="hiq-legend-item"><span class="hiq-swatch"></span>App work</span>
+        <span class="hiq-legend-item"><span class="hiq-swatch research"></span>Research work</span>
+        <span class="hiq-legend-item"><span class="hiq-swatch pending"></span>Remaining stage</span>
+      </div>
+    </div>
+
+    <div class="hiq-section">
+      <div>
+        <h2>Critical path to the first pilot</h2>
+        <p class="text-muted text-small">Highest-leverage remaining gates</p>
+      </div>
+      <div class="hiq-blockers" role="list">
+        <div class="hiq-blocker" role="listitem"><span class="hiq-rank tabular-nums">1</span><span><strong>Signed iPhone proof</strong><br><span class="text-muted text-small">Apple/Expo identity, internal TestFlight, offline restart and persistence</span></span></div>
+        <div class="hiq-blocker" role="listitem"><span class="hiq-rank tabular-nums">2</span><span><strong>Real account lifecycle</strong><br><span class="text-muted text-small">Provider setup, confirmation, recovery, deletion and two-account isolation</span></span></div>
+        <div class="hiq-blocker" role="listitem"><span class="hiq-rank tabular-nums">3</span><span><strong>Native accessibility &amp; data protection</strong><br><span class="text-muted text-small">VoiceOver, Dynamic Type, storage/backup, upgrade and export checks</span></span></div>
+        <div class="hiq-blocker" role="listitem"><span class="hiq-rank tabular-nums">4</span><span><strong>Reviewed starter content</strong><br><span class="text-muted text-small">Exercise catalog, templates and Learn evidence approval</span></span></div>
+        <div class="hiq-blocker" role="listitem"><span class="hiq-rank tabular-nums">5</span><span><strong>External TestFlight approval</strong><br><span class="text-muted text-small">Pilot metadata, privacy/support readiness and observed sessions</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="hiq-foot text-small">Percentages are planning estimates derived from documented implemented work versus remaining exit criteria. They are not scientific validation, App Store readiness, or completed milestone claims. Latest machine report: 30/30 checks passed on Node 24 with live dependency audit and isolated web/iOS/Android exports. Hosted run 43807423573 passed local-checks and account-policy but failed secret-history on two unverified URI matches; no verified secrets were reported, and a corrected scan is pending.</p>
+</section>

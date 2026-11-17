@@ -85,6 +85,11 @@ for p in sorted((mobile / 'docs').glob('*.md')):
     write(p.relative_to(root), p.read_bytes())
 write(Path('UI references/README.md'), (root / 'UI references/README.md').read_bytes())
 
+# Keep the evidence dashboard with the reviewed documentation snapshot.
+progress_dashboard = root / 'work/visualizations/hypertrophyiq-progress.html'
+if progress_dashboard.is_file():
+    write(Path('docs/hypertrophyiq-progress.html'), progress_dashboard.read_bytes())
+
 # Recover complete Markdown specifications from the archive without executing it.
 with ZipFile(root / 'HypertrophyIQ-Documentation-v2.zip') as archive:
     for entry in archive.infolist():

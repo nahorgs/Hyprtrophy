@@ -26,8 +26,8 @@
   },
   {
     "file": ".github/workflows/validate.yml",
-    "sha256": "b66a1846b3398c0a8ed7710650bfe2d993f94d4917f08284e15641c8a69b6bc2",
-    "bytes": 2465
+    "sha256": "be86a2554dbcf490fb1215a7bdbeaa879ec903a7304f44022a8242bca9ad5273",
+    "bytes": 2708
   },
   {
     "file": "docs/ACCOUNT-DELETION-2026-11-15.md",
@@ -41,8 +41,8 @@
   },
   {
     "file": "docs/APP-STORE-DEPLOYMENT-TODO.md",
-    "sha256": "b6a77c2ce68451c642812f7b4a960ab9898adfa1033162ee6bf6c38885ec6ad9",
-    "bytes": 32407
+    "sha256": "84af102171c093e1978544e67bedde72bb563f977a011816a0cf9353f0872124",
+    "bytes": 32363
   },
   {
     "file": "docs/audits/2026-11-13/APPLICATION-AUDIT.md",
@@ -281,8 +281,8 @@
   },
   {
     "file": "docs/PIPELINE-STATUS.md",
-    "sha256": "e7224882e5f57aa8b71edb92061fb9dadf98ae26c2ae7303a4187547a7af519b",
-    "bytes": 49331
+    "sha256": "a4b5d4cb4c9600014c78ab422be82cb7e47be3969ba9b231f45fb5c5fb6017e6",
+    "bytes": 49278
   },
   {
     "file": "docs/plans/ios.md",
@@ -376,8 +376,8 @@
   },
   {
     "file": "docs/SECRET-SCANNING-2026-11-15.md",
-    "sha256": "8da000a8dde330d94501d71824714d28056b114bf3f5419b9518a734f5d89af8",
-    "bytes": 1759
+    "sha256": "2aa0ad43128cf1507a3cfadeaf6676796cb8cfdba57b77903b85c96ff08db034",
+    "bytes": 2091
   },
   {
     "file": "docs/SECURITY-ACCESSIBILITY.md",
@@ -436,8 +436,8 @@
   },
   {
     "file": "scripts/prepare-github-upload.py",
-    "sha256": "83464d7562e971da08b2fe3e617ea042a29daa7e92316f0fdb6ba9d1ec0f4d98",
-    "bytes": 8887
+    "sha256": "5812066cbf318808d59326ca1d4d963d8261e48d45da44d1c2c408b80198d127",
+    "bytes": 9156
   },
   {
     "file": "scripts/start-app.ps1",
@@ -1168,6 +1168,11 @@
     "file": "UI references/README.md",
     "sha256": "0f60245b76a1edbd6d14cac54da38a548b53e05ca87ced4c0108bbae1f2371c0",
     "bytes": 2236
+  },
+  {
+    "file": "docs/hypertrophyiq-progress.html",
+    "sha256": "59cf21dd347be83535a46f15db8cc9d651b3478c7aab173d43fffa9657272072",
+    "bytes": 21981
   },
   {
     "file": ".gitignore",

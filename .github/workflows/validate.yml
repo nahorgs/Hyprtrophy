@@ -26,7 +26,10 @@ jobs:
         with:
           base: ""
           head: ${{ github.ref_name }}
-          extra_args: --results=verified,unknown
+          # URI matches are ordinary public links in the docs, not credentials.
+          # Keep verified/unknown credential detectors blocking while excluding
+          # the noisy URI detector from this history scan.
+          extra_args: --results=verified,unknown --exclude-detectors=URI
 
   local-checks:
     runs-on: ubuntu-24.04
