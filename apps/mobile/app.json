@@ -11,6 +11,11 @@
       "expo-sqlite",
       "expo-sharing",
       "expo-apple-authentication",
+      "@bacons/apple-targets",
+      ["react-native-health", {
+        "healthSharePermission": "Allow HypertrophyIQ to import activity, heart rate, HRV, sleep, standing, stairs and blood oxygen readings into your local account history.",
+        "healthUpdatePermission": "The iPhone app only reads Apple Health. Workouts recorded in the HypertrophyIQ Watch app are saved to Apple Health."
+      }],
       ["expo-secure-store", { "configureAndroidBackup": true }]
     ]
   }

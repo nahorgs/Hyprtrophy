@@ -1,12 +1,12 @@
 import 'react-native-url-polyfill/auto';
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '../src/icon';
 import { useJournalDay } from '../src/journal';
 import type { AppearancePreference } from '../src/appearance-model';
 import { useTheme } from '../src/theme';
 import { Button, Card, Copy, Heading, Page, Title, useLocalData, usePalette } from '../src/ui';
-import { deleteAllWorkouts, exportWorkouts, readWeightUnit, saveWeightUnit } from '../src/workouts';
+import { deleteAllWorkouts, deleteHealthImports, exportWorkouts, readHealthImportStatus, readWeightUnit, saveWeightUnit } from '../src/workouts';
 import { shareWorkoutExport } from '../src/workout-sharing';
 import type { WeightUnit } from '../src/workout-model';
 import { useRouter } from 'expo-router';
@@ -70,6 +70,9 @@ export default function Settings() {
   const router = useRouter();
   const { state: account } = useAccount();
   const { day } = useJournalDay();
+  const healthOwnerId = account.phase === 'signed-in' || account.phase === 'offline' ? account.user?.id : undefined;
+  const { data: healthStatus, failed: healthStatusFailed, refresh: refreshHealthStatus } = useLocalData(
+    useCallback(() => healthOwnerId ? readHealthImportStatus(healthOwnerId) : { days: 0 }, [healthOwnerId]));
   const { preference, scheme, error, setPreference } = useTheme();
   const colors = usePalette();
   const [saved, setSaved] = useState(false);
@@ -84,6 +87,8 @@ export default function Settings() {
   const [deviceStatus, setDeviceStatus] = useState('');
   const [deviceError, setDeviceError] = useState('');
   const [publicPageError, setPublicPageError] = useState('');
+  const [confirmHealthRemoval, setConfirmHealthRemoval] = useState(false);
+  const [healthMessage, setHealthMessage] = useState('');
   const [exporting, setExporting] = useState(false);
   const exportPending = useRef(false);
   function changeUnit(next: WeightUnit) {
@@ -183,7 +188,27 @@ export default function Settings() {
     </Card>
     <Card>
       <Heading>Privacy and connections</Heading>
-      <Copy>Account access is managed separately from your local profile. Health and nutrition services are not connected; daily readings appear only when you enter them. Workout exports contain personal training records; choose where you save or share them.</Copy>
+      <Copy>Account access is managed separately from your local profile. Apple Health imports are read-only and saved on this device for your account. Manual activity values take priority. Workout exports do not include Apple Health readings.</Copy>
+      {Platform.OS === 'ios' ? <>
+        <Copy>{healthStatusFailed ? 'Couldn’t read this device’s Apple Health import history.' :
+          healthStatus?.days ? `${healthStatus.days} dates saved locally. Last checked ${new Date(healthStatus.lastCheckedAt!).toLocaleString()}.` :
+            'No Apple Health dates saved on this device for this account.'}</Copy>
+        {healthStatusFailed ? <Button label="Retry connection status" onPress={refreshHealthStatus} /> : null}
+        <Button label="Connect or import Apple Health" disabled={!healthOwnerId}
+          onPress={() => router.navigate({ pathname: '/activity', params: { day } })} />
+        <Copy>Workouts recorded in the HypertrophyIQ Apple Watch app are saved to Apple Health. Once they appear on your iPhone, import that date here to add their duration and available heart rate and energy readings. Log sets and reps on iPhone.</Copy>
+        <Button label="Manage Apple Health permissions" quiet onPress={() => { void Linking.openSettings().catch(() => setPublicPageError('Couldn’t open Settings. In iPhone Settings, open Health > Data Access & Devices > HypertrophyIQ.')); }} />
+        <Copy>In iPhone Settings, open Health &gt; Data Access &amp; Devices &gt; HypertrophyIQ to change read access. An empty result can also mean access was denied. Reimport a date after changing access.</Copy>
+        {healthStatus?.days && healthOwnerId ? confirmHealthRemoval ? <>
+          <Copy alert>Remove all locally saved Apple Health imports for this account? Manual entries and workouts remain. This does not change iPhone Health permissions.</Copy>
+          <Button label="Keep Apple Health imports" onPress={() => setConfirmHealthRemoval(false)} />
+          <Button label="Remove Apple Health imports" onPress={() => {
+            try { deleteHealthImports(healthOwnerId); setHealthMessage('Apple Health imports removed from this device for this account.'); refreshHealthStatus(); setConfirmHealthRemoval(false); }
+            catch { setHealthMessage('Couldn’t remove Apple Health imports. Saved data remains; retry.'); }
+          }} />
+        </> : <Button label="Remove saved Apple Health imports" quiet onPress={() => { setConfirmHealthRemoval(true); setHealthMessage(''); }} /> : null}
+        {healthMessage ? <Copy status>{healthMessage}</Copy> : null}
+      </> : <Copy>Apple Health import requires an installed iPhone build.</Copy>}
       {privacyUrl ? <Button label="Privacy policy" onPress={() => { void openPublicPage(privacyUrl); }} /> : null}
       {supportUrl ? <Button label="Support" onPress={() => { void openPublicPage(supportUrl); }} /> : null}
       {publicPageError ? <Copy alert>{publicPageError}</Copy> : null}

@@ -1,5 +1,10 @@
 # iPhone and RAG MVP execution record
 
+## November 21 hosted health integrations candidate
+
+The `feature/health-integrations` review branch adds an explicit local Apple Health import, validated account/day storage, Home/Activity metrics and trends, a watchOS strength-workout target, and a provider expansion plan. The actual hosted branch passed 30/30 non-bundle Windows checks, iOS Hermes export and a live lockfile audit with zero high/critical and eight moderate advisories. Windows could not generate or compile the watchOS target; no signed iPhone/Watch, rendered accessibility, small-screen, theme or reduced-motion result is claimed. M0/M1/M3 and release approval remain open. See [Apple Watch acceptance](APPLE-WATCH-SLICE.md) and [future device integration plan](DEVICE-INTEGRATIONS-PLAN.md).
+
+
 November 16 hosted secret-scanning checkpoint: the first run on `82effd0` passed `local-checks` and `account-policy`; `secret-history` found two unverified URI matches and no verified secrets. The workflow now excludes only that noisy URI detector while retaining the verified/unknown credential result filter. The corrected job and artifact scan still need to run, and independent security review remains open, so D04 and release approval remain incomplete. [Configuration and response record](SECRET-SCANNING-2026-11-15.md).
 
 November 17 hosted verification: [GitHub Actions run 44139829566](https://github.com/nahorgs/HypertrophyIQ/actions/runs/44139829566) for `a3a0b2e` passed `secret-history`, `account-policy`, locked install and platform exports. Its `local-checks` job failed only at the dependency gate: GitHub npm audit reported **33 high-severity vulnerabilities**, primarily through the current Expo/Metro/picomatch chain. No force-upgrade or audit suppression was applied; release approval remains false until a compatible remediation or documented owner decision is available. This is hosted CI evidence, not device, privacy, or release approval.

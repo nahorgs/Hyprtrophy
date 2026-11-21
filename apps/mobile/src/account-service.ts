@@ -91,7 +91,8 @@ export class AccountService {
         } else if (error instanceof AccountFailure && (error.kind === 'invalid' || error.kind === 'storage')) {
           this.publish({ phase: 'problem', error: true, message: 'Your sign-in couldn’t be verified or saved securely. Retry, or sign out on this device.' });
         } else {
-          this.publish({ phase: 'offline', error: true, message: 'Your account couldn’t be checked. Retry when connected. Local workout logging is still available.' });
+          this.publish({ phase: 'offline', user: { id: saved.userId }, error: true,
+            message: 'Your account couldn’t be checked. Retry when connected. Local workout logging is still available.' });
         }
       }
     }).finally(() => { this.checking = undefined; });

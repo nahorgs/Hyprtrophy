@@ -1,5 +1,10 @@
 # Development resumption checkpoint
 
+## November 21 health integrations hosted review
+
+The isolated `feature/health-integrations` branch is based on hosted `milestone/account-policy-2026-11-14` at `9dbd9ca`. It carries the Apple Health import and watchOS workout source, with the unrelated local-only workout JSON import excluded. The branch passed 30/30 Windows local checks and an iOS Hermes export; a live lockfile audit found zero high/critical and eight moderate advisories. These checks do not compile Swift or prove HealthKit on a device. The exact hosted PR revision, paired-device acceptance, native accessibility and user approval are still required before merge; `release_approved` remains false. The canonical app and user records are unchanged.
+
+
 Updated November 13, 2026. The user requests automatic resumption after token limits reset. This session exposes no token-reset trigger or scheduler for restarting local development, so no automatic resumption was scheduled. Do not claim otherwise. If an appropriate scheduler becomes available, verify its reset timing and capabilities before creating a resumption task; do not guess the reset time or substitute a calendar reminder for an executing development job.
 
 When nearing a context or usage limit, preserve the current changes and update this checkpoint with completed work, exact verification evidence, outstanding steps and active process details. Do not reset, stash, overwrite user changes or clear app records to prepare a handoff. Context compaction does not cancel the task; continue from the checkpoint when execution remains available.

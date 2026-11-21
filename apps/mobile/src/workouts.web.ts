@@ -6,6 +6,7 @@ import { routineRevision } from './routine-edit-model';
 import { MAX_PROGRESS_SETS, progressRange, summarizeExerciseProgress, type ProgressDays, type ProgressSet } from './exercise-progress-model';
 import { assertBrowserWriteAccess } from './browser-write-access';
 import { historyWeeks, validateHistoryPage, type HistoryPage, type TrainingStats } from './history-model';
+import type { HealthSnapshot } from './health-import-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const storageKey = 'hypertrophyiq.preview.workouts.v1';
@@ -270,6 +271,12 @@ export function readActivity(day: string): ManualActivity | undefined {
   const stored = window.localStorage.getItem(activityKey(day));
   return stored === null ? undefined : validateActivity(JSON.parse(stored));
 }
+
+export function readHealthActivity(_ownerId: string, _day: string): HealthSnapshot | undefined { return undefined; }
+export function readRecentHealthActivity(_ownerId: string, _day: string, _days = 90): HealthSnapshot[] { return []; }
+export function readHealthImportStatus(_ownerId: string): { days: number; lastCheckedAt?: string } { return { days: 0 }; }
+export function deleteHealthImports(_ownerId: string): never { throw new Error('Apple Health is available in an iOS build only'); }
+export function saveHealthActivity(_input: HealthSnapshot): never { throw new Error('Apple Health is available in an iOS build only'); }
 
 export function saveActivity(day: string, readings: ManualActivity) {
   assertBrowserWriteAccess();
