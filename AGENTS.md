@@ -24,3 +24,9 @@ The primary visual reference source is `<local-user-home>/OneDrive/Desktop/Muscl
 Validate affected flows, persistence, error states, accessibility, small screens, both themes, and reduced motion. Report actual platforms tested. Web and bundle checks do not prove native device behavior. Never claim simulator verification on this Windows host without an actual accessible simulator. Keep health imports, AI generation, and sample data honestly labeled.
 
 Use best judgment and continue independently unless genuinely blocked. Do not reopen settled aesthetic questions. Changes to accounts, billing or release signing still require the user's involvement where necessary.
+
+## Development agent workflow
+
+For application development, milestone execution and resumption, read `docs/DEVELOPMENT-AGENT.md` and the latest `docs/DEVELOPMENT-HISTORY.md` entries alongside the continuity checkpoint. Use the optional local `$hypertrophyiq-dev` skill when available; the workflow document remains authoritative in reviewed source snapshots that exclude local skills.
+
+Investigate and validate independently in isolated review copies. Prepare an exact PR review with acceptance criteria, evidence and recovery before permanent changes; obtain the human approval required by the user before promotion. Keep working history and milestone evidence current. Do not claim a running background agent or automatic resumption from instructions alone.
