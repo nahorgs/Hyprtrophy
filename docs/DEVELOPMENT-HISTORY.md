@@ -1,5 +1,13 @@
 # Development agent working history
 
+## 2026-11-21T06:16:22+00:00 — Health integrations draft PR candidate
+
+- User requested a PR on `feature/health-integrations`. The isolated branch starts at hosted `milestone/account-policy-2026-11-14` commit `9dbd9ca`; the canonical development app and user data remain untouched. The local Apple Health review packet was hash-checked before staging. The hosted branch adapts it to the actual base and leaves out the separate, unhosted workout JSON import.
+- Source adds explicit Apple Health historical import, account/day SQLite snapshots, manual-first Home/Activity values, Health metric trends, Settings connection/removal, and a watchOS strength-workout target that saves to Apple Health. A provider integration plan covers future Wear OS, WHOOP, Oura and Fitbit work. No cloud health upload or direct Watch set synchronization is enabled.
+- Windows/Node 24.22.1/Python 3.12: the hosted branch passed 30/30 local non-bundle checks, including synthetic empty, populated, invalid, retry, persistence and owner-isolation cases. iOS Hermes export passed; a live lockfile audit found zero high/critical and eight moderate advisories. `git diff --check` passed after source line endings were normalized. The local hosted validation report is outside this proposed PR; release approval remains false.
+- Xcode generation, Swift compilation, signed paired-device save/import, VoiceOver/Dynamic Type, themes, small-screen and Reduce Motion behavior remain unverified. M0, M1 and M3 device/release gates stay open. This is a draft source review and must not be merged until the user approves its exact hosted revision.
+
+
 Append substantive entries. Older detailed evidence remains in `DEVELOPMENT-CONTINUITY.md`, `PIPELINE-STATUS.md` and their linked feature records; this log does not replace or retroactively certify it. Do not store secrets or personal health data here.
 
 ## 2026-11-20 — Proposed development workflow

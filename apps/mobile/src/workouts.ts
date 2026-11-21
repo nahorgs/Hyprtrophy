@@ -6,6 +6,7 @@ import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type 
 import { routineRevision } from './routine-edit-model';
 import { MAX_PROGRESS_SETS, progressRange, summarizeExerciseProgress, type ProgressDays, type ProgressSet } from './exercise-progress-model';
 import { historyWeeks, validateHistoryPage, type HistoryPage, type TrainingStats } from './history-model';
+import { validateHealthSnapshot, type HealthSnapshot } from './health-import-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const schema = `
@@ -49,7 +50,7 @@ function database() {
           CREATE TABLE daily_goals (id INTEGER PRIMARY KEY CHECK (id = 1), targets TEXT NOT NULL);
           PRAGMA user_version = 2;
         `);
-      } else if (version !== 2 && version !== 3 && version !== 4 && version !== 5) throw new Error('Unsupported workout database version');
+      } else if (version !== 2 && version !== 3 && version !== 4 && version !== 5 && version !== 6) throw new Error('Unsupported workout database version');
       if (version === 0 || version === 1 || version === 2) {
         db.execSync(`
           ALTER TABLE set_logs ADD COLUMN set_id TEXT;
@@ -62,17 +63,27 @@ function database() {
           PRAGMA user_version = 3;
         `);
       }
-      if (version !== 4 && version !== 5) {
+      if (version !== 4 && version !== 5 && version !== 6) {
         db.execSync(`
           ALTER TABLE workout_sessions ADD COLUMN template_snapshot TEXT;
           CREATE TABLE workout_routines (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL);
           PRAGMA user_version = 4;
         `);
       }
-      if (version !== 5) {
+      if (version !== 5 && version !== 6) {
         db.execSync(`
           CREATE TABLE daily_activity (day TEXT PRIMARY KEY NOT NULL, readings TEXT NOT NULL);
           PRAGMA user_version = 5;
+        `);
+      }
+      if (version !== 6) {
+        db.execSync(`
+          CREATE TABLE apple_health_activity (
+            owner_id TEXT NOT NULL, day TEXT NOT NULL, readings TEXT NOT NULL, watch TEXT NOT NULL,
+            details TEXT NOT NULL DEFAULT '{}',
+            imported_at TEXT NOT NULL, PRIMARY KEY (owner_id, day)
+          );
+          PRAGMA user_version = 6;
         `);
       }
     });
@@ -313,6 +324,44 @@ export function readActivity(day: string): ManualActivity | undefined {
   return row ? validateActivity(JSON.parse(row.readings)) : undefined;
 }
 
+export function readHealthActivity(ownerId: string, day: string): HealthSnapshot | undefined {
+  if (!isPastOrToday(day) || !/^[a-f0-9-]{36}$/i.test(ownerId)) throw new Error('Invalid Apple Health owner or date');
+  const row = database().getFirstSync<{ readings: string; watch: string; details: string; imported_at: string }>(
+    'SELECT readings, watch, details, imported_at FROM apple_health_activity WHERE owner_id = ? AND day = ?', ownerId, day);
+  return row ? validateHealthSnapshot({ ownerId, day, readings: JSON.parse(row.readings),
+    watch: JSON.parse(row.watch), details: JSON.parse(row.details), importedAt: row.imported_at }) : undefined;
+}
+
+export function readRecentHealthActivity(ownerId: string, day: string, days = 90): HealthSnapshot[] {
+  if (!isPastOrToday(day) || !/^[a-f0-9-]{36}$/i.test(ownerId) || !Number.isSafeInteger(days) || days < 1 || days > 90)
+    throw new Error('Invalid Apple Health owner, date or range');
+  const rows = database().getAllSync<{ day: string; readings: string; watch: string; details: string; imported_at: string }>(
+    "SELECT day, readings, watch, details, imported_at FROM apple_health_activity WHERE owner_id = ? AND day <= ? AND day > date(?, '-' || ? || ' days') ORDER BY day DESC", ownerId, day, day, days);
+  return rows.map(row => validateHealthSnapshot({ ownerId, day: row.day, readings: JSON.parse(row.readings),
+    watch: JSON.parse(row.watch), details: JSON.parse(row.details), importedAt: row.imported_at }));
+}
+
+export function readHealthImportStatus(ownerId: string): { days: number; lastCheckedAt?: string } {
+  if (!/^[a-f0-9-]{36}$/i.test(ownerId)) throw new Error('Invalid Apple Health owner');
+  const row = database().getFirstSync<{ days: number; last_checked: string | null }>(
+    'SELECT count(*) AS days, max(imported_at) AS last_checked FROM apple_health_activity WHERE owner_id = ?', ownerId);
+  return { days: row?.days ?? 0, lastCheckedAt: row?.last_checked ?? undefined };
+}
+
+export function deleteHealthImports(ownerId: string): void {
+  if (!/^[a-f0-9-]{36}$/i.test(ownerId)) throw new Error('Invalid Apple Health owner');
+  database().runSync('DELETE FROM apple_health_activity WHERE owner_id = ?', ownerId);
+}
+
+export function saveHealthActivity(input: HealthSnapshot) {
+  const snapshot = validateHealthSnapshot(input);
+  database().runSync(`INSERT INTO apple_health_activity (owner_id, day, readings, watch, details, imported_at) VALUES (?, ?, ?, ?, ?, ?)
+    ON CONFLICT(owner_id, day) DO UPDATE SET readings = excluded.readings, watch = excluded.watch,
+      details = excluded.details, imported_at = excluded.imported_at`,
+    snapshot.ownerId, snapshot.day, JSON.stringify(snapshot.readings), JSON.stringify(snapshot.watch),
+    JSON.stringify(snapshot.details), snapshot.importedAt);
+}
+
 export function saveActivity(day: string, readings: ManualActivity) {
   if (!isPastOrToday(day)) throw new Error('Invalid activity date');
   database().runSync(
@@ -400,7 +449,7 @@ export function eraseAllTrainingData() {
   const db = database();
   db.withTransactionSync(() => {
     // The session foreign keys cascade to exercises and sets.
-    for (const table of ['workout_sessions', 'workout_routines', 'daily_activity',
+    for (const table of ['workout_sessions', 'workout_routines', 'daily_activity', 'apple_health_activity',
       'daily_macros', 'daily_goals', 'workout_preferences'] as const) {
       db.runSync(`DELETE FROM ${table}`);
     }

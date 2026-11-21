@@ -74,6 +74,37 @@ if (require.main === module) for (const platform of ['web', 'native-sqlite']) {
   assert.equal(w.readMacros('2026-10-15').proteinGrams, 120);
   assert.equal(w.readMacros('2026-10-16'), undefined);
   assert.equal(w.readActivity('2026-10-15'), undefined);
+  assert.equal(w.readHealthActivity('11111111-1111-1111-1111-111111111111', '2026-10-15'), undefined);
+  if (platform === 'web') assert.throws(() => w.saveHealthActivity({ ownerId: '11111111-1111-1111-1111-111111111111', day: '2026-10-15', readings: { steps: 100 }, importedAt: '2026-10-15T12:00:00Z' }));
+  else {
+    const health = { ownerId: '11111111-1111-1111-1111-111111111111', day: '2026-10-15', readings: { steps: 100, activeCalories: 30 },
+      watch: { heartRateBpm: 107, oxygenPercent: 98 },
+      details: { heartRateBpm: { observedAt: '2026-10-15T11:00:00Z', sourceName: 'Apple Watch' } },
+      importedAt: '2026-10-15T12:00:00Z' };
+    w.saveHealthActivity(health);
+    assert.equal(w.readHealthActivity(health.ownerId, health.day).readings.steps, 100);
+    assert.equal(w.readHealthActivity(health.ownerId, health.day).watch.oxygenPercent, 98);
+    assert.equal(w.readHealthActivity(health.ownerId, health.day).details.heartRateBpm.sourceName, 'Apple Watch');
+    assert.equal(w.readRecentHealthActivity(health.ownerId, health.day)[0].watch.heartRateBpm, 107);
+    assert.equal(w.readHealthImportStatus(health.ownerId).days, 1);
+    assert.equal(w.readHealthImportStatus(health.ownerId).lastCheckedAt, health.importedAt);
+    assert.throws(() => w.readRecentHealthActivity(health.ownerId, health.day, 91));
+    assert.equal(w.readRecentHealthActivity('22222222-2222-2222-2222-222222222222', health.day).length, 0);
+    assert.equal(w.readHealthActivity('22222222-2222-2222-2222-222222222222', health.day), undefined, 'Health data is owner scoped');
+    for (const bad of [{ ...health, readings: { steps: -1 } }, { ...health, readings: {}, watch: {} },
+      { ...health, watch: { oxygenPercent: 150 } }, { ...health, ownerId: 'bad' }]) {
+      assert.throws(() => w.saveHealthActivity(bad));
+      assert.equal(w.readHealthActivity(health.ownerId, health.day).readings.steps, 100, 'Invalid import preserves prior snapshot');
+    }
+    w.saveHealthActivity({ ...health, readings: { steps: 200 } });
+    assert.equal(w.readHealthActivity(health.ownerId, health.day).readings.steps, 200, 'Retry replaces only this account and day');
+    const otherOwner = '22222222-2222-2222-2222-222222222222';
+    w.saveHealthActivity({ ...health, ownerId: otherOwner });
+    w.deleteHealthImports(health.ownerId);
+    assert.equal(w.readHealthActivity(health.ownerId, health.day), undefined, 'Remove imports clears only this owner');
+    assert.equal(w.readHealthActivity(otherOwner, health.day).readings.steps, 100, 'Other account keeps its import');
+    w.saveHealthActivity(health);
+  }
   w.saveActivity('2026-10-15', { steps: 0, distanceMeters: 1609.344, activeCalories: 270, workoutMinutes: 40 });
   assert.equal(w.readActivity('2026-10-15').distanceMeters, 1609.344);
   assert.equal(w.readActivity('2026-10-16'), undefined, 'Activity is scoped to its day');

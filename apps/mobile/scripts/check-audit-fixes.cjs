@@ -34,6 +34,8 @@ let result = { data: undefined, failed: true };
 const journal = load('src/journal.tsx', {
   react: { useCallback: f => f }, 'expo-router': {}, 'react-native': { StyleSheet: { create: x => x } }, './calendar': {},
   './ui': { useLocalData: () => result }, './workout-model': {}, './workouts': { localDay: () => '2026-11-13' },
+  './account-provider': { useAccount: () => ({ state: { phase: 'signed-out' } }) },
+  './health-import-model': { combineActivity: (manual, imported) => manual ? { ...imported, ...manual, source: imported ? 'Manual entry + Apple Health' : 'Manual entry' } : imported ? { ...imported, source: 'Apple Health' } : undefined },
 });
 for (const data of [undefined, { day: '2026-11-13', macros: { proteinGrams: 55 }, goals: { steps: 8000 } }]) {
   result = { data, failed: true };
@@ -59,7 +61,7 @@ assert.equal(daily.goals.steps, 8000);
 // The release-facing Settings surface hides a disabled account entry, and
 // describes workout-only export/deletion without implying a full data backup.
 let accountPhase = 'unavailable'; let settingSlots = []; let settingCursor = 0; let deletedWorkouts = 0; let erasedDevice = 0;
-const settingsReact = { useRef: initial => ({ current: initial }), useState(initial) {
+const settingsReact = { useRef: initial => ({ current: initial }), useCallback: callback => callback, useState(initial) {
   const slot = settingCursor++;
   if (!(slot in settingSlots)) settingSlots[slot] = typeof initial === 'function' ? initial() : initial;
   return [settingSlots[slot], value => { settingSlots[slot] = typeof value === 'function' ? value(settingSlots[slot]) : value; }];

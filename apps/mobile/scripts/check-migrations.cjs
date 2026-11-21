@@ -49,7 +49,7 @@ try {
   assert.equal(adapter.api.readWorkout('draft').exercises[0].sets.length, 2);
   adapter.close();
   const upgraded = new DatabaseSync(file);
-  assert.equal(upgraded.prepare('PRAGMA user_version').get().user_version, 5);
+  assert.equal(upgraded.prepare('PRAGMA user_version').get().user_version, 6);
   upgraded.close();
 
   // Frozen v2 shape is obtained from the independent v1 fixture plus the prior v2 migration.
@@ -166,6 +166,23 @@ try {
   assert.equal(v5reopened.api.readActivity('2026-10-10').steps, 5500);
   assert.equal(v5reopened.api.readWorkout('done').exercises[0].sets[0].reps, 10);
   v5reopened.close();
+
+  // Frozen v5 fixture: a conflicting Health table must roll back without touching activity or sessions.
+  const v5fixture = new DatabaseSync(v4file);
+  v5fixture.exec('DROP TABLE apple_health_activity; PRAGMA user_version=5; CREATE TABLE apple_health_activity(existing TEXT);');
+  const v5before = JSON.stringify(v5fixture.prepare('SELECT * FROM sqlite_master ORDER BY name').all());
+  v5fixture.close();
+  assert.throws(() => loadAdapter('native-sqlite', v4file).api.activeWorkout());
+  const v5retained = new DatabaseSync(v4file);
+  assert.equal(v5retained.prepare('PRAGMA user_version').get().user_version, 5);
+  assert.equal(JSON.stringify(v5retained.prepare('SELECT * FROM sqlite_master ORDER BY name').all()), v5before);
+  assert.equal(v5retained.prepare('SELECT readings FROM daily_activity').get().readings, '{"steps":5500}');
+  v5retained.exec('DROP TABLE apple_health_activity');
+  v5retained.close();
+  const v6adapter = loadAdapter('native-sqlite', v4file);
+  assert.equal(v6adapter.api.readActivity('2026-10-10').steps, 5500);
+  assert.equal(v6adapter.api.readWorkout('done').exercises[0].sets[0].reps, 10);
+  v6adapter.close();
 
   const brokenFile = join(folder, 'rollback.db');
   const broken = new DatabaseSync(brokenFile);

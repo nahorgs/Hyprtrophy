@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>NSHealthShareUsageDescription</key>
+  <string>Show your heart rate and energy during a strength workout.</string>
+  <key>NSHealthUpdateUsageDescription</key>
+  <string>Save workouts you record on Apple Watch to Apple Health.</string>
+  <key>WKBackgroundModes</key>
+  <array><string>workout-processing</string></array>
+</dict></plist>

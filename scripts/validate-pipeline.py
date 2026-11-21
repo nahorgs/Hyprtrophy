@@ -21,6 +21,8 @@ checks = [
     ('TypeScript', [args.node, 'node_modules/typescript/bin/tsc', '--noEmit'], mobile),
     ('Workout adapters', [args.node, 'scripts/check-data.cjs'], mobile),
     ('Device data erase and rollback', [args.node, 'scripts/check-device-data.cjs'], mobile),
+    ('Apple Health import boundaries', [args.node, 'scripts/check-apple-health.cjs'], mobile),
+    ('Apple Watch target configuration', [args.node, 'scripts/check-watch-target.cjs'], mobile),
     ('Workout editor navigation and failure recovery', [args.node, 'scripts/check-workout-editor.cjs'], mobile),
     ('Routine snapshots and atomic start', [args.node, 'scripts/check-routines.cjs'], mobile),
     ('Routine editing, conflicts and snapshot preservation', [args.node, 'scripts/check-routine-editing.cjs'], mobile),
