@@ -40,3 +40,7 @@ When nearing a context or usage limit, preserve the current changes and update t
 - Keep native signing/content/account-provider gates open. No publishing, release or live account-database persistence was established by these local checks. No development work is currently running in the background on the agent's behalf; preview servers are separate.
 
 On resumption, read the newest user request first, inspect current files/reports, preserve any intervening changes, and continue the outstanding work. A user message such as “continue” can resume from this record when a new run is available.
+
+## November 20 development agent review
+
+A reusable development workflow, optional project skill and working-history log are staged in `work/reviews/development-agent-2026-11-20`; they are pending human review and have not been applied to the canonical app. The local PR review packet records the exact diff, hashes and validation. After approval and promotion, use [the workflow](DEVELOPMENT-AGENT.md) and [working history](DEVELOPMENT-HISTORY.md) for future milestone work. Preserve the earlier checkpoints and verify current source/report timestamps before resuming. No hosted PR, background worker, automatic resumption or milestone exit is established by this documentation.

@@ -1,0 +1,28 @@
+# Development agent working history
+
+Append substantive entries. Older detailed evidence remains in `DEVELOPMENT-CONTINUITY.md`, `PIPELINE-STATUS.md` and their linked feature records; this log does not replace or retroactively certify it. Do not store secrets or personal health data here.
+
+## 2026-11-20 — Proposed development workflow
+
+- Scope: create a reusable agent workflow for the complete application plan, efficient decisions, review before/after implementation, human review before permanent changes, and durable handoffs. This is a proposed documentation/configuration increment, not application implementation or release completion.
+- Baseline: the development root has no Git repository. The separate `github-upload/HypertrophyIQ-ready` checkout reports clean `main...origin/main` and origin `https://github.com/nahorgs/HypertrophyIQ.git`; no network freshness is inferred. The portable GitHub CLI reports no authenticated hosts, so no hosted PR was created. Exact baseline/candidate hashes and review evidence belong to the sibling local review packet.
+- Inspected: project instructions/product/design direction; security/accessibility contract; iOS/RAG milestone exit tests; continuity and pipeline records; upload allowlist; actual native/browser workout adapters, validation scripts and account-service boundary; installed ponytail and skill-creator guidance.
+- Decision: keep workflow in exported `docs/DEVELOPMENT-AGENT.md`, route to it from root instructions, and provide a thin optional project skill. Reuse the existing pipeline and handoff docs rather than introducing an orchestration framework, custom daemon, scheduler, dependency or application rewrite.
+- Current evidence: `docs/local-validation.json` is dated `2026-11-17T19:47:47.935252+00:00` and reports `local_checks_passed: false`, `release_approved: false`. Its audit/export failures do not negate earlier scoped results, but prevent a current all-green claim. The shell reports Node `v20.20.2`, outside `apps/mobile/package.json`'s supported range; Windows `python` resolves to an unusable app alias. Discover verified runtime paths before application checks.
+- Validation for this proposed increment: see the review packet's validation evidence, skill validation, patch applicability and workflow scenario results. No new application, browser, simulator, signed-device, hosted-CI or live advisory result is claimed by this entry.
+- Data/security/accessibility impact: no runtime change, storage write, schema change, remote enablement or permission change. Future work must retain the existing boundary validation and actual security/accessibility acceptance evidence.
+- Approval: pending human review of the exact candidate. No live instructions/configuration or application changes have been applied. This entry is staged with the proposal.
+- External owners/gates: user for review, GitHub authentication if a hosted PR is wanted, and account/signing setup; actual device and qualified content/security reviewers for the applicable exit evidence. M0-M3 remain open. M4 and R3 remain optional.
+- Next action: review the local PR packet. After explicit approval, verify unchanged baselines, apply only its approved files, and record the outcome. Then investigate the current failing dependency/runtime gate in isolation before proposing a remediation; do not reuse the old advisory count as current evidence.
+
+## Entry format for later work
+
+Record UTC time; task/milestone and acceptance criteria; baseline/candidate identity; rationale/files; exact commands, results and artifact paths; manual platform evidence; data/security/accessibility impact and recovery; review/approval state; unresolved risks with owners; and the next concrete action. If a process remains live, include its verified handle, port and working directory. If no process is running, say so rather than inventing a resumable handle.
+
+## 2026-11-21T00:55:47.633366+00:00 — Hosted PR preparation
+
+- User decision: require a hosted GitHub PR before activation; the original local proposal was not approved for promotion. GitHub browser authorization completed as `nahorgs`; repository metadata confirms private `nahorgs/HypertrophyIQ` and ADMIN access. No credentials are included in this record.
+- Remote refs fetched: `main` at `52a066249a39d136c679eea4d5bc75afcc9253ee`; development base `milestone/account-policy-2026-11-14` at `56658a614399af7cf82582bafd3fb573cdd11427`. The latter contains three required runbooks absent from main, so the workflow review is based there and does not bundle earlier app changes into its diff.
+- Candidate: isolated `agent/development-workflow-2026-11-20` branch. Existing hosted root guidance, path redaction and continuity entries are preserved; only workflow routing/checkpoint additions are appended. Three workflow/history/skill files are added. Workflow wording distinguishes the original live folder from Git review checkouts. This is a hosted adaptation of local patch `9abf47e9099c32eae054101bd017af6c3652b73f9d121b1cf3974691088afe32`, not an assertion of identical whole-file hashes.
+- Scope and approval: instruction/documentation changes only; no application, storage, account flag, build/signing setting, schema or user record changes. The PR is to be created as a draft and must remain unmerged pending human review. Agent activation remains pending. Exact hosted validation and PR identity are recorded in the PR/task handoff; do not infer CI or device success from this preparation entry.
+- Next action: validate the exact five-file Git diff, publish the isolated branch and draft PR, then await human review of that hosted revision.
