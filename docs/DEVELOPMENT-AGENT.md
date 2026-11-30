@@ -1,6 +1,6 @@
 # HypertrophyIQ development agent
 
-Status: proposed workflow; activate only after human approval of the review packet. This document defines a reusable development workflow, not a background process or a guarantee of release. It can guide work through the full application plan within the available tools and permissions. Account-holder actions, hardware evidence, independent scientific review and Apple approval remain external dependencies.
+Status: active in the local development folder after the user's November 20 request to enact agent development. The hosted draft PR remains unmerged and its current remote status could not be rechecked because GitHub was unreachable. This document defines a reusable development workflow, not a background process or a guarantee of release. It can guide work through the full application plan within the available tools and permissions. Account-holder actions, hardware evidence, independent scientific review and Apple approval remain external dependencies.
 
 ## Start and resume
 

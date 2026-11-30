@@ -3,6 +3,15 @@ const config = require('../app.config.js');
 const staticConfig = require('../app.json').expo;
 const eas = require('../eas.json');
 
+for (const name of ['preview', 'testflight']) {
+  const profile = eas.build[name];
+  assert.notEqual(profile.developmentClient, true, `${name} must run bundled without Metro`);
+  assert.notEqual(profile.ios?.simulator, true, `${name} must target a physical iPhone`);
+  for (const flag of ['EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN', 'EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN']) {
+    assert.equal(profile.env?.[flag], 'false', `${name} must keep unapproved account features disabled`);
+  }
+}
+
 assert.equal(eas.build.preview.environment, 'preview', 'Device preview uses preview environment only');
 assert.equal(eas.build.simulator.environment, 'development', 'Simulator uses development environment only');
 assert.equal(eas.build.testflight.distribution, 'store');

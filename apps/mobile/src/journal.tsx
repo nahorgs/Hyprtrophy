@@ -4,10 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import { CalendarControl } from './calendar';
 import { Title, useLocalData } from './ui';
 import { isPastOrToday } from './workout-model';
-import { useAccount } from './account-provider';
-import { combineActivity } from './health-import-model';
 import {
-  activeWorkout, completedWorkouts, localDay, readActivity, readHealthActivity, readRecentHealthActivity, readGoals, readMacros, startWorkout,
+  activeWorkout, completedWorkouts, localDay, readActivity, readGoals, readMacros, startWorkout,
 } from './workouts';
 
 export function useJournalDay() {
@@ -18,14 +16,11 @@ export function useJournalDay() {
   return { day, today, selectDay: (day: string) => router.setParams({ day }) };
 }
 
-export function useDailyJournal(day: string, includeTraining = false, includeHealthHistory = false) {
-  const { state: account } = useAccount();
-  const ownerId = account.phase === 'signed-in' || account.phase === 'offline' ? account.user?.id : undefined;
+export function useDailyJournal(day: string, includeTraining = false) {
   const read = useCallback(() => ({
     day, active: activeWorkout(), history: includeTraining ? completedWorkouts(day) : [],
-    macros: readMacros(day), activity: readActivity(day), health: ownerId ? readHealthActivity(ownerId, day) : undefined,
-    healthWeek: ownerId && includeHealthHistory ? readRecentHealthActivity(ownerId, day) : [], goals: readGoals(),
-  }), [day, includeTraining, includeHealthHistory, ownerId]);
+    macros: readMacros(day), activity: readActivity(day), goals: readGoals(),
+  }), [day, includeTraining]);
   const result = useLocalData(read);
   // A failed read is not an absent record. Never substitute examples or relabel
   // a retained snapshot as fresh data after storage failed.
@@ -34,11 +29,7 @@ export function useDailyJournal(day: string, includeTraining = false, includeHea
   const manualActivity = stored?.activity;
   return {
     ...result,
-    activity: combineActivity(manualActivity, stored?.health?.readings),
-    watch: stored?.health?.watch,
-    watchDetails: stored?.health?.details,
-    healthCheckedAt: stored?.health?.importedAt,
-    healthWeek: stored?.healthWeek ?? [],
+    activity: manualActivity ? { ...manualActivity, source: 'Manual entry' } : undefined,
     manualActivity,
     nutrition: manual ? { ...manual, source: 'Manual entry' } : undefined,
     goals: stored?.goals,
