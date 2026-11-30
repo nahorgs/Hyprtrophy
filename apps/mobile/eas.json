@@ -1,9 +1,9 @@
 {
   "cli": { "appVersionSource": "remote" },
   "build": {
-    "preview": { "distribution": "internal", "environment": "preview", "ios": { "simulator": false } },
+    "preview": { "distribution": "internal", "environment": "preview", "ios": { "simulator": false }, "env": { "EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN": "false", "EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN": "false" } },
     "simulator": { "distribution": "internal", "environment": "development", "ios": { "simulator": true } },
-    "testflight": { "distribution": "store", "autoIncrement": true, "environment": "preview" },
+    "testflight": { "distribution": "store", "autoIncrement": true, "environment": "preview", "env": { "EXPO_PUBLIC_ENABLE_APPLE_SIGN_IN": "false", "EXPO_PUBLIC_ENABLE_EMAIL_SIGN_IN": "false" } },
     "release": { "distribution": "store", "autoIncrement": true, "environment": "production", "env": { "APP_RELEASE_PROFILE": "release" } }
   }
 }

@@ -348,7 +348,7 @@ export function ActivityPanel({ activity, manualActivity, goals, onSaveGoals, on
           tone="blue" icon="clock" semanticColor={colors.training} surfaceColor={colors.trainingSoft} expanded={expanded === 'time'} onPress={() => toggle('time')} />
       </View>
       {expanded === 'time' && <Card>
-        <Heading>{activity?.sessions?.length ? 'Imported sessions' : 'Training time'}</Heading>
+        <Heading>{activity?.source === 'Manual entry' ? 'Training time' : 'Imported sessions'}</Heading>
         {activity?.sessions?.length ? <>
           {activity.sessions.map((session, index) => <View key={index} style={styles.axis}>
             <Copy>{session.name}</Copy><Copy>{session.minutes} min</Copy>

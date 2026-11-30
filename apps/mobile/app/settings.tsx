@@ -1,12 +1,12 @@
 import 'react-native-url-polyfill/auto';
-import { useCallback, useRef, useState } from 'react';
-import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Linking, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Icon, type IconName } from '../src/icon';
 import { useJournalDay } from '../src/journal';
 import type { AppearancePreference } from '../src/appearance-model';
 import { useTheme } from '../src/theme';
 import { Button, Card, Copy, Heading, Page, Title, useLocalData, usePalette } from '../src/ui';
-import { deleteAllWorkouts, deleteHealthImports, exportWorkouts, readHealthImportStatus, readWeightUnit, saveWeightUnit } from '../src/workouts';
+import { deleteAllWorkouts, exportWorkouts, importWorkouts, readWeightUnit, saveWeightUnit } from '../src/workouts';
 import { shareWorkoutExport } from '../src/workout-sharing';
 import type { WeightUnit } from '../src/workout-model';
 import { useRouter } from 'expo-router';
@@ -70,9 +70,6 @@ export default function Settings() {
   const router = useRouter();
   const { state: account } = useAccount();
   const { day } = useJournalDay();
-  const healthOwnerId = account.phase === 'signed-in' || account.phase === 'offline' ? account.user?.id : undefined;
-  const { data: healthStatus, failed: healthStatusFailed, refresh: refreshHealthStatus } = useLocalData(
-    useCallback(() => healthOwnerId ? readHealthImportStatus(healthOwnerId) : { days: 0 }, [healthOwnerId]));
   const { preference, scheme, error, setPreference } = useTheme();
   const colors = usePalette();
   const [saved, setSaved] = useState(false);
@@ -87,9 +84,10 @@ export default function Settings() {
   const [deviceStatus, setDeviceStatus] = useState('');
   const [deviceError, setDeviceError] = useState('');
   const [publicPageError, setPublicPageError] = useState('');
-  const [confirmHealthRemoval, setConfirmHealthRemoval] = useState(false);
-  const [healthMessage, setHealthMessage] = useState('');
   const [exporting, setExporting] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importText, setImportText] = useState('');
+  const [importingNow, setImportingNow] = useState(false);
   const exportPending = useRef(false);
   function changeUnit(next: WeightUnit) {
     try { saveWeightUnit(next); refreshUnit(); setDataError(''); setDataStatus('Weight unit saved. Existing weights are unchanged.'); }
@@ -110,6 +108,18 @@ export default function Settings() {
       setDataStatus(Platform.OS === 'web' ? 'Download requested. Check your browser’s downloads.' : 'Export sheet closed. Any copy you saved is separate from this app.');
     } catch { setDataError('Couldn’t export workouts or clean up the temporary file. Your workouts are unchanged. Try again.'); }
     finally { exportPending.current = false; setExporting(false); }
+  }
+  function importData() {
+    if (importingNow) return;
+    setImportingNow(true); setDataError(''); setDataStatus('');
+    try {
+      const result = importWorkouts(JSON.parse(importText));
+      setImportText(''); setImporting(false);
+      setDataStatus(`Imported ${result.sessions} workout${result.sessions === 1 ? '' : 's'} and ${result.routines} routine${result.routines === 1 ? '' : 's'}. Existing records were kept.`);
+    } catch (error) {
+      setDataError(error instanceof SyntaxError ? 'Paste the complete JSON export, then try again.' :
+        error instanceof Error ? error.message : 'Couldn’t import workouts. Your existing records are unchanged.');
+    } finally { setImportingNow(false); }
   }
   function eraseWorkouts() {
     try {
@@ -173,8 +183,22 @@ export default function Settings() {
     <Card>
       <Heading>Your workout data</Heading>
       <Copy>Workouts are saved on this device. Export includes your routines, active draft and completed sessions as versioned JSON. Manual activity, macros, goals and your profile are not included.</Copy>
-      <Copy>Export is a separate copy, not automatic backup. Reinstalling the app or losing this device may lose local history. Import is not available yet.</Copy>
-      <Button label={exporting ? 'Opening export…' : 'Export workouts'} disabled={exporting || confirmDelete} onPress={() => { void exportData(); }} />
+      <Copy>Export is a separate copy, not automatic backup. Reinstalling the app or losing this device may lose local history. Import merges a saved export and never overwrites a conflicting record.</Copy>
+      <View style={styles.unitActions}>
+        <Button label={exporting ? 'Opening export…' : 'Export workouts'} disabled={exporting || importing || confirmDelete} onPress={() => { void exportData(); }} />
+        <Button label={importing ? 'Close import' : 'Import workouts'} disabled={exporting || confirmDelete} onPress={() => { setImporting(value => !value); setDataStatus(''); setDataError(''); }} />
+      </View>
+      {importing ? <View style={[styles.importBox, { borderTopColor: colors.line }]}>
+        <Heading>Paste a workout export</Heading>
+        <Copy>Paste the complete JSON downloaded from HypertrophyIQ. Import is additive and safe to retry; a conflicting ID stops the whole import.</Copy>
+        <TextInput value={importText} onChangeText={setImportText} multiline textAlignVertical="top" autoCapitalize="none" autoCorrect={false}
+          accessibilityLabel="Workout export JSON" placeholder="Paste JSON here" placeholderTextColor={colors.muted}
+          style={[styles.importInput, { color: colors.text, backgroundColor: colors.background, borderColor: colors.line }]} />
+        <View style={styles.unitActions}>
+          <Button label="Cancel import" quiet onPress={() => { setImportText(''); setImporting(false); }} />
+          <Button label={importingNow ? 'Importing…' : 'Import JSON'} disabled={importingNow || !importText.trim()} onPress={importData} />
+        </View>
+      </View> : null}
       {confirmDelete ? <>
         <Heading>Delete all workouts?</Heading>
         <Copy>This permanently removes completed workouts and the active draft from this device. It cannot be undone here. Routines, macros, goals, preferences and files you exported are kept. Remove routines individually in Workouts → Routines.</Copy>
@@ -188,27 +212,7 @@ export default function Settings() {
     </Card>
     <Card>
       <Heading>Privacy and connections</Heading>
-      <Copy>Account access is managed separately from your local profile. Apple Health imports are read-only and saved on this device for your account. Manual activity values take priority. Workout exports do not include Apple Health readings.</Copy>
-      {Platform.OS === 'ios' ? <>
-        <Copy>{healthStatusFailed ? 'Couldn’t read this device’s Apple Health import history.' :
-          healthStatus?.days ? `${healthStatus.days} dates saved locally. Last checked ${new Date(healthStatus.lastCheckedAt!).toLocaleString()}.` :
-            'No Apple Health dates saved on this device for this account.'}</Copy>
-        {healthStatusFailed ? <Button label="Retry connection status" onPress={refreshHealthStatus} /> : null}
-        <Button label="Connect or import Apple Health" disabled={!healthOwnerId}
-          onPress={() => router.navigate({ pathname: '/activity', params: { day } })} />
-        <Copy>Workouts recorded in the HypertrophyIQ Apple Watch app are saved to Apple Health. Once they appear on your iPhone, import that date here to add their duration and available heart rate and energy readings. Log sets and reps on iPhone.</Copy>
-        <Button label="Manage Apple Health permissions" quiet onPress={() => { void Linking.openSettings().catch(() => setPublicPageError('Couldn’t open Settings. In iPhone Settings, open Health > Data Access & Devices > HypertrophyIQ.')); }} />
-        <Copy>In iPhone Settings, open Health &gt; Data Access &amp; Devices &gt; HypertrophyIQ to change read access. An empty result can also mean access was denied. Reimport a date after changing access.</Copy>
-        {healthStatus?.days && healthOwnerId ? confirmHealthRemoval ? <>
-          <Copy alert>Remove all locally saved Apple Health imports for this account? Manual entries and workouts remain. This does not change iPhone Health permissions.</Copy>
-          <Button label="Keep Apple Health imports" onPress={() => setConfirmHealthRemoval(false)} />
-          <Button label="Remove Apple Health imports" onPress={() => {
-            try { deleteHealthImports(healthOwnerId); setHealthMessage('Apple Health imports removed from this device for this account.'); refreshHealthStatus(); setConfirmHealthRemoval(false); }
-            catch { setHealthMessage('Couldn’t remove Apple Health imports. Saved data remains; retry.'); }
-          }} />
-        </> : <Button label="Remove saved Apple Health imports" quiet onPress={() => { setConfirmHealthRemoval(true); setHealthMessage(''); }} /> : null}
-        {healthMessage ? <Copy status>{healthMessage}</Copy> : null}
-      </> : <Copy>Apple Health import requires an installed iPhone build.</Copy>}
+      <Copy>Account access is managed separately from your local profile. Health and nutrition services are not connected; daily readings appear only when you enter them. Workout exports contain personal training records; choose where you save or share them.</Copy>
       {privacyUrl ? <Button label="Privacy policy" onPress={() => { void openPublicPage(privacyUrl); }} /> : null}
       {supportUrl ? <Button label="Support" onPress={() => { void openPublicPage(supportUrl); }} /> : null}
       {publicPageError ? <Copy alert>{publicPageError}</Copy> : null}
@@ -239,4 +243,6 @@ const styles = StyleSheet.create({
   label: { fontSize: 16, fontFamily: 'DMSansSemiBold' },
   description: { fontSize: 13, lineHeight: 19 },
   selector: { width: 23, height: 23, flexShrink: 0, borderWidth: 1.5, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  importBox: { gap: 10, marginTop: 12, paddingTop: 14, borderTopWidth: 1 },
+  importInput: { minHeight: 150, maxHeight: 260, borderWidth: 1, borderRadius: 12, padding: 12, fontFamily: 'DMSans', fontSize: 14, lineHeight: 20 },
 });

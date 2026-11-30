@@ -24,6 +24,7 @@ export type Workout = {
   template?: TemplateSnapshot | null;
   exercises: ExerciseLog[];
 };
+export type WorkoutExport = { schemaVersion: 2; exportedAt: string; loadUnit: 'g'; sessions: Workout[]; routines: Routine[] };
 
 export function localDay(date = new Date()) {
   return String(date.getFullYear()).padStart(4, '0') + '-' +

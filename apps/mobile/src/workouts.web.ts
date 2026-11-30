@@ -1,12 +1,11 @@
 import { cleanExerciseName, isPastOrToday, localDay, type ExerciseLog, type SetLog, type Workout, type WorkoutSummary } from './workout-model';
 import type { DailyGoals, MacroTotals, ManualActivity } from './health-model';
-import { validateActivity, validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines } from './data-validation';
-import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry } from './workout-model';
+import { validateActivity, validateGoals, validateMacros, validateSet, validateWorkouts, validateRoutines, validateWorkoutExport } from './data-validation';
+import { validateWeightUnit, workoutExport, type WeightUnit, type Routine, type PreviousExercise, type ExerciseHistoryEntry, type WorkoutExport } from './workout-model';
 import { routineRevision } from './routine-edit-model';
 import { MAX_PROGRESS_SETS, progressRange, summarizeExerciseProgress, type ProgressDays, type ProgressSet } from './exercise-progress-model';
 import { assertBrowserWriteAccess } from './browser-write-access';
 import { historyWeeks, validateHistoryPage, type HistoryPage, type TrainingStats } from './history-model';
-import type { HealthSnapshot } from './health-import-model';
 export { displayDay, localDay, parseSet, poundsText, type ExerciseLog, type SetLog } from './workout-model';
 
 const storageKey = 'hypertrophyiq.preview.workouts.v1';
@@ -272,12 +271,6 @@ export function readActivity(day: string): ManualActivity | undefined {
   return stored === null ? undefined : validateActivity(JSON.parse(stored));
 }
 
-export function readHealthActivity(_ownerId: string, _day: string): HealthSnapshot | undefined { return undefined; }
-export function readRecentHealthActivity(_ownerId: string, _day: string, _days = 90): HealthSnapshot[] { return []; }
-export function readHealthImportStatus(_ownerId: string): { days: number; lastCheckedAt?: string } { return { days: 0 }; }
-export function deleteHealthImports(_ownerId: string): never { throw new Error('Apple Health is available in an iOS build only'); }
-export function saveHealthActivity(_input: HealthSnapshot): never { throw new Error('Apple Health is available in an iOS build only'); }
-
 export function saveActivity(day: string, readings: ManualActivity) {
   assertBrowserWriteAccess();
   window.localStorage.setItem(activityKey(day), JSON.stringify(validateActivity(readings)));
@@ -340,6 +333,56 @@ export function saveWeightUnit(unit: WeightUnit) {
 }
 
 export function exportWorkouts() { return workoutExport(read(true), readRoutines()); }
+
+function sameJSON(left: unknown, right: unknown) { return JSON.stringify(left) === JSON.stringify(right); }
+
+/** Merge a validated export without replacing existing records. Re-imports are idempotent. */
+export function importWorkouts(value: unknown) {
+  assertBrowserWriteAccess();
+  validateWorkoutExport(value);
+  const incoming = value as WorkoutExport;
+  const currentWorkouts = read(true);
+  const currentRoutines = readRoutines();
+  const workouts = [...currentWorkouts];
+  const routines = [...currentRoutines];
+  let sessions = 0;
+  let importedRoutines = 0;
+  for (const workout of incoming.sessions) {
+    const existing = workouts.find(item => item.id === workout.id);
+    if (existing) {
+      if (!sameJSON(existing, workout)) throw new Error('A workout ID already exists with different data.');
+      continue;
+    }
+    if (workout.completedAt === null && workouts.some(item => item.completedAt === null)) {
+      throw new Error('Finish or discard the current workout before importing a draft.');
+    }
+    workouts.push(JSON.parse(JSON.stringify(workout)));
+    sessions++;
+  }
+  for (const routine of incoming.routines) {
+    const existing = routines.find(item => item.id === routine.id);
+    if (existing) {
+      if (!sameJSON(existing, routine)) throw new Error('A routine ID already exists with different data.');
+      continue;
+    }
+    routines.push(JSON.parse(JSON.stringify(routine)));
+    importedRoutines++;
+  }
+  const oldWorkouts = window.localStorage.getItem(storageKey);
+  const oldRoutines = window.localStorage.getItem(routinesKey);
+  try {
+    write(workouts);
+    window.localStorage.setItem(routinesKey, JSON.stringify(routines));
+  } catch (error) {
+    try {
+      if (oldWorkouts === null) window.localStorage.removeItem(storageKey); else window.localStorage.setItem(storageKey, oldWorkouts);
+      if (oldRoutines === null) window.localStorage.removeItem(routinesKey); else window.localStorage.setItem(routinesKey, oldRoutines);
+      snapshot = undefined;
+    } catch { /* Preserve the original failure; the adapter cannot guarantee storage recovery. */ }
+    throw error;
+  }
+  return { sessions, routines: importedRoutines };
+}
 
 export function deleteAllWorkouts() { write([]); }
 

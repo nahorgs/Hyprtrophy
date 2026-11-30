@@ -33,12 +33,11 @@ try {
     INSERT INTO set_logs(exercise_id,position,reps,load_grams) VALUES('e',1,8,40000);
     INSERT INTO workout_routines(id,payload) VALUES('r','{}');
     INSERT INTO daily_activity(day,readings) VALUES('2026-10-15','{}');
-    INSERT INTO apple_health_activity(owner_id,day,readings,watch,imported_at) VALUES('11111111-1111-1111-1111-111111111111','2026-10-15','{"steps":100}','{"heartRateBpm":107}','2026-10-15T12:00:00Z');
     INSERT INTO daily_macros(day,readings) VALUES('2026-10-15','{}');
     INSERT INTO daily_goals(id,targets) VALUES(1,'{}');
     INSERT INTO workout_preferences(id,weight_unit) VALUES(1,'lb');`);
   const tables = ['workout_sessions', 'session_exercises', 'set_logs', 'workout_routines',
-    'daily_activity', 'apple_health_activity', 'daily_macros', 'daily_goals', 'workout_preferences'];
+    'daily_activity', 'daily_macros', 'daily_goals', 'workout_preferences'];
   const count = table => db.prepare(`SELECT count(*) AS n FROM ${table}`).get().n;
   assert.ok(tables.every(table => count(table) === 1));
   db.exec("CREATE TRIGGER reject_erase BEFORE DELETE ON daily_macros BEGIN SELECT RAISE(ABORT, 'synthetic failure'); END;");
@@ -52,7 +51,7 @@ try {
   const reopened = new DatabaseSync(file);
   assert.ok(tables.every(table => reopened.prepare(`SELECT count(*) AS n FROM ${table}`).get().n === 0),
     'Erasure survives close and reopen');
-  assert.equal(reopened.prepare('PRAGMA user_version').get().user_version, 6, 'Schema remains usable');
+  assert.equal(reopened.prepare('PRAGMA user_version').get().user_version, 5, 'Schema remains usable');
   reopened.close();
 
   const values = new Map([

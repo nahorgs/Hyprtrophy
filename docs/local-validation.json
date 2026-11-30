@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-16T04:57:52.061564+00:00",
+  "checked_at": "2026-11-24T22:16:30.356273+00:00",
   "checks": [
     {
       "name": "TypeScript",
@@ -161,25 +161,13 @@
       "name": "Evidence integrity tests",
       "passed": true,
       "exit_code": 0,
-      "output": "test_abstention_never_echoes_query_or_citations (test_evidence.EvidenceTests.test_abstention_never_echoes_query_or_citations) ... ok\ntest_body_is_immutable_and_preserves_scope_and_contrast (test_evidence.EvidenceTests.test_body_is_immutable_and_preserves_scope_and_contrast) ... ok\ntest_citations_are_allowlisted_https_without_credentials (test_evidence.EvidenceTests.test_citations_are_allowlisted_https_without_credentials) ... ok\ntest_cross_topic_candidate_is_rejected (test_evidence.EvidenceTests.test_cross_topic_candidate_is_rejected) ... ok\ntest_demo_bundle_is_rejected_by_default (test_evidence.EvidenceTests.test_demo_bundle_is_rejected_by_default) ... ok\ntest_duplicate_bibliographic_id_is_rejected (test_evidence.EvidenceTests.test_duplicate_bibliographic_id_is_rejected) ... ok\ntest_duplicate_json_fields_are_rejected (test_evidence.EvidenceTests.test_duplicate_json_fields_are_rejected) ... ok\ntest_invalid_claim_is_rejected_even_with_pinned_digest (test_evidence.EvidenceTests.test_invalid_claim_is_rejected_even_with_pinned_digest) ... ok\ntest_modified_bytes_fail_before_parsing (test_evidence.EvidenceTests.test_modified_bytes_fail_before_parsing) ... ok\ntest_normalized_alias_collision_is_rejected (test_evidence.EvidenceTests.test_normalized_alias_collision_is_rejected) ... ok\ntest_same_paper_can_have_distinct_locator_ids (test_evidence.EvidenceTests.test_same_paper_can_have_distinct_locator_ids) ... ok\ntest_synthetic_eval_reports_miss_and_boundary_separately (test_evidence.EvidenceTests.test_synthetic_eval_reports_miss_and_boundary_separately) ... ok\ntest_withdrawn_source_cannot_be_restored_by_older_digest (test_evidence.EvidenceTests.test_withdrawn_source_cannot_be_restored_by_older_digest) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.083s\n\nOK\n"
+      "output": "test_abstention_never_echoes_query_or_citations (test_evidence.EvidenceTests.test_abstention_never_echoes_query_or_citations) ... ok\ntest_body_is_immutable_and_preserves_scope_and_contrast (test_evidence.EvidenceTests.test_body_is_immutable_and_preserves_scope_and_contrast) ... ok\ntest_citations_are_allowlisted_https_without_credentials (test_evidence.EvidenceTests.test_citations_are_allowlisted_https_without_credentials) ... ok\ntest_cross_topic_candidate_is_rejected (test_evidence.EvidenceTests.test_cross_topic_candidate_is_rejected) ... ok\ntest_demo_bundle_is_rejected_by_default (test_evidence.EvidenceTests.test_demo_bundle_is_rejected_by_default) ... ok\ntest_duplicate_bibliographic_id_is_rejected (test_evidence.EvidenceTests.test_duplicate_bibliographic_id_is_rejected) ... ok\ntest_duplicate_json_fields_are_rejected (test_evidence.EvidenceTests.test_duplicate_json_fields_are_rejected) ... ok\ntest_invalid_claim_is_rejected_even_with_pinned_digest (test_evidence.EvidenceTests.test_invalid_claim_is_rejected_even_with_pinned_digest) ... ok\ntest_modified_bytes_fail_before_parsing (test_evidence.EvidenceTests.test_modified_bytes_fail_before_parsing) ... ok\ntest_normalized_alias_collision_is_rejected (test_evidence.EvidenceTests.test_normalized_alias_collision_is_rejected) ... ok\ntest_same_paper_can_have_distinct_locator_ids (test_evidence.EvidenceTests.test_same_paper_can_have_distinct_locator_ids) ... ok\ntest_synthetic_eval_reports_miss_and_boundary_separately (test_evidence.EvidenceTests.test_synthetic_eval_reports_miss_and_boundary_separately) ... ok\ntest_withdrawn_source_cannot_be_restored_by_older_digest (test_evidence.EvidenceTests.test_withdrawn_source_cannot_be_restored_by_older_digest) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.062s\n\nOK\n"
     },
     {
       "name": "Synthetic RAG smoke evaluation",
       "passed": true,
       "exit_code": 0,
-      "output": "{\n  \"data_class\": \"synthetic\",\n  \"corpus_version\": \"synthetic-001\",\n  \"cases\": 12,\n  \"recall_at_3\": 1.0,\n  \"precision_at_3\": 1.0,\n  \"mrr_at_3\": 1.0,\n  \"expected_answer_matches\": \"3/3\",\n  \"boundary_checks\": \"9/9\",\n  \"local_lookup_p95_microseconds\": 24.1,\n  \"failed_case_ids\": []\n}\n"
-    },
-    {
-      "name": "Dependency advisories",
-      "passed": true,
-      "exit_code": 0,
-      "output": "found 0 vulnerabilities\n"
-    },
-    {
-      "name": "Platform bundles (isolated source copy)",
-      "passed": true,
-      "exit_code": 0,
-      "output": "Checking Isolated locked install...\nIsolated locked install: PASS\nChecking Isolated web/iOS/Android exports...\nIsolated web/iOS/Android exports: PASS\nReport: <local-user-home>\\OneDrive\\Documents\\ChatGPT\\Fitness App\\docs\\isolated-bundle-validation.json\n"
+      "output": "{\n  \"data_class\": \"synthetic\",\n  \"corpus_version\": \"synthetic-001\",\n  \"cases\": 12,\n  \"recall_at_3\": 1.0,\n  \"precision_at_3\": 1.0,\n  \"mrr_at_3\": 1.0,\n  \"expected_answer_matches\": \"3/3\",\n  \"boundary_checks\": \"9/9\",\n  \"local_lookup_p95_microseconds\": 13.3,\n  \"failed_case_ids\": []\n}\n"
     }
   ],
   "local_checks_passed": true,

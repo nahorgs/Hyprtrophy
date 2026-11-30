@@ -1,5 +1,5 @@
 import type { DailyGoals, MacroTotals, ManualActivity } from './health-model';
-import { cleanExerciseName, dayDate, localDay, type SetLog, type Workout, type TemplateSnapshot, type Routine } from './workout-model';
+import { cleanExerciseName, dayDate, localDay, type SetLog, type Workout, type TemplateSnapshot, type Routine, type WorkoutExport } from './workout-model';
 
 function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -123,4 +123,13 @@ export function validateWorkouts(value: unknown): asserts value is Workout[] {
       throw new Error('Invalid completed workout');
     }
   }
+}
+
+export function validateWorkoutExport(value: unknown): asserts value is WorkoutExport {
+  if (!record(value) || value.schemaVersion !== 2 || value.loadUnit !== 'g' ||
+      typeof value.exportedAt !== 'string' || !Number.isFinite(Date.parse(value.exportedAt))) {
+    throw new Error('This file is not a HypertrophyIQ workout export.');
+  }
+  validateWorkouts(value.sessions);
+  validateRoutines(value.routines);
 }

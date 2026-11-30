@@ -237,13 +237,13 @@
     </div>
     <div class="card viz-stat">
       <div class="text-muted">Latest local checks</div>
-      <div class="viz-stat-value tabular-nums">30 / 30</div>
-      <div class="hiq-stat-note text-small">Node 24 Windows run; isolated platform exports pass</div>
+      <div class="viz-stat-value tabular-nums">29 / 30</div>
+      <div class="hiq-stat-note text-small">Node 24 Windows run; isolated platform exports pass, audit gate open</div>
     </div>
     <div class="card viz-stat">
       <div class="text-muted">Release approval</div>
       <div class="viz-stat-value">Not ready</div>
-      <div class="hiq-stat-alert text-small">Hosted audit reports 33 high advisories; signed-device, review and accessibility gates open</div>
+      <div class="hiq-stat-alert text-small">33 high advisories remain in the Expo/Metro chain; signed-device, review and accessibility gates open</div>
     </div>
   </div>
 
@@ -308,7 +308,7 @@
           <span class="text-muted text-small">Preparation underway</span>
         </div>
         <div class="hiq-track-wrap">
-          <div class="hiq-track-labels text-small"><span>Privacy/account groundwork; hosted CI correction pending</span><span class="tabular-nums">45%</span></div>
+          <div class="hiq-track-labels text-small"><span>Privacy/account groundwork; hosted audit correction still open</span><span class="tabular-nums">45%</span></div>
           <div class="hiq-track" role="progressbar" aria-label="M3 estimated implementation coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><div class="hiq-fill" style="width:45%"></div></div>
         </div>
         <div class="hiq-status">
@@ -331,6 +331,23 @@
           <span class="text-muted text-small">Not required for the first pilot</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="hiq-section" aria-labelledby="hiq-deployment-title">
+    <div class="hiq-section-head">
+      <div>
+        <h2 id="hiq-deployment-title">Deployment checkpoint</h2>
+        <p class="text-muted text-small">The current path is reviewed private-source and hosted-CI preparation; App Store deployment has not started</p>
+      </div>
+      <span class="viz-badge">Not deployable yet</span>
+    </div>
+    <div class="card">
+      <p><strong>Verified locally:</strong> the elevated Node 24 Windows run completed 29/30 checks at 2026-11-17 19:20 UTC. Locked install and isolated web/iOS/Android exports passed.</p>
+      <p><strong>Blocking deployment:</strong> npm audit reports 33 high-severity advisories through the Expo/Metro/picomatch dependency chain. The suggested forced remediation is a breaking React Native upgrade and has not been applied.</p>
+      <p><strong>Still requiring owner/device action:</strong> Expo/Apple identity, registered bundle ID, signed iPhone persistence/accessibility testing, privacy/support pages, independent content review, and TestFlight/App Store Connect submission.</p>
     </div>
   </section>
 
@@ -420,5 +437,5 @@
     </div>
   </section>
 
-  <p class="hiq-foot text-small">Percentages are planning estimates derived from documented implemented work versus remaining exit criteria. They are not scientific validation, App Store readiness, or completed milestone claims. Latest machine report: 30/30 checks passed on Node 24 with live dependency audit and isolated web/iOS/Android exports. Hosted run 44139829566 passed secret-history, account-policy, locked install and platform exports, but its dependency gate reported 33 high-severity npm advisories in the Expo/Metro chain.</p>
+  <p class="hiq-foot text-small">Percentages are planning estimates derived from documented implemented work versus remaining exit criteria. They are not scientific validation, App Store readiness, or completed milestone claims. Latest machine report: 29/30 checks passed on Node 24 at 2026-11-17 19:20 UTC; isolated web/iOS/Android exports passed and the dependency audit failed with 33 high-severity advisories. Hosted run 44139829566 passed secret-history, account-policy, locked install and platform exports, but its dependency gate reported the same Expo/Metro-chain risk.</p>
 </section>
