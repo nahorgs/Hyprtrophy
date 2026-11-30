@@ -1,3 +1,28 @@
+# Hosted automation checkpoint — November 30, 2026
+
+Candidate infrastructure is prepared against hosted main `52a0662` on
+`automation/github-agents-2026-11-30`; see `GITHUB-AUTOMATION.md` and the latest
+`DEVELOPMENT-HISTORY.md` entry. No canonical app promotion, agent activation,
+account/billing setting change or deployment has occurred.
+
+Current preference: free deterministic CI first. Both agent-enable variables
+are absent; no Copilot credential/entitlement was established. The deployment
+workflow deliberately fails before any build, credential or publication step.
+
+The local source snapshot PR #3 has a failing TypeScript check; its passing
+secret/database/export results do not make it ready to merge. Hosted main,
+development branches and local canonical source still require deliberate
+reconciliation. Do not adopt one by overwriting the others.
+
+Next: obtain approval of the exact infrastructure revision, verify its hosted CI,
+and configure main protections separately. Leave inference disabled unless an
+included allowance or separate budget is explicitly approved. EAS/signing/device
+setup and an exact deployment review remain required for an installable preview.
+No background agent or automatic continuation is running.
+
+
+---
+
 # Development resumption checkpoint
 
 Updated November 13, 2026. The user requests automatic resumption after token limits reset. This session exposes no token-reset trigger or scheduler for restarting local development, so no automatic resumption was scheduled. Do not claim otherwise. If an appropriate scheduler becomes available, verify its reset timing and capabilities before creating a resumption task; do not guess the reset time or substitute a calendar reminder for an executing development job.
