@@ -1,5 +1,12 @@
 # iPhone and RAG MVP execution record
 
+November 30 infrastructure proposal: isolated `automation/github-agents-2026-11-30`
+adds free standard-runner CI diagnostics and dormant agent templates. No AI
+spending or deployment is enabled. See [setup and remaining gates](GITHUB-AUTOMATION.md)
+and [history](DEVELOPMENT-HISTORY.md). Existing validation reports below are
+historical; this workflow change does not revalidate app/device behavior. The
+separate local-source snapshot PR #3 currently fails TypeScript in hosted CI.
+
 Latest glass/dashboard follow-up, November 13: the supplied glass references now drive the frame, material and hierarchy. Log/Resume Workout is above metrics; a future-logo area, wider shared date control, selected-centered rolling week, circular activity/nutrition progress, selectable Home Calories Consumed and content-only tab transitions are implemented. Limited Windows Chrome review covered both Home themes, narrow light layout, shared tab dates, macro/Activity rings and actual calorie-card navigation with the date preserved. **Current automated validation passes:** all 22 implementation checks, the live dependency audit and web/iOS/Android exports passed on November 13 at 21:36:51 UTC. This clears the earlier approval-capacity validation blocker. Complete visual/native acceptance remains pending. See [current scope, source review and exact evidence boundaries](GLASS-UI-2026-11-13.md). Earlier appearance-specific and validation statements below are historical.
 
 Latest reference-led UI refinement, November 13: the supplied Apple Health screenshots informed neutral metric rows, truthful compact goal/interval graphics, a tighter greeting/date area, a 112px photographic workout action and a cohesive neutral dock. This supersedes earlier warm-wash, tinted-metric and 128px action descriptions. All 22 implementation checks and web/iOS/Android exports pass; the final placement/hover edits also passed targeted validation and exports. Chrome on Windows was exercised at 320/390px in both themes and 1440px in both themes, with isolated workout create/save/finish/reload/history editing and invalid macro rejection. These are web results; native/device, broader assistive technology, zoom and reduced-motion runtime gates remain open. See [scope, references and evidence](REFERENCE-UI-2026-11-13.md).

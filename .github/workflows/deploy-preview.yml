@@ -1,0 +1,19 @@
+name: Preview deployment (blocked pending setup)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  prerequisites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Keep deployment blocked until an exact deployment revision is approved
+        run: |
+          echo '::error::Deployment is not configured. Follow docs/GITHUB-AUTOMATION.md: select approved source, configure EAS/signing and protected environment, then review an exact build workflow.'
+          exit 1
+
+# Deliberately has no credential access, checkout, build, submit or deploy step.
+# A separate reviewed change must replace this blocker; setting a variable cannot bypass it.
